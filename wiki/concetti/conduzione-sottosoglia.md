@@ -115,6 +115,7 @@ Mostra che il MOS **non è un interruttore ideale**: la corrente di spegnimento 
 - [[modello-mos-primo-ordine]]: effetto body $k_\gamma V_{SB}$; il level 1 prevede invece corrente nulla sotto soglia.
 - [[dipendenza-dalla-temperatura]]: $V_{th}\propto T$ ⇒ $I_{OFF}$ cresce esponenzialmente con $T$.
 - [[pmos]]: l'inverter CMOS di p.42.
+- [[porta-logica-cmos]]: con una sola rete in conduzione la potenza statica si riduce al leakage della rete spenta ([[Lez004-Richiami CMOS.pdf#page=2]]).
 
 ## Fonti
 
@@ -122,3 +123,4 @@ Mostra che il MOS **non è un interruttore ideale**: la corrente di spegnimento 
 - [[Lez003-MOS.pdf#page=39]], [[Lez003-MOS.pdf#page=40]], [[Lez003-MOS.pdf#page=41]], [[Lez003-MOS.pdf#page=42]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
+_Aggiornato: 2026-09-24 — collegamenti alla Lez004 (logiche CMOS)_

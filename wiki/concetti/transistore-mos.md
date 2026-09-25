@@ -123,6 +123,8 @@ $$
 - [[pmos]]: dispositivo complementare (S/D di tipo P in substrato N, body al potenziale più alto).
 - [[correnti-di-leakage]]: le giunzioni polarizzate inversamente e l'ossido sottile sono sorgenti di leakage.
 - [[nuove-generazioni-mos]]: strained silicon, UTB SOI e FinFET modificano questa struttura planare.
+- [[capacita-di-carico]]: $C_G = \sum W_iL_iC'_{ox}$ sui MOS pilotati da una porta ([[Lez004-Richiami CMOS.pdf#page=13]]).
+- [[dimensionamento-dei-dispositivi]]: $L$ minima e $W$ grado di libertà, ripresi per le porte logiche ([[Lez004-Richiami CMOS.pdf#page=14]]).
 
 ## Fonti
 
@@ -130,3 +132,4 @@ $$
 - [[Lez003-MOS.pdf#page=2]], [[Lez003-MOS.pdf#page=3]], [[Lez003-MOS.pdf#page=4]], [[Lez003-MOS.pdf#page=5]], [[Lez003-MOS.pdf#page=6]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
+_Aggiornato: 2026-09-24 — collegamenti alla Lez004 (logiche CMOS)_

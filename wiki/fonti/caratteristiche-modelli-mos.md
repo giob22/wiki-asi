@@ -84,7 +84,7 @@ Il numero stampato in fondo a ogni slide coincide con il numero di pagina del PD
 - In [[Lez003-MOS.pdf#page=26]] non è specificato se il fattore $(1+\lambda V_{DS})$ vada applicato anche in triodo. Nel wiki è applicato in entrambe le regioni per continuità ([[alpha-power-law]]).
 - In [[Lez003-MOS.pdf#page=27]] la slide non dice se gli asterischi sono misure o simulazioni del dispositivo (letti come «dispositivo reale»).
 - La dipendenza di $V_T$ dalla temperatura non è quantificata ([[Lez003-MOS.pdf#page=33]], [[Lez003-MOS.pdf#page=47]]).
-- L'uso di questi modelli per calcolare **ritardi** e **potenza** delle porte CMOS non è in questa lezione: probabilmente nelle prossime.
+- L'uso di questi modelli per calcolare **ritardi** e **potenza** delle porte CMOS non è in questa lezione. ✅ Ritardi: trattati nella Lez004 ([[richiami-logiche-cmos]], [[ritardo-di-propagazione]], [[modello-switch-level]]). Potenza dinamica: non ancora.
 
 ## Domande da esame
 
@@ -102,3 +102,4 @@ Il numero stampato in fondo a ogni slide coincide con il numero di pagina del PD
 - Strained silicon, UTB SOI, FinFET ($W = 2W_1+W_2$), GAAFET: scopi e principi.
 
 _Aggiornato: 2026-09-24 — ingest iniziale; revisione di copertura totale vs PDF (testo + figure)_
+_Aggiornato: 2026-09-24 — domanda aperta sui ritardi collegata alla Lez004_

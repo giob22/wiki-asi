@@ -164,6 +164,8 @@ $$
 - [[dibl]]: termine $(1+\lambda V_{DS})$.
 - [[pmos]]: stesse equazioni con parametri $B_p$, $\alpha_p$, $D_p$, $\lambda_p$.
 - [[transistore-mos]]: $L$ minima, $W$ grado di libertà.
+- [[ritardo-di-propagazione]]: $I_{sat}$ con $|V_{GS}| = V_{DD}$ dà la stima a corrente costante del ritardo ([[Lez004-Richiami CMOS.pdf#page=6]]).
+- [[modello-switch-level]]: $R = V_{DD}/(1.4\,I_{sat})$; da $B\propto W$ segue $R\propto1/W$ ([[Lez004-Richiami CMOS.pdf#page=10]]).
 
 ## Fonti
 
@@ -171,3 +173,4 @@ $$
 - [[Lez003-MOS.pdf#page=24]], [[Lez003-MOS.pdf#page=25]], [[Lez003-MOS.pdf#page=26]], [[Lez003-MOS.pdf#page=27]], [[Lez003-MOS.pdf#page=28]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
+_Aggiornato: 2026-09-24 — collegamenti alla Lez004 (logiche CMOS)_

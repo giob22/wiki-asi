@@ -98,4 +98,75 @@ Riepilogo finale: [[caratteristiche-modelli-mos]] (punti chiave, refusi, domande
 
 Esercizi collegati: [[rapporto-id0-ioff]]
 
+---
+
+## Lezione 4 — Richiami sulle logiche CMOS
+**PDF:** [[Lez004-Richiami CMOS.pdf]] (pp. 1–36) · **Fonte:** [[richiami-logiche-cmos]]
+
+> Numerazione dal nome del file («Lez004»). Prerequisito: Lezione 3, in particolare [[alpha-power-law]] e [[pmos]].
+
+### Percorso di lettura (file in ordine)
+
+Per capire tutta la lezione, leggi questi file in quest'ordine. Seguono l'ordine in cui gli argomenti compaiono nel PDF.
+
+1. [[porta-logica-cmos]] — p. 2
+2. [[invertitore-cmos]] — p. 3 (la sezione sull'invertitore simmetrico, p. 12, va letta dopo il punto 4)
+3. [[ritardo-di-propagazione]] — pp. 4–7 (la parte sui limiti, p. 21, va ripresa al punto 9)
+4. [[modello-switch-level]] — pp. 8–11
+5. [[invertitore-cmos]] § invertitore simmetrico — p. 12
+6. [[capacita-di-carico]] — p. 13
+7. [[dimensionamento-dei-dispositivi]] — pp. 14–15
+8. [[ritardo-switch-level]] — esercizio, casi 1–2 (pp. 16–17)
+9. [[fo4]] — pp. 18–19 (poi caso 3 dell'esercizio)
+10. [[ritardo-switch-level]] caso 4 — p. 20, poi [[ritardo-di-propagazione]] § limiti — p. 21
+11. [[tempi-di-salita-e-discesa]] — pp. 21–22
+12. [[porte-cmos-complesse]] — pp. 23–24
+13. [[dimensionamento-porte-complesse]] — pp. 25–28
+14. [[sintesi-dimensionamento-porte-cmos]] — esercizio, casi 1–2
+15. [[full-adder]] — pp. 29–36 (poi casi 3–4 dell'esercizio)
+
+Riepilogo finale: [[richiami-logiche-cmos]] (punti chiave, refusi, domande da esame).
+
+### Argomenti in ordine di PDF
+
+1. Titolo: richiami sulle logiche CMOS → [[richiami-logiche-cmos]] ([[Lez004-Richiami CMOS.pdf#page=1]])
+2. Porte logiche CMOS: pull-up PMOS e pull-down NMOS, una e una sola rete in conduzione, potenza statica minimizzata → [[porta-logica-cmos]] ([[Lez004-Richiami CMOS.pdf#page=2]])
+3. Invertitore CMOS: $V_{OH}=V_{DD}$, $V_{OL}=0$ indipendenti dalle dimensioni; invertitore equivalente → [[invertitore-cmos]] ([[Lez004-Richiami CMOS.pdf#page=3]])
+4. Ritardo di propagazione: livello $V_{DD}/2$, $t_{pLH}$, $t_{pHL}$, $t_p$ → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=4]])
+5. Carica di $C_L$ attraverso il PMOS e scarica attraverso l'NMOS → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=5]])
+6. Stima a corrente costante: $I_Ppprox B_P(V_{DD}-|V_{TP}|)^{lpha_P}$, $\Delta T = C\Delta V/I_p$ → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=6]])
+7. Formule di $t_{pLH}$ e $t_{pHL}$ a corrente costante → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=7]])
+8. Modello switch-level: MOS = resistenza + interruttore → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=8]])
+9. Transitorio RC e $t_{pLH} = R_PC\ln2 = 0.69R_PC$ → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=9]])
+10. $R_P$, $R_N = V_{DD}/(1.4\,I_{sat})$; $R\propto1/(W/L)$ → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=10]])
+11. Conclusione: MOS assimilati a resistenze $\propto(W/L)^{-1}$ → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=11]])
+12. Invertitore simmetrico: $R_Ppprox R_N$ ⇔ $(W/L)_Ppprox2(W/L)_N$ → [[invertitore-cmos]] ([[Lez004-Richiami CMOS.pdf#page=12]])
+13. Capacità di carico: $C_W$ e $C_G = \sum W_iL_iC'_{ox}$ → [[capacita-di-carico]] ([[Lez004-Richiami CMOS.pdf#page=13]])
+14. Dimensionamento: $L$ minima, $W$ grado di libertà → [[dimensionamento-dei-dispositivi]] ([[Lez004-Richiami CMOS.pdf#page=14]])
+15. Dimensionamento di un invertitore: versioni 1x, 2x, 5x → [[dimensionamento-dei-dispositivi]] ([[Lez004-Richiami CMOS.pdf#page=15]])
+16. Esempio numerico: $R_N$ = 7.1 kΩ, $C_{go}$ = 0.36 fF → [[ritardo-switch-level]], [[capacita-di-carico]] ([[Lez004-Richiami CMOS.pdf#page=16]])
+17. Esempio numerico: $t_p$ = 19.6 ps con $C_L$ = 4 fF → [[ritardo-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=17]])
+18. FO4: definizione, $C_L = 4C_{go}$ → [[fo4]] ([[Lez004-Richiami CMOS.pdf#page=18]])
+19. FO4 ≈ 7.1 ps, indipendente da $W_o$, parametro della tecnologia → [[fo4]] ([[Lez004-Richiami CMOS.pdf#page=19]])
+20. Esempio a due stadi con interconnessioni: 24.7 ps e 19.6 ps → [[ritardo-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=20]])
+21. Simulazione: il secondo stadio è più lento (ingresso non ideale) → [[ritardo-di-propagazione]], [[tempi-di-salita-e-discesa]] ([[Lez004-Richiami CMOS.pdf#page=21]])
+22. Tempi di salita e di discesa (10 %–90 %) → [[tempi-di-salita-e-discesa]] ([[Lez004-Richiami CMOS.pdf#page=22]])
+23. Porte CMOS complesse: regole di sintesi per ispezione → [[porte-cmos-complesse]] ([[Lez004-Richiami CMOS.pdf#page=23]])
+24. Esempio $Y = \overline{A+BCD}$ → [[porte-cmos-complesse]], [[sintesi-dimensionamento-porte-cmos]] ([[Lez004-Richiami CMOS.pdf#page=24]])
+25. Dimensionamento porte complesse: pull-down ($R$, $R/2$) → [[dimensionamento-porte-complesse]] ([[Lez004-Richiami CMOS.pdf#page=25]])
+26. Dimensionamento porte complesse: pull-up ($R/3$) → [[dimensionamento-porte-complesse]] ([[Lez004-Richiami CMOS.pdf#page=26]])
+27. Da resistenze a larghezze ($W_o$, $2W_o$, $6W_o$) → [[dimensionamento-porte-complesse]] ([[Lez004-Richiami CMOS.pdf#page=27]])
+28. Gate 1x, 2x, 4x → [[dimensionamento-porte-complesse]] ([[Lez004-Richiami CMOS.pdf#page=28]])
+29. Full-adder: definizione, pesi, tabella di verità → [[full-adder]] ([[Lez004-Richiami CMOS.pdf#page=29]])
+30. Funzioni $C_{out}$, $S$ e $S = \overline{C_{out}}(a+b+c)+abc$ → [[full-adder]] ([[Lez004-Richiami CMOS.pdf#page=30]])
+31. Cella del riporto: schema originario e semplificazione → [[full-adder]] ([[Lez004-Richiami CMOS.pdf#page=31]])
+32. Cella del riporto ottimizzata e dimensionamento → [[full-adder]], [[sintesi-dimensionamento-porte-cmos]] ([[Lez004-Richiami CMOS.pdf#page=32]])
+33. Cella della somma: schema originario e semplificazione → [[full-adder]] ([[Lez004-Richiami CMOS.pdf#page=33]])
+34. Cella della somma ottimizzata e dimensionamento → [[full-adder]], [[sintesi-dimensionamento-porte-cmos]] ([[Lez004-Richiami CMOS.pdf#page=34]])
+35. Full-adder a porte: AOI + inverter → [[full-adder]] ([[Lez004-Richiami CMOS.pdf#page=35]])
+36. Rappresentazione a blocchi semplificata → [[full-adder]] ([[Lez004-Richiami CMOS.pdf#page=36]])
+
+Esercizi collegati: [[ritardo-switch-level]], [[sintesi-dimensionamento-porte-cmos]]
+
 _Aggiornato: 2026-09-24 — aggiunta Lezione 3 (Lez003-MOS.pdf) con percorso di lettura_
+_Aggiornato: 2026-09-24 — aggiunta Lezione 4 (Lez004-Richiami CMOS.pdf) con percorso di lettura_
