@@ -134,13 +134,13 @@ Riepilogo finale: [[richiami-logiche-cmos]] (punti chiave, refusi, domande da es
 3. Invertitore CMOS: $V_{OH}=V_{DD}$, $V_{OL}=0$ indipendenti dalle dimensioni; invertitore equivalente → [[invertitore-cmos]] ([[Lez004-Richiami CMOS.pdf#page=3]])
 4. Ritardo di propagazione: livello $V_{DD}/2$, $t_{pLH}$, $t_{pHL}$, $t_p$ → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=4]])
 5. Carica di $C_L$ attraverso il PMOS e scarica attraverso l'NMOS → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=5]])
-6. Stima a corrente costante: $I_Ppprox B_P(V_{DD}-|V_{TP}|)^{lpha_P}$, $\Delta T = C\Delta V/I_p$ → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=6]])
+6. Stima a corrente costante: $I_P\approx B_P(V_{DD}-|V_{TP}|)^{\alpha_P}$, $\Delta T = C\Delta V/I_p$ → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=6]])
 7. Formule di $t_{pLH}$ e $t_{pHL}$ a corrente costante → [[ritardo-di-propagazione]] ([[Lez004-Richiami CMOS.pdf#page=7]])
 8. Modello switch-level: MOS = resistenza + interruttore → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=8]])
 9. Transitorio RC e $t_{pLH} = R_PC\ln2 = 0.69R_PC$ → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=9]])
 10. $R_P$, $R_N = V_{DD}/(1.4\,I_{sat})$; $R\propto1/(W/L)$ → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=10]])
 11. Conclusione: MOS assimilati a resistenze $\propto(W/L)^{-1}$ → [[modello-switch-level]] ([[Lez004-Richiami CMOS.pdf#page=11]])
-12. Invertitore simmetrico: $R_Ppprox R_N$ ⇔ $(W/L)_Ppprox2(W/L)_N$ → [[invertitore-cmos]] ([[Lez004-Richiami CMOS.pdf#page=12]])
+12. Invertitore simmetrico: $R_P\approx R_N$ ⇔ $(W/L)_P\approx2(W/L)_N$ → [[invertitore-cmos]] ([[Lez004-Richiami CMOS.pdf#page=12]])
 13. Capacità di carico: $C_W$ e $C_G = \sum W_iL_iC'_{ox}$ → [[capacita-di-carico]] ([[Lez004-Richiami CMOS.pdf#page=13]])
 14. Dimensionamento: $L$ minima, $W$ grado di libertà → [[dimensionamento-dei-dispositivi]] ([[Lez004-Richiami CMOS.pdf#page=14]])
 15. Dimensionamento di un invertitore: versioni 1x, 2x, 5x → [[dimensionamento-dei-dispositivi]] ([[Lez004-Richiami CMOS.pdf#page=15]])
@@ -168,5 +168,165 @@ Riepilogo finale: [[richiami-logiche-cmos]] (punti chiave, refusi, domande da es
 
 Esercizi collegati: [[ritardo-switch-level]], [[sintesi-dimensionamento-porte-cmos]]
 
+---
+
+## Lezione 5 — Sistemi combinatori: electrical & logical effort
+**PDF:** [[Lez005-effort.pdf]] (pp. 1–40, slide) + [[lezione5_appunti_a_mano.pdf]] (pp. 1–2, appunti a mano) · **Fonti:** [[electrical-logical-effort]], [[appunti-lezione-5]]
+
+> Due PDF per la stessa lezione: le slide del docente e gli appunti presi a mano. Nelle pagine wiki le informazioni sono unite e ogni affermazione rimanda al PDF da cui viene. Prerequisito: Lezione 4 ([[modello-switch-level]], [[capacita-di-carico]], [[fo4]], [[dimensionamento-porte-complesse]], [[full-adder]]).
+
+### Percorso di lettura (file in ordine)
+
+Per capire tutta la lezione, leggi questi file in quest'ordine. Seguono l'ordine delle slide; gli appunti sono integrati nelle stesse pagine.
+
+1. [[electrical-effort]] — slide pp. 2–5; appunti p.1 (modello resistivo, $t_{p0}$, sizing)
+2. [[logical-effort]] — pp. 6–8 (definizione, tabella, indipendenza dal sizing, schemi delle porte); appunti p.1–2
+3. [[ritardo-su-un-cammino]] — esempi pp. 9–12 (e limiti del modello); appunti: catena ×1/×2/×4
+4. [[logical-effort]] § cella carry e cella sum — pp. 13–14 (vedi anche [[full-adder]] § logical effort)
+5. [[ritardo-su-un-cammino]] § cammino di p.15
+6. [[dimensionamento-ottimo]] § definizione del problema — pp. 16–17
+7. [[effort-complessivo]] — pp. 18–22
+8. [[dimensionamento-ottimo]] § derivazioni e ottimo — pp. 23–26; appunti p.2
+9. [[addizionatore-ripple-carry]] — pp. 27–32
+10. [[cammini-con-diramazioni]] — pp. 33–40
+11. [[logical-effort-cammini]] — esercizi (10 casi, compreso il «possibile esercizio all'intercorso» degli appunti)
+
+Riepilogo finale: [[electrical-logical-effort]] e [[appunti-lezione-5]] (punti chiave, refusi, domande da esame).
+
+### Argomenti in ordine di PDF — slide
+
+1. Titolo: sistemi combinatori, electrical & logical effort → [[electrical-logical-effort]] ([[Lez005-effort.pdf#page=1]])
+2. Scopo della tecnica: ritardo di un cammino e dimensionamento ottimo → [[electrical-effort]] ([[Lez005-effort.pdf#page=2]])
+3. Invertitore minimo, $C_{go} = 3C'_{ox}W_oL$, $t_p = h\,t_{p0}$ → [[electrical-effort]] ([[Lez005-effort.pdf#page=3]])
+4. $h$ e $t_{p0}$; $t_{p0}$ parametro della tecnologia, $t_{p0} = FO4/4$ → [[electrical-effort]] ([[Lez005-effort.pdf#page=4]])
+5. Sizing $x$: $t_{p0}$ invariato, $h$ cala → [[electrical-effort]] ([[Lez005-effort.pdf#page=5]])
+6. NAND2 con $R_{eq} = R_o$: $C_{g,nand} = (4/3)C_{go}$ → [[logical-effort]] ([[Lez005-effort.pdf#page=6]])
+7. $t_p = t_{p0}gh$; definizione di logical effort → [[logical-effort]] ([[Lez005-effort.pdf#page=7]])
+8. Tabella dei logical effort (INV, NAND2/3, NOR2/3) → [[logical-effort]] ([[Lez005-effort.pdf#page=8]])
+9. Esempio 1: NAND2 1x → INV 3x → [[ritardo-su-un-cammino]], [[logical-effort-cammini]] ([[Lez005-effort.pdf#page=9]])
+10. Esempio 2: NAND2 1x → NAND3 3x → [[ritardo-su-un-cammino]], [[logical-effort-cammini]] ([[Lez005-effort.pdf#page=10]])
+11. Limiti: ingressi non istantanei, capacità parassite interne → [[ritardo-su-un-cammino]] ([[Lez005-effort.pdf#page=11]])
+12. Capacità di diffusione interne (NAND3) → [[ritardo-su-un-cammino]] ([[Lez005-effort.pdf#page=12]])
+13. Logical effort della cella carry ($g_C = 2$, C privilegiato) → [[logical-effort]], [[full-adder]] ([[Lez005-effort.pdf#page=13]])
+14. Logical effort della cella sum → [[logical-effort]], [[full-adder]] ([[Lez005-effort.pdf#page=14]])
+15. Ritardo su un cammino: $9.33\,t_{p0}$ → [[ritardo-su-un-cammino]] ([[Lez005-effort.pdf#page=15]])
+16. Dimensionamento ottimo: il problema ($X_2$, $X_3$, $X_4$) → [[dimensionamento-ottimo]] ([[Lez005-effort.pdf#page=16]])
+17. Somma degli effort in funzione dei sizing → [[dimensionamento-ottimo]] ([[Lez005-effort.pdf#page=17]])
+18. Logical effort complessivo $G$ (definizione) → [[effort-complessivo]] ([[Lez005-effort.pdf#page=18]])
+19. $G = 25/9$, indipendente dal dimensionamento → [[effort-complessivo]] ([[Lez005-effort.pdf#page=19]])
+20. Electrical effort complessivo $H$ (definizione) → [[effort-complessivo]] ([[Lez005-effort.pdf#page=20]])
+21. $H = 5 = C_{out}/C_{in}$, indipendente dal dimensionamento → [[effort-complessivo]] ([[Lez005-effort.pdf#page=21]])
+22. Effort complessivo $F = GH = 125/9$ → [[effort-complessivo]] ([[Lez005-effort.pdf#page=22]])
+23. Minimizzare una somma a prodotto costante → [[dimensionamento-ottimo]] ([[Lez005-effort.pdf#page=23]])
+24. Derivazione per $n = 3$: termini uguali → [[dimensionamento-ottimo]] ([[Lez005-effort.pdf#page=24]])
+25. $f_i = F^{1/4} = 1.93$, $T_p = 7.72\,t_{p0}$ → [[dimensionamento-ottimo]] ([[Lez005-effort.pdf#page=25]])
+26. Sizing ottimi $X_2$, $X_3$, $X_4$ → [[dimensionamento-ottimo]] ([[Lez005-effort.pdf#page=26]])
+27. Addizionatore a propagazione del riporto: somma binaria → [[addizionatore-ripple-carry]] ([[Lez005-effort.pdf#page=27]])
+28. $n$ full-adder in cascata; struttura interna → [[addizionatore-ripple-carry]] ([[Lez005-effort.pdf#page=28]])
+29. Ritardo = $n$ volte il ritardo $c	o C_{out}$ → [[addizionatore-ripple-carry]] ([[Lez005-effort.pdf#page=29]])
+30. Cella carry con $X_c$ e invertitore con $X_i$ → [[addizionatore-ripple-carry]] ([[Lez005-effort.pdf#page=30]])
+31. $H = 1$, $G = 2$, $F = 2$, $T_{min} = 2\sqrt2\,t_{p0}$ → [[addizionatore-ripple-carry]] ([[Lez005-effort.pdf#page=31]])
+32. $X_i = \sqrt2\,X_c$ → [[addizionatore-ripple-carry]] ([[Lez005-effort.pdf#page=32]])
+33. $H = C_{out}/C_{in}$ non vale con diramazioni o fili → [[cammini-con-diramazioni]], [[effort-complessivo]] ([[Lez005-effort.pdf#page=33]])
+34. Capacità di interconnessione $3C_{go}$ e $2C_{go}$ → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=34]])
+35. $H 
+eq 5$ con i fili → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=35]])
+36. Funzione da minimizzare numericamente → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=36]])
+37. Soluzione con `fminsearch` → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=37]])
+38. Caso generale: reconvergent fanout → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=38]])
+39. Effort dei rami e $\max(f_2, f_3)$ → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=39]])
+40. Ottimo numerico, $d_{opt} = 16.45$ → [[cammini-con-diramazioni]] ([[Lez005-effort.pdf#page=40]])
+
+### Argomenti in ordine di PDF — appunti a mano
+
+- p.1 — percorso critico $C_{in}	o C_{out}$ del full-adder → [[logical-effort]], [[addizionatore-ripple-carry]] ([[lezione5_appunti_a_mano.pdf#page=1]])
+- p.1 — invertitore equivalente, NAND, NOR2 con larghezze e $g$ → [[logical-effort]] ([[lezione5_appunti_a_mano.pdf#page=1]])
+- p.1 — porta di riferimento, modello resistivo, $R = V_{DD}/(1.4I_{sat})$ → [[electrical-effort]] ([[lezione5_appunti_a_mano.pdf#page=1]])
+- p.1 — $t_{p0} = 0.69R_oC_{go}$, $C_{go} = 3C'_{ox}W_oL_o$, sizing di carico e driver → [[electrical-effort]] ([[lezione5_appunti_a_mano.pdf#page=1]])
+- p.1 — catena ×1, ×2, ×4 ($t_{p0}$ = 1 ps) e cosa si trascura → [[ritardo-su-un-cammino]], [[logical-effort-cammini]] ([[lezione5_appunti_a_mano.pdf#page=1]])
+- p.1 — NAND2: $t_p/t_{p0} = h\cdot g$ → [[logical-effort]] ([[lezione5_appunti_a_mano.pdf#page=1]])
+- p.2 — porta $\overline{ABC+DE}$, $g_A = 7/3$, $g_D = 2$, blocco 3x → [[logical-effort]] ([[lezione5_appunti_a_mano.pdf#page=2]])
+- p.2 — $g$ caratteristica del segnale; A in evidenza → [[logical-effort]] ([[lezione5_appunti_a_mano.pdf#page=2]])
+- p.2 — cammino «da intercorso» su $20C_{go}$ → [[ritardo-su-un-cammino]], [[logical-effort-cammini]] ([[lezione5_appunti_a_mano.pdf#page=2]])
+- p.2 — produttoria delle $h$; minimizzazione della somma → [[effort-complessivo]], [[dimensionamento-ottimo]] ([[lezione5_appunti_a_mano.pdf#page=2]])
+
+Esercizi collegati: [[logical-effort-cammini]]
+
+---
+
+## Lezione 6 — Latch e registri
+**PDF:** [[Lez006-latch-registri.pdf]] (pp. 1–44) · **Fonte:** [[latch-e-registri]]
+
+> Le pp. 2–6 sono appunti a mano inseriti nel PDF (✍️); da p.7 pagina PDF = slide + 5. Annotazioni a mano anche a pp. 22, 23, 44.
+
+### Percorso di lettura (file in ordine)
+
+Per capire tutta la lezione, leggi questi file in quest'ordine. Seguono l'ordine delle slide; gli appunti a mano sono integrati nelle stesse pagine.
+
+1. [[latch-e-flip-flop]] — pp. 7–10 (appunti p.2)
+2. [[latch-statico]] — p. 11 (appunti p.3: latch dinamico e retroazione)
+3. [[bistabile-e-metastabilita]] — appunti p.3 (prerequisito per capire il latch statico e la metastabilità)
+4. [[flip-flop-master-slave]] § definizione — pp. 12–13 (appunti p.2)
+5. [[parametri-di-timing-flip-flop]] — pp. 14–16 (appunti p.3)
+6. [[flip-flop-master-slave]] § derivazioni — pp. 17–21 (appunti p.4)
+7. [[reset-sincrono-e-asincrono]] — pp. 22–24
+8. [[caricamento-condizionale]] — pp. 25–26
+9. [[clock-overlap]] — pp. 27–28 (appunti p.4)
+10. [[latch-sram]] — pp. 29–33 e p. 38 (appunti p.5)
+11. [[latch-sris]] — pp. 34–37 (appunti p.5)
+12. [[registro-sense-amplifier]] — pp. 39–42 (appunti p.6)
+13. [[latch-impulsati]] — pp. 43–44
+
+Riepilogo finale: [[latch-e-registri]].
+
+### Argomenti in ordine di PDF
+
+1. Titolo: latch e registri → [[latch-e-registri]] ([[Lez006-latch-registri.pdf#page=1]])
+2. ✍️ Appunti: obiettivo, REG–COMB–REG, flip-flop edge-triggered vs D-latch, approccio master-slave → [[latch-e-flip-flop]], [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=2]])
+3. ✍️ Appunti: 3 metriche e metastabilità; latch dinamico; bistabile; latch con retroazione tagliata → [[parametri-di-timing-flip-flop]], [[latch-statico]], [[bistabile-e-metastabilita]] ([[Lez006-latch-registri.pdf#page=3]])
+4. ✍️ Appunti: flip-flop a TG, percorsi di $t_s$/$t_q$, $t_h=0$, $t_q>t_h$, overlap, TSPC → [[flip-flop-master-slave]], [[clock-overlap]] ([[Lez006-latch-registri.pdf#page=4]])
+5. ✍️ Appunti: latch SRAM a rapporto, duale, SRIS → [[latch-sram]], [[latch-sris]] ([[Lez006-latch-registri.pdf#page=5]])
+6. ✍️ Appunti: «strong arm», foto della lavagna → [[registro-sense-amplifier]] ([[Lez006-latch-registri.pdf#page=6]])
+7. D-latch: sensibile al livello, trasparenza e memorizzazione (slide 2) → [[latch-e-flip-flop]] ([[Lez006-latch-registri.pdf#page=7]])
+8. D-latch: diagramma temporale (slide 3) → [[latch-e-flip-flop]] ([[Lez006-latch-registri.pdf#page=8]])
+9. Flip-flop: sensibile al fronte, mai trasparente (slide 4) → [[latch-e-flip-flop]] ([[Lez006-latch-registri.pdf#page=9]])
+10. Flip-flop: diagramma temporale (slide 5) → [[latch-e-flip-flop]] ([[Lez006-latch-registri.pdf#page=10]])
+11. Latch statico a porte di trasmissione, due configurazioni (slide 6) → [[latch-statico]] ([[Lez006-latch-registri.pdf#page=11]])
+12. Flip-flop master-slave (slide 7) → [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=12]])
+13. Master-slave a transistori (slide 8) → [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=13]])
+14. Tempo di setup (slide 9) → [[parametri-di-timing-flip-flop]] ([[Lez006-latch-registri.pdf#page=14]])
+15. Tempo di hold (slide 10) → [[parametri-di-timing-flip-flop]] ([[Lez006-latch-registri.pdf#page=15]])
+16. Ritardo clock-to-q, riepilogo (slide 11) → [[parametri-di-timing-flip-flop]] ([[Lez006-latch-registri.pdf#page=16]])
+17. Stima dei parametri: ipotesi $t_i$, $t_m$ (slide 12) → [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=17]])
+18. Setup del master-slave: $t_s = 3t_i+t_m$ (slide 13) → [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=18]])
+19. Clock-to-q: $t_q = t_i+t_m$ (slide 14) → [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=19]])
+20. Hold: $t_h = 0$ (slide 15) → [[flip-flop-master-slave]] ([[Lez006-latch-registri.pdf#page=20]])
+21. Riepilogo timing, $t_s+t_q$, $t_q>t_h$ (slide 16) → [[flip-flop-master-slave]], [[parametri-di-timing-flip-flop]] ([[Lez006-latch-registri.pdf#page=21]])
+22. Reset sincrono e asincrono; mux (slide 17, ✍️ annotazione) → [[reset-sincrono-e-asincrono]] ([[Lez006-latch-registri.pdf#page=22]])
+23. Reset asincrono: nodi interni (slide 18, ✍️ annotazioni) → [[reset-sincrono-e-asincrono]] ([[Lez006-latch-registri.pdf#page=23]])
+24. Reset asincrono con NOR (slide 19) → [[reset-sincrono-e-asincrono]] ([[Lez006-latch-registri.pdf#page=24]])
+25. Caricamento condizionale: clock gating (slide 20) → [[caricamento-condizionale]] ([[Lez006-latch-registri.pdf#page=25]])
+26. Caricamento condizionale: mux (slide 21) → [[caricamento-condizionale]] ([[Lez006-latch-registri.pdf#page=26]])
+27. Clock overlap (slide 22) → [[clock-overlap]] ([[Lez006-latch-registri.pdf#page=27]])
+28. Registri avanzati: limiti e alternative (slide 23) → [[clock-overlap]] ([[Lez006-latch-registri.pdf#page=28]])
+29. SRAM-latch (slide 24) → [[latch-sram]] ([[Lez006-latch-registri.pdf#page=29]])
+30. SRAM-latch: dimensionamento a rapporto (slide 25) → [[latch-sram]] ([[Lez006-latch-registri.pdf#page=30]])
+31. SRAM-latch single-transistor-clocked (slide 26) → [[latch-sram]], [[bistabile-e-metastabilita]] ([[Lez006-latch-registri.pdf#page=31]])
+32. SRAM-latch duale (slide 27) → [[latch-sram]] ([[Lez006-latch-registri.pdf#page=32]])
+33. Registro SRAM-based, TSPC (slide 28) → [[latch-sram]] ([[Lez006-latch-registri.pdf#page=33]])
+34. Latch SRIS (slide 29) → [[latch-sris]] ([[Lez006-latch-registri.pdf#page=34]])
+35. SRIS: trasparenza (slide 30) → [[latch-sris]] ([[Lez006-latch-registri.pdf#page=35]])
+36. SRIS: memorizzazione (slide 31) → [[latch-sris]] ([[Lez006-latch-registri.pdf#page=36]])
+37. Registro SRIS (slide 32) → [[latch-sris]] ([[Lez006-latch-registri.pdf#page=37]])
+38. Latch e registri con logica embedded (slide 33) → [[latch-sram]] ([[Lez006-latch-registri.pdf#page=38]])
+39. Registro di tipo sense-amplifier (slide 34) → [[registro-sense-amplifier]] ([[Lez006-latch-registri.pdf#page=39]])
+40. Sense-amplifier: precarica (slide 35) → [[registro-sense-amplifier]] ([[Lez006-latch-registri.pdf#page=40]])
+41. Sense-amplifier: valutazione (slide 36) → [[registro-sense-amplifier]] ([[Lez006-latch-registri.pdf#page=41]])
+42. Sense-amplifier: proprietà (slide 37) → [[registro-sense-amplifier]] ([[Lez006-latch-registri.pdf#page=42]])
+43. Latch impulsati (slide 38) → [[latch-impulsati]] ([[Lez006-latch-registri.pdf#page=43]])
+44. SRAM-latch pulsati (slide 39, ✍️ annotazioni) → [[latch-impulsati]] ([[Lez006-latch-registri.pdf#page=44]])
+
 _Aggiornato: 2026-09-24 — aggiunta Lezione 3 (Lez003-MOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-24 — aggiunta Lezione 4 (Lez004-Richiami CMOS.pdf) con percorso di lettura_
+_Aggiornato: 2026-09-28 — aggiunta Lezione 5 (Lez005-effort.pdf + appunti a mano) con percorso di lettura_
+_Aggiornato: 2026-10-01 — aggiunta Lezione 6 (Lez006-latch-registri.pdf) con percorso di lettura_

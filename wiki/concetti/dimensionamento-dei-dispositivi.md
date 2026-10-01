@@ -85,6 +85,7 @@ La stessa logica si applica alle porte complesse: gate 1x, 2x, 4x ([[dimensionam
 - [[invertitore-cmos]]: fattore 2 del PMOS.
 - [[transistore-mos]]: già in Lez003 $L$ minima e $W$ grado di libertà ([[Lez003-MOS.pdf#page=5]]).
 - [[dimensionamento-porte-complesse]]: stessa regola sui cammini serie.
+- [[dimensionamento-ottimo]]: il compromesso sulla $W$ risolto quantitativamente per un cammino: stadi con effort uguali $F^{1/N}$ ([[Lez005-effort.pdf#page=25]]).
 
 ## Fonti
 
@@ -92,3 +93,4 @@ La stessa logica si applica alle porte complesse: gate 1x, 2x, 4x ([[dimensionam
 - [[Lez004-Richiami CMOS.pdf#page=14]], [[Lez004-Richiami CMOS.pdf#page=15]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

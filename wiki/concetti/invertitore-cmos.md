@@ -81,6 +81,7 @@ A parità di $W/L$ si ha $B_P < B_N$ **a causa della ridotta mobilità delle lac
 - [[modello-switch-level]]: $R_P$, $R_N$ e simmetria.
 - [[dimensionamento-dei-dispositivi]]: invertitori 1x, 2x, 5x.
 - [[conduzione-sottosoglia]]: $I_{OFF}$ dell'inverter con ingresso fermo ([[Lez003-MOS.pdf#page=42]]).
+- [[bistabile-e-metastabilita]]: due invertitori in anello formano il bistabile dei latch ([[Lez006-latch-registri.pdf#page=3]]).
 
 ## Fonti
 
@@ -88,3 +89,4 @@ A parità di $W/L$ si ha $B_P < B_N$ **a causa della ridotta mobilità delle lac
 - [[Lez004-Richiami CMOS.pdf#page=3]], [[Lez004-Richiami CMOS.pdf#page=12]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-10-01 — collegamenti alla Lez006 (latch e registri)_

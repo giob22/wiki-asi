@@ -65,6 +65,7 @@ Una sola porta complessa realizza una funzione che richiederebbe più porte elem
 - [[dimensionamento-porte-complesse]]: come scegliere le $W$ della porta così ottenuta.
 - [[full-adder]]: $C_{out}$ e $S$ realizzate con porte complesse.
 - [[sintesi-dimensionamento-porte-cmos]]: esercizi.
+- [[logical-effort]]: la topologia fissa il $g$ di ogni ingresso; fattorizzare la funzione (es. $\overline{A(B+C)}$) riduce il $g$ di un ingresso critico ([[lezione5_appunti_a_mano.pdf#page=2]]).
 
 ## Fonti
 
@@ -72,3 +73,4 @@ Una sola porta complessa realizza una funzione che richiederebbe più porte elem
 - [[Lez004-Richiami CMOS.pdf#page=23]], [[Lez004-Richiami CMOS.pdf#page=24]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

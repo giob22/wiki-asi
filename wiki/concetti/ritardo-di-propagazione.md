@@ -111,6 +111,7 @@ Il ritardo delle porte determina la velocità dei sistemi digitali. Le formule m
 - [[capacita-di-carico]]: cosa entra in $C$.
 - [[tempi-di-salita-e-discesa]]: effetto della pendenza dell'ingresso.
 - [[fo4]]: ritardo di riferimento della tecnologia.
+- [[electrical-effort]], [[ritardo-su-un-cammino]]: la Lez005 riscrive la stima come $t_{p0}\,g\,h$ e la estende ai cammini.
 
 ## Fonti
 
@@ -118,3 +119,4 @@ Il ritardo delle porte determina la velocità dei sistemi digitali. Le formule m
 - [[Lez004-Richiami CMOS.pdf#page=4]], [[Lez004-Richiami CMOS.pdf#page=5]], [[Lez004-Richiami CMOS.pdf#page=6]], [[Lez004-Richiami CMOS.pdf#page=7]], [[Lez004-Richiami CMOS.pdf#page=21]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

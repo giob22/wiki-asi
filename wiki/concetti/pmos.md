@@ -103,7 +103,7 @@ I circuiti CMOS usano **coppie** NMOS/PMOS ([[Lez003-MOS.pdf#page=2]]): per valu
 - [[alpha-power-law]]: modello NMOS da cui si ottiene quello PMOS.
 - [[strained-silicon]]: per il PMOS si usa compressione (SiGe), per l'NMOS trazione.
 - [[conduzione-sottosoglia]]: inverter CMOS e $I_{OFF}$.
-- [[invertitore-cmos]]: per la minore mobilità delle lacune il PMOS ha $W/L$ circa doppio per avere $R_Ppprox R_N$ ([[Lez004-Richiami CMOS.pdf#page=12]]).
+- [[invertitore-cmos]]: per la minore mobilità delle lacune il PMOS ha $W/L$ circa doppio per avere $R_P\approx R_N$ ([[Lez004-Richiami CMOS.pdf#page=12]]).
 - [[ritardo-di-propagazione]]: il PMOS carica il carico durante $t_{pLH}$ ([[Lez004-Richiami CMOS.pdf#page=5]]).
 
 ## Fonti

@@ -59,6 +59,7 @@ Nessuna formula in questa slide. Le conseguenze quantitative della regola sono:
 - [[porte-cmos-complesse]]: come costruire PUN e PDN da una funzione logica.
 - [[pmos]], [[transistore-mos]]: dispositivi delle due reti.
 - [[conduzione-sottosoglia]]: la corrente statica residua è $I_{OFF}$ della rete spenta.
+- [[latch-sram]]: controesempio, perché nel latch SRAM le due reti conducono insieme (logica a rapporto) ([[Lez006-latch-registri.pdf#page=30]]).
 
 ## Fonti
 
@@ -66,3 +67,4 @@ Nessuna formula in questa slide. Le conseguenze quantitative della regola sono:
 - [[Lez004-Richiami CMOS.pdf#page=2]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-10-01 — collegamenti alla Lez006 (latch e registri)_

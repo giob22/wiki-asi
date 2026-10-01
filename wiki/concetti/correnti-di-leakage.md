@@ -71,6 +71,7 @@ Il leakage non si ferma quando il circuito non commuta: produce **dissipazione d
 - [[transistore-mos]]: giunzioni pn (per $I_1$) e ossido di gate (per $I_3$).
 - [[utb-soi]], [[finfet]]: soluzioni tecnologiche contro il leakage.
 - [[dipendenza-dalla-temperatura]]: $I_{OFF}$ cresce con $T$.
+- [[latch-statico]]: il latch dinamico (porta di trasmissione + capacità) perde il dato per le correnti di leakage ([[Lez006-latch-registri.pdf#page=3]]).
 
 ## Fonti
 
@@ -78,3 +79,4 @@ Il leakage non si ferma quando il circuito non commuta: produce **dissipazione d
 - [[Lez003-MOS.pdf#page=34]], [[Lez003-MOS.pdf#page=35]], [[Lez003-MOS.pdf#page=36]], [[Lez003-MOS.pdf#page=37]], [[Lez003-MOS.pdf#page=38]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
+_Aggiornato: 2026-10-01 — collegamenti alla Lez006 (latch e registri)_

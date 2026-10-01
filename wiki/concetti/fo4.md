@@ -77,6 +77,7 @@ $$
 - [[capacita-di-carico]]: $C_L = 4C_{go}$, $C_{go} = 3C_{G,N}$.
 - [[dimensionamento-dei-dispositivi]]: scalare tutto insieme non cambia il ritardo.
 - [[ritardo-switch-level]]: esercizio con i numeri.
+- [[electrical-effort]]: $t_{p0} = FO4/4$ ≈ 1.8 ps è il ritardo intrinseco del metodo a effort; il FO4 è un invertitore con $h = 4$ ([[Lez005-effort.pdf#page=4]]).
 
 ## Fonti
 
@@ -84,3 +85,4 @@ $$
 - [[Lez004-Richiami CMOS.pdf#page=18]], [[Lez004-Richiami CMOS.pdf#page=19]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

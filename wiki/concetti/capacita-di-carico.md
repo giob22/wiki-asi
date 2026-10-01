@@ -77,6 +77,7 @@ $C_L$ è la $C$ di $t_p = 0.69RC$ ([[modello-switch-level]]). Senza una stima co
 - [[modello-switch-level]], [[ritardo-di-propagazione]]: la $C$ nel ritardo.
 - [[dimensionamento-dei-dispositivi]]: compromesso $R$ ↓ / $C_G$ ↑ al crescere di $W$.
 - [[fo4]]: carico $C_L = 4C_{go}$.
+- [[electrical-effort]], [[cammini-con-diramazioni]]: $h = C_L/C_{in}$; i fili $C_W$ rompono la relazione $H = C_{out}/C_{in}$ ([[Lez005-effort.pdf#page=33]]).
 
 ## Fonti
 
@@ -84,3 +85,4 @@ $C_L$ è la $C$ di $t_p = 0.69RC$ ([[modello-switch-level]]). Senza una stima co
 - [[Lez004-Richiami CMOS.pdf#page=13]], [[Lez004-Richiami CMOS.pdf#page=16]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

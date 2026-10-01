@@ -113,6 +113,7 @@ Con $L$ fissata al minimo della tecnologia ([[dimensionamento-dei-dispositivi]])
 - [[alpha-power-law]]: fornisce $I_{sat}$, e $B\propto W$ dà $R\propto1/W$.
 - [[capacita-di-carico]]: la $C$ del prodotto $RC$.
 - [[tempi-di-salita-e-discesa]]: lo stesso transitorio RC dà $t_{RISE}\approx2.2RC$.
+- [[electrical-effort]]: $t_p = 0.69R_oC_L$ riscritto come $t_{p0}h$; con il metodo a effort $R$ non serve più esplicitamente ([[Lez005-effort.pdf#page=3]], [[lezione5_appunti_a_mano.pdf#page=1]]).
 
 ## Fonti
 
@@ -120,3 +121,4 @@ Con $L$ fissata al minimo della tecnologia ([[dimensionamento-dei-dispositivi]])
 - [[Lez004-Richiami CMOS.pdf#page=8]], [[Lez004-Richiami CMOS.pdf#page=9]], [[Lez004-Richiami CMOS.pdf#page=10]], [[Lez004-Richiami CMOS.pdf#page=11]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

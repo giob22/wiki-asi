@@ -136,9 +136,29 @@ Il full-adder è realizzato come **«AOI + inverter»** due volte: una porta com
 
 🧩 Conteggio dei transistori dalle figure: cella del riporto 5 NMOS + 5 PMOS = 10, cella della somma 7 + 7 = 14, più due invertitori (4): **28 transistori** in tutto.
 
+## Logical effort delle celle (Lez005)
+
+> 📄 Fonte: [[Lez005-effort.pdf#page=13]], [[Lez005-effort.pdf#page=14]]
+
+Con il dimensionamento minimo di sopra, il logical effort di ogni ingresso è la somma delle larghezze dei gate collegati, divisa per $3W_o$ (l'invertitore minimo, [[logical-effort]]):
+
+| Cella | $g_A$ | $g_B$ | $g_C$ | $g_{\overline{C_{out}}}$ |
+|---|---|---|---|---|
+| carry | 12/3 = 4 | 12/3 = 4 | 6/3 = **2** | — |
+| sum | 15/3 = 5 | 15/3 = 5 | 15/3 = 5 | 6/3 = 2 |
+
+- Nella cella carry **l'ingresso C è privilegiato** rispetto ad A e B: ha il logical effort minimo. È l'ingresso del riporto entrante, cioè del cammino critico dell'[[addizionatore-ripple-carry]].
+- Negli appunti di lezione il cammino $C_{in}\to C_{out}$ è indicato come «percorso critico», da mettere «vicino all'uscita» ([[lezione5_appunti_a_mano.pdf#page=1]]). Nella cella carry il MOS comandato da C è infatti quello collegato al nodo d'uscita.
+
+![[schema-cella-carry.svg]]
+*🧩 Schema mio della cella carry con larghezze e calcolo di $g_A$, $g_B$, $g_C$.*
+
+![[schema-cella-sum.svg]]
+*🧩 Schema mio della cella sum con larghezze e calcolo di $g_A$ e $g_{\overline{C_{out}}}$.*
+
 ## Come si usa nel corso
 
-È l'esempio completo che mette insieme tutta la lezione: funzione logica → porte complesse ([[porte-cmos-complesse]]) → semplificazione per ridurre i MOS in serie → dimensionamento sul caso peggiore ([[dimensionamento-porte-complesse]]). Serve come blocco base per sommatori e moltiplicatori (p.29).
+È l'esempio completo che mette insieme tutta la lezione: funzione logica → porte complesse ([[porte-cmos-complesse]]) → semplificazione per ridurre i MOS in serie → dimensionamento sul caso peggiore ([[dimensionamento-porte-complesse]]). Serve come blocco base per sommatori e moltiplicatori (p.29). Nella Lez005 diventa la cella del ripple-carry, dimensionata con il metodo a effort ([[addizionatore-ripple-carry]]).
 
 > 🎯 Esame: tabella di verità e funzioni $C_{out}$, $S$; perché si usa $S = \overline{C_{out}}(a+b+c)+abc$; disegnare le celle ottimizzate, spiegare la semplificazione (rete che conduce solo con ingressi a 0) e ricavare le $W$ minime.
 
@@ -148,10 +168,13 @@ Il full-adder è realizzato come **«AOI + inverter»** due volte: una porta com
 - [[dimensionamento-porte-complesse]]: regola del cammino peggiore.
 - [[invertitore-cmos]]: invertitori finali e fattore 2 del PMOS.
 - [[sintesi-dimensionamento-porte-cmos]]: esercizi (casi 3 e 4).
+- [[logical-effort]], [[addizionatore-ripple-carry]]: logical effort delle celle e dimensionamento del cammino del riporto (Lez005).
 
 ## Fonti
 
 - [[richiami-logiche-cmos]]
 - [[Lez004-Richiami CMOS.pdf#page=29]] – [[Lez004-Richiami CMOS.pdf#page=36]]
+- [[electrical-logical-effort]]: [[Lez005-effort.pdf#page=13]], [[Lez005-effort.pdf#page=14]]; appunti [[lezione5_appunti_a_mano.pdf#page=1]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — logical effort delle celle (Lez005) e percorso critico dagli appunti_

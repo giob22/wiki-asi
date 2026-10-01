@@ -64,6 +64,7 @@ Il ritardo di una porta dipende anche dalla **pendenza del suo ingresso**, cioè
 - [[ritardo-di-propagazione]]: definizione a 50 % e limiti della stima.
 - [[modello-switch-level]]: stesso transitorio RC ($t_p = 0.69RC$, $t_{RISE}\approx2.2RC$).
 - [[ritardo-switch-level]]: esempio a due stadi (caso 4).
+- [[ritardo-su-un-cammino]]: il metodo a effort ha lo stesso limite, cioè suppone ingressi che cambiano istantaneamente ([[Lez005-effort.pdf#page=11]]).
 
 ## Fonti
 
@@ -71,3 +72,4 @@ Il ritardo di una porta dipende anche dalla **pendenza del suo ingresso**, cioè
 - [[Lez004-Richiami CMOS.pdf#page=21]], [[Lez004-Richiami CMOS.pdf#page=22]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_

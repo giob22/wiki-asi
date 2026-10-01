@@ -101,6 +101,7 @@ Permette di trattare ogni porta complessa come un invertitore equivalente di "fo
 - [[dimensionamento-dei-dispositivi]]: versioni $k$x.
 - [[full-adder]]: dimensionamento delle celle di riporto e somma.
 - [[sintesi-dimensionamento-porte-cmos]]: esercizi svolti.
+- [[logical-effort]]: dalle larghezze così ottenute si calcola il $g$ di ogni ingresso, cioè $\sum W/(3W_o)$ ([[Lez005-effort.pdf#page=13]]).
 
 ## Fonti
 
@@ -108,3 +109,4 @@ Permette di trattare ogni porta complessa come un invertitore equivalente di "fo
 - [[Lez004-Richiami CMOS.pdf#page=25]], [[Lez004-Richiami CMOS.pdf#page=26]], [[Lez004-Richiami CMOS.pdf#page=27]], [[Lez004-Richiami CMOS.pdf#page=28]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
+_Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_
