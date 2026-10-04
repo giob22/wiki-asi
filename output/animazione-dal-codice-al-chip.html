@@ -1,0 +1,820 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dal codice al chip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco di lavoro di un tool EDA. Due percorsi (flusso cell-based e quattro approcci) con il palco animato a sinistra, la scheda del passo a destra e la timeline sotto; glossario fisso in fondo. */
+:root{
+  --bg:#eef1f2; --surface:#fafbfb; --stage:#e3e8ea; --ink:#18232b; --muted:#56636c; --line:#cbd4d8;
+  --accent:#0f7c86; --accent-soft:#cde8ea; --focus:#2b6cb0; --good:#2f8a4a; --bad:#c2412f; --warn:#a86a00;
+  --mh:#3f6fd1; --mv:#9a4fc4; --via:#1d2b36; --rail:#7d8a93; --cell:#f4f6f7; --cellline:#8d9aa3;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12171b; --surface:#192026; --stage:#20282f; --ink:#e3e8ea; --muted:#9eabb3; --line:#33404a;
+  --accent:#4cc3cc; --accent-soft:#16383c; --focus:#7fb2ee; --good:#5cc47a; --bad:#f07a66; --warn:#e9b04a;
+  --mh:#6f9bff; --mv:#c58af0; --via:#e3e8ea; --rail:#7f8d97; --cell:#262f37; --cellline:#6d7b85; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#12171b; --surface:#192026; --stage:#20282f; --ink:#e3e8ea; --muted:#9eabb3; --line:#33404a;
+  --accent:#4cc3cc; --accent-soft:#16383c; --focus:#7fb2ee; --good:#5cc47a; --bad:#f07a66; --warn:#e9b04a;
+  --mh:#6f9bff; --mv:#c58af0; --via:#e3e8ea; --rail:#7f8d97; --cell:#262f37; --cellline:#6d7b85; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 48px;display:grid;gap:22px}
+header{display:grid;gap:6px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font-family:var(--f-display);font-size:18px;font-weight:600;padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.bench{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:880px){.bench{grid-template-columns:1fr}}
+.stagebox{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;min-width:0}
+.stagebox svg{width:100%;height:auto;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:500}
+.speed{display:flex;gap:6px;align-items:center;margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.speed input{accent-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:grid;gap:12px;min-width:0}
+.card .num{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:0;text-wrap:balance}
+.card p{margin:0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;margin:0}
+.facts dt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+.facts dd{margin:0}
+.ex{border-left:3px solid var(--accent);padding-left:12px;font-size:15px}
+.ex b{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;display:block;font-weight:500}
+.why{font-size:14.5px;color:var(--muted)}
+.ref{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.stack{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.stack li{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:4px;border:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.stack li.c{background:var(--accent-soft);border-color:var(--accent)}
+.stack li.p{background:repeating-linear-gradient(135deg,var(--stage) 0 6px,var(--surface) 6px 12px);color:var(--muted)}
+.meters{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:13.5px;align-items:center;justify-content:start}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--accent);display:inline-block}
+.dots i.on{background:var(--accent)}
+.timeline{display:grid;gap:6px;overflow-x:auto}
+.timeline button{display:grid;gap:2px;text-align:left;padding:8px;font-family:var(--f-body);font-size:12.5px;line-height:1.2;min-width:0}
+.timeline button .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.timeline button[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.timeline button.done .n{color:var(--accent)}
+@media (max-width:700px){.timeline{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:10px;border-radius:2px;display:inline-block}
+section h2.sec{font-family:var(--f-display);font-size:26px;font-weight:600;margin:0 0 4px}
+.note{font-size:13.5px;color:var(--muted);max-width:85ch;margin:0}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.term h3{font-family:var(--f-display);font-size:20px;font-weight:600;margin:0;line-height:1.1}
+.term p{margin:0;font-size:14.5px}
+.term .in{font-size:14px;color:var(--ink);border-left:3px solid var(--accent);padding-left:10px}
+.term .r{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+/* SVG */
+#stage text{white-space:pre;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.t{fill:var(--ink);font-family:var(--f-mono);font-size:13px}
+.tm{fill:var(--muted);font-family:var(--f-mono);font-size:11.5px}
+.ts{fill:var(--ink);font-family:var(--f-mono);font-size:11px}
+.th{fill:var(--ink);font-family:var(--f-display);font-size:19px;font-weight:600}
+.ta{fill:var(--accent);font-family:var(--f-mono);font-size:12px}
+.tb{fill:var(--bad);font-family:var(--f-mono);font-size:12px}
+.tg{fill:var(--good);font-family:var(--f-mono);font-size:12px}
+.tw{fill:var(--warn);font-family:var(--f-mono);font-size:12px}
+.paper{fill:var(--surface);stroke:var(--line)}
+.box{fill:var(--surface);stroke:var(--cellline);stroke-width:1.4}
+.boxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.wire{fill:none;stroke:var(--ink);stroke-width:1.8}
+.wirea{fill:none;stroke:var(--accent);stroke-width:3}
+.wirem{fill:none;stroke:var(--muted);stroke-width:1.3}
+.dash{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.dot{fill:var(--ink)}
+.dota{fill:var(--accent)}
+.gate{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.gatea{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2}
+.cell{fill:var(--cell);stroke:var(--cellline);stroke-width:1.2}
+.rail{fill:var(--rail)}
+.mh{stroke:var(--mh);stroke-width:4;fill:none;stroke-linecap:square}
+.mv{stroke:var(--mv);stroke-width:4;fill:none;stroke-linecap:square}
+.via{fill:var(--via)}
+.fa{fill:var(--accent)}
+.fg{fill:var(--good)}
+.fb{fill:var(--bad)}
+.fm{fill:var(--muted)}
+.fl{fill:var(--line)}
+.fs{fill:var(--surface)}
+.fst{fill:var(--stage)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Architettura dei Sistemi Integrati · Lezione 2, tecniche di progetto</div>
+    <h1>Dal codice al chip, un circuito alla volta</h1>
+    <p class="lede">Un solo circuito, piccolo e già noto dal corso, segue tutto il flusso: il <b>riporto del full-adder</b> (y = 1 se almeno due fra a, b, c valgono 1) memorizzato in un registro. Nella prima scheda vedi cosa produce ogni fase del flusso a celle standard. Nella seconda vedi lo stesso circuito realizzato con FPGA, structured ASIC, celle standard e full-custom.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Percorso">
+    <button role="tab" id="tab-flusso" aria-selected="true" aria-controls="bench">Il flusso, fase per fase</button>
+    <button role="tab" id="tab-approcci" aria-selected="false" aria-controls="bench">Quattro approcci</button>
+  </div>
+
+  <div class="bench" id="bench">
+    <div class="stagebox">
+      <svg id="stage" viewBox="0 0 800 440" role="img" aria-label="Animazione della fase corrente"></svg>
+      <div class="controls">
+        <button id="prev" aria-label="Passo precedente">◀ Indietro</button>
+        <button id="play" class="primary" aria-label="Avvia o ferma l'animazione">▶ Avvia</button>
+        <button id="next" aria-label="Passo successivo">Avanti ▶</button>
+        <button id="replay" aria-label="Ripeti il passo">↺ Ripeti passo</button>
+        <label class="speed" for="spd">velocità <input id="spd" type="range" min="0.5" max="2.5" step="0.25" value="1"></label>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <article class="card" aria-live="polite">
+      <div class="num" id="cnum"></div>
+      <h2 id="ctitle"></h2>
+      <p id="cwhat"></p>
+      <div id="cmid"></div>
+      <p class="ex" id="cex"></p>
+      <p class="why" id="cwhy"></p>
+      <p class="ref" id="cref"></p>
+    </article>
+  </div>
+
+  <nav class="timeline" id="tl" aria-label="Passi"></nav>
+
+  <section>
+    <h2 class="sec">Le parole, nel nostro circuito</h2>
+    <p class="note">Ogni termine con il suo significato e con quello che è, concretamente, nel riporto registrato. I nomi delle celle (NAND2_X1, DFF_X1) sono di esempio: ogni libreria usa la sua convenzione, qui «X1» e «X2» indicano la versione 1x e 2x della stessa porta.</p>
+    <div class="gloss">
+      <div class="term"><h3>Porta logica (gate)</h3><p>Una funzione logica elementare: INV, NAND, NOR, AOI… È un concetto astratto, senza forma né dimensioni.</p><p class="in">Nel circuito: «una NAND a 2 ingressi che fa il prodotto a·b negato».</p><span class="r">Lez002 p.8</span></div>
+      <div class="term"><h3>Gate del MOS</h3><p>Stessa parola, altra cosa: il terminale di controllo di un transistore, cioè la striscia di polisilicio sopra il canale.</p><p class="in">Nel circuito: dentro la cella NAND2 ci sono 2 strisce di poly; ognuna fa da gate a un NMOS e a un PMOS.</p><span class="r">Lez003 · Lez001 p.29</span></div>
+      <div class="term"><h3>Cella (standard cell)</h3><p>Il layout già disegnato, verificato e caratterizzato di una porta in una certa dimensione. Altezza fissa, pin in posizione nota, tabella di ritardi e potenza.</p><p class="in">Nel circuito: NAND2_X1, NAND3_X1, DFF_X1. La NAND3 di p.34 è proprio una cella così.</p><span class="r">Lez002 pp.20–21, 33–34</span></div>
+      <div class="term"><h3>Libreria</h3><p>L'insieme delle celle disponibili per una tecnologia, fornito e pre-caratterizzato dalla fonderia. La stessa funzione esiste in più dimensioni.</p><p class="in">Nel circuito: la sintesi sceglie NAND2_X1 fra INV_X1, NAND2_X1, NAND2_X2, NAND3_X1, NOR2_X1, AOI21_X1, DFF_X1…</p><span class="r">Lez002 pp.8, 20</span></div>
+      <div class="term"><h3>Istanza</h3><p>Una copia di una cella usata nel progetto, con un suo nome. La cella è il timbro, l'istanza è l'impronta.</p><p class="in">Nel circuito: U1, U2 e U3 sono tre istanze della stessa cella NAND2_X1.</p><span class="r">elaborazione su Lez002 p.8</span></div>
+      <div class="term"><h3>Pin</h3><p>Un terminale di ingresso o di uscita di una cella. Della cella si conosce la posizione esatta di ogni pin, che serve al routing.</p><p class="in">Nel circuito: A, B e Y di U1; D, CK e Q della DFF U5.</p><span class="r">Lez002 pp.33–34</span></div>
+      <div class="term"><h3>Net</h3><p>Un collegamento elettrico: l'insieme dei pin che vanno uniti. Dopo il routing diventa un insieme di fili e vie.</p><p class="in">Nel circuito: la net n1 unisce U1.Y e U4.A; la net a unisce l'ingresso a, U1.A e U2.A.</p><span class="r">Lez002 pp.27, 49</span></div>
+      <div class="term"><h3>Fan-out</h3><p>Quanti ingressi di porta pilota una net. Il wireload model usa il fan-out e l'area del blocco per stimare la capacità del filo.</p><p class="in">Nel circuito: la net a ha fan-out 2 (U1.A e U2.A), la net d ha fan-out 1 (U5.D).</p><span class="r">Lez002 pp.25–26</span></div>
+      <div class="term"><h3>Netlist</h3><p>Il listato che elenca le istanze usate e descrive come sono collegate. È l'uscita del front-end e l'ingresso del back-end.</p><p class="in">Nel circuito: 5 righe, una per istanza (vedi la fase 5).</p><span class="r">Lez002 pp.8, 23</span></div>
+      <div class="term"><h3>Vincoli di timing</h3><p>I requisiti di temporizzazione dati al programma di sintesi, a partire dalla frequenza di clock. La sintesi sceglie e dimensiona le celle per rispettarli.</p><p class="in">Nel circuito: periodo di 2 ns (500 MHz), da rispettare sul cammino U1 → U4 → U5.</p><span class="r">Lez002 p.22</span></div>
+      <div class="term"><h3>Riga (row)</h3><p>Una fila di celle affiancate. Avendo tutte la stessa altezza, i binari VDD e GND si collegano da soli.</p><p class="in">Nel circuito: U1 U2 U3 U4 U5 in fila, con i binari continui sopra e sotto.</p><span class="r">Lez002 p.21</span></div>
+      <div class="term"><h3>Canale e traccia</h3><p>Il canale è lo spazio fra due righe dove passano i fili; le tracce sono le corsie orizzontali del canale. Con molti livelli di metal si passa anche sopra le celle.</p><p class="in">Nel circuito: a, b, c, d e clk corrono su tracce sopra la riga; n1, n2, n3 e y sotto.</p><span class="r">Lez002 pp.35–41, 44</span></div>
+      <div class="term"><h3>Feedthrough</h3><p>Una cella senza logica che lascia passare un filo verticale attraverso una riga, quando i livelli di metal sono pochi.</p><p class="in">Nel circuito: non serve, perché con molti livelli di metal il filo passa sopra le celle.</p><span class="r">Lez001 p.57</span></div>
+      <div class="term"><h3>Macro / IP</h3><p>Un blocco grande già pronto (RAM, moltiplicatore, processore) che non si costruisce con le celle: si piazza a parte nel floorplan.</p><p class="in">Nel circuito: la RAM che compare nel floorplan accanto alle righe di celle.</p><span class="r">Lez002 pp.30–31 · Lez001 p.57</span></div>
+      <div class="term"><h3>Chiusura del timing</h3><p>Le iterazioni fra sintesi e place and route finché, con i fili veri, ogni cammino fra due registri sta dentro il periodo di clock.</p><p class="in">Nel circuito: il cammino U1 → U4 → U5 sfora dopo il routing; U4 diventa NAND3_X2 e rientra.</p><span class="r">Lez002 pp.24, 28</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SV = $("stage");
+  const cl = x => Math.max(0, Math.min(1, x));
+  const sg = (p, a, b) => cl((p - a) / (b - a));
+  const ez = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const T = (x, y, s, c = "t", a = "start", extra = "") => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" ${extra}>${esc(s)}</text>`;
+  const R = (x, y, w, h, c, extra = "") => `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" class="${c}" ${extra}/>`;
+  const L = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+  const op = (o, s) => o <= 0 ? "" : `<g opacity="${o.toFixed(3)}">${s}</g>`;
+
+  // polilinea disegnata fino alla frazione f della sua lunghezza
+  function part(pts, f) {
+    if (f <= 0) return [];
+    let tot = 0; const seg = [];
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); seg.push(d); tot += d; }
+    let left = tot * cl(f); const out = [pts[0]];
+    for (let i = 1; i < pts.length; i++) {
+      if (left >= seg[i-1]) { out.push(pts[i]); left -= seg[i-1]; }
+      else { const t = seg[i-1] ? left / seg[i-1] : 0; out.push([lerp(pts[i-1][0], pts[i][0], t), lerp(pts[i-1][1], pts[i][1], t)]); break; }
+    }
+    return out;
+  }
+  const PL = (pts, c, f = 1) => { const q = part(pts, f); return q.length < 2 ? "" : `<polyline points="${q.map(v => v.join(",")).join(" ")}" class="${c}"/>`; };
+
+  // ================= schema a porte (fasi 4-5) =================
+  const RAIL = { a: 120, b: 160, c: 200 };
+  const G = {
+    U1: { x: 300, y: 110, n: 2, cell: "NAND2_X1" },
+    U2: { x: 300, y: 200, n: 2, cell: "NAND2_X1" },
+    U3: { x: 300, y: 290, n: 2, cell: "NAND2_X1" },
+    U4: { x: 470, y: 200, n: 3, cell: "NAND3_X1" }
+  };
+  function nandShape(g, cls) {
+    const h = g.n === 3 ? 72 : 50, w = g.n === 3 ? 75 : 65, x = g.x, y = g.y - h/2, r = h/2;
+    return `<path d="M${x},${y} H${x+w-r} A${r},${r} 0 0 1 ${x+w-r},${y+h} H${x} Z" class="${cls}"/><circle cx="${x+w+5}" cy="${g.y}" r="5" class="${cls}"/>`;
+  }
+  const pinY = (g, k) => g.n === 3 ? g.y - 20 + 20*k : g.y - 12 + 24*k;
+  const outX = g => g.x + (g.n === 3 ? 75 : 65) + 10;
+  const FF = { x: 610, y: 165, w: 80, h: 90 };
+  function ffShape(cls) {
+    const { x, y, w, h } = FF;
+    return R(x, y, w, h, cls) + `<path d="M${x},${y+h-28} l12,8 l-12,8" class="wire"/>` +
+      T(x+8, y+40, "D", "ts") + T(x+20, y+h-14, "CK", "ts") + T(x+w-8, y+40, "Q", "ts", "end") + T(x+w/2, y-8, "U5 · DFF_X1", "tm", "middle");
+  }
+  function schemNets(f = 1, hl = null) {
+    const out = [];
+    const W = (pts, net) => out.push(PL(pts, hl === net ? "wirea" : "wire", f));
+    // rotaie degli ingressi
+    for (const [k, x] of Object.entries(RAIL)) { W([[x, 62], [x, 318]], k); }
+    const br = (x, g, k, net) => { W([[x, pinY(g, k)], [g.x, pinY(g, k)]], net); out.push(op(f, `<circle cx="${x}" cy="${pinY(g,k)}" r="3.5" class="dot"/>`)); };
+    br(RAIL.a, G.U1, 0, "a"); br(RAIL.b, G.U1, 1, "b");
+    br(RAIL.a, G.U2, 0, "a"); br(RAIL.c, G.U2, 1, "c");
+    br(RAIL.b, G.U3, 0, "b"); br(RAIL.c, G.U3, 1, "c");
+    W([[outX(G.U1), 110], [415, 110], [415, pinY(G.U4, 0)], [470, pinY(G.U4, 0)]], "n1");
+    W([[outX(G.U2), 200], [470, 200]], "n2");
+    W([[outX(G.U3), 290], [430, 290], [430, pinY(G.U4, 2)], [470, pinY(G.U4, 2)]], "n3");
+    W([[outX(G.U4), 200], [FF.x, 200]], "d");
+    W([[FF.x + FF.w, 200], [760, 200]], "y");
+    W([[590, 340], [590, FF.y + FF.h - 20], [FF.x, FF.y + FF.h - 20]], "clk");
+    return out.join("");
+  }
+  function schemLabels(o = 1) {
+    return op(o, T(RAIL.a, 54, "a", "t", "middle") + T(RAIL.b, 54, "b", "t", "middle") + T(RAIL.c, 54, "c", "t", "middle") +
+      T(395, 102, "n1", "ta") + T(420, 193, "n2", "ta") + T(395, 284, "n3", "ta") + T(575, 193, "d", "ta") + T(765, 205, "y", "t") + T(590, 356, "clk", "t", "middle"));
+  }
+  function schemGates(o = {}, hl = null) {
+    let s = "";
+    for (const [k, g] of Object.entries(G)) {
+      const a = o[k] === undefined ? 1 : o[k];
+      s += op(a, nandShape(g, hl === k ? "gatea" : "gate") + T(g.x + 22, g.y + 4, k, "ts", "middle"));
+    }
+    const a5 = o.U5 === undefined ? 1 : o.U5;
+    s += op(a5, ffShape(hl === "U5" ? "boxa" : "box"));
+    return s;
+  }
+
+  // ================= riga di celle (fasi 7-9, approcci) =================
+  const CELLS = [
+    { id: "U1", type: "NAND2_X1", w: 70, pins: [["A", .3], ["B", .55], ["Y", .82]], poly: [.3, .55] },
+    { id: "U2", type: "NAND2_X1", w: 70, pins: [["A", .3], ["B", .55], ["Y", .82]], poly: [.3, .55] },
+    { id: "U3", type: "NAND2_X1", w: 70, pins: [["A", .3], ["B", .55], ["Y", .82]], poly: [.3, .55] },
+    { id: "U4", type: "NAND3_X1", w: 95, pins: [["A", .22], ["B", .42], ["C", .62], ["Y", .85]], poly: [.22, .42, .62] },
+    { id: "U5", type: "DFF_X1", w: 210, pins: [["D", .08], ["CK", .2], ["Q", .92]], poly: [.08, .2, .3, .4, .5, .6, .7, .8] }
+  ];
+  const ROW = { y0: 150, y1: 270, pin: 210 };
+  function rowGeom(u4w = 95) {
+    const ws = CELLS.map(c => c.id === "U4" ? u4w : c.w);
+    const tot = ws.reduce((a, b) => a + b, 0);
+    let x = Math.round((800 - tot) / 2) - 10;
+    const g = {};
+    CELLS.forEach((c, i) => {
+      const w = ws[i]; const pins = {};
+      c.pins.forEach(([n, f]) => { pins[n] = Math.round(x + f * w); });
+      g[c.id] = { x, w, pins, c }; x += w;
+    });
+    return g;
+  }
+  function drawCell(gc, dx = 0, dy = 0, hl = false, label = true) {
+    const { x, w, c } = gc; const X = x + dx, y0 = ROW.y0 + dy, y1 = ROW.y1 + dy;
+    let s = R(X, y0, w, y1 - y0, hl ? "boxa" : "cell");
+    s += R(X, y0, w, 11, "rail") + R(X, y1 - 11, w, 11, "rail");
+    s += `<rect x="${X+5}" y="${y0+20}" width="${w-10}" height="26" fill="#e8a25c" opacity=".55"/>`;
+    s += `<rect x="${X+5}" y="${y1-46}" width="${w-10}" height="20" fill="#6f9ad8" opacity=".55"/>`;
+    c.poly.forEach(f => { s += `<rect x="${X + f*w - 3}" y="${y0+14}" width="6" height="${y1-y0-28}" fill="#cf5a4c" opacity=".85"/>`; });
+    c.pins.forEach(([n, f]) => { s += `<rect x="${X + f*w - 5}" y="${ROW.pin + dy - 5}" width="10" height="10" class="via"/>`; });
+    if (label) s += T(X + w/2, y1 + 16, gc.c.id, "ts", "middle") + T(X + w/2, y1 + 29, gc.c.type, "tm", "middle");
+    return s;
+  }
+  function routes(g) {
+    const P = (id, n) => g[id].pins[n];
+    const py = ROW.pin;
+    return [
+      { net: "a", lab: [30, 56], segs: [[[30, 60], [P("U2","A"), 60]], [[P("U1","A"), 60], [P("U1","A"), py]], [[P("U2","A"), 60], [P("U2","A"), py]]] },
+      { net: "b", lab: [30, 76], segs: [[[30, 80], [P("U3","A"), 80]], [[P("U1","B"), 80], [P("U1","B"), py]], [[P("U3","A"), 80], [P("U3","A"), py]]] },
+      { net: "c", lab: [30, 96], segs: [[[30, 100], [P("U3","B"), 100]], [[P("U2","B"), 100], [P("U2","B"), py]], [[P("U3","B"), 100], [P("U3","B"), py]]] },
+      { net: "n1", segs: [[[P("U1","Y"), py], [P("U1","Y"), 315], [P("U4","A"), 315], [P("U4","A"), py]]] },
+      { net: "n2", segs: [[[P("U2","Y"), py], [P("U2","Y"), 335], [P("U4","B"), 335], [P("U4","B"), py]]] },
+      { net: "n3", segs: [[[P("U3","Y"), py], [P("U3","Y"), 355], [P("U4","C"), 355], [P("U4","C"), py]]] },
+      { net: "d", segs: [[[P("U4","Y"), py], [P("U4","Y"), 120], [P("U5","D"), 120], [P("U5","D"), py]]] },
+      { net: "clk", lab: [30, 131], segs: [[[30, 135], [P("U5","CK"), 135], [P("U5","CK"), py]]] },
+      { net: "y", segs: [[[P("U5","Q"), py], [P("U5","Q"), 375], [770, 375]]] }
+    ];
+  }
+  // disegna una polilinea a tratti: orizzontali in metal4 (mh), verticali in metal3 (mv)
+  function metal(pts, f, hl) {
+    const q = part(pts, f); let s = "";
+    for (let i = 1; i < q.length; i++) {
+      const hor = Math.abs(q[i][1] - q[i-1][1]) < .5;
+      s += `<line x1="${q[i-1][0]}" y1="${q[i-1][1]}" x2="${q[i][0]}" y2="${q[i][1]}" class="${hl ? "wirea" : (hor ? "mh" : "mv")}"/>`;
+      if (i < q.length - 1 || f >= 1) s += `<rect x="${q[i][0]-3.5}" y="${q[i][1]-3.5}" width="7" height="7" class="via"/>`;
+    }
+    return s;
+  }
+  function drawRoutes(g, p, hlNets = []) {
+    const rs = routes(g); let s = "";
+    rs.forEach((r, i) => {
+      const f = sg(p, i / rs.length, (i + 1) / rs.length);
+      if (f <= 0) return;
+      r.segs.forEach(seg => { s += metal(seg, f, hlNets.includes(r.net)); });
+      const lp = r.lab || [r.segs[0][0][0] + 6, r.segs[0][0][1] + (r.segs[0][1][1] > ROW.pin ? 60 : -60)];
+      if (r.lab) s += op(f, T(lp[0], lp[1] - 6, r.net, "ta"));
+    });
+    // etichette delle net interne
+    if (p >= .99) {
+      const P = (id, n) => g[id].pins[n];
+      s += T((P("U1","Y") + P("U4","A"))/2, 311, "n1", "ta", "middle") + T((P("U2","Y") + P("U4","B"))/2, 331, "n2", "ta", "middle") +
+           T((P("U3","Y") + P("U4","C"))/2, 351, "n3", "ta", "middle") + T((P("U4","Y") + P("U5","D"))/2, 116, "d", "ta", "middle") + T(775, 379, "y", "ta");
+    }
+    return s;
+  }
+  function drawRow(g, opts = {}) {
+    let s = "";
+    CELLS.forEach(c => { s += drawCell(g[c.id], 0, 0, (opts.hl || []).includes(c.id), opts.label !== false); });
+    return s;
+  }
+
+  // ================= FASI DEL FLUSSO =================
+  const FLOW = [
+    { t: "Specifiche", ph: "Front-end · specifiche", ref: "Lez002 p.4",
+      io: ["l'idea di chi commissiona il circuito", "un elenco di requisiti in linguaggio naturale"],
+      what: "Si scrive cosa deve fare il circuito e con quali prestazioni: frequenza di clock, potenza dissipata, area sul chip.",
+      ex: "«A ogni fronte del clock y vale 1 se almeno due fra a, b, c valgono 1. Clock di almeno 500 MHz, area minima.» I numeri sono di esempio.",
+      why: "I requisiti in linguaggio naturale possono essere incompleti o contraddittori: qui nessuno dice quanto vale y all'accensione.",
+      draw(p) {
+        const lines = [
+          ["1. Ingressi a, b, c; uscita y; clock clk.", "t"],
+          ["2. A ogni fronte di salita del clock:", "t"],
+          ["   y = 1 se almeno due fra a, b, c valgono 1.", "t"],
+          ["3. Frequenza di clock ≥ 500 MHz.", "t"],
+          ["4. Area minima, potenza bassa.", "t"],
+          ["?  Quanto vale y all'accensione? (non detto)", "tw"]
+        ];
+        let s = R(150, 30, 500, 380, "paper", 'rx="6"') + T(180, 72, "Specifica — riporto registrato", "th");
+        s += L(180, 86, 620, 86, "dash");
+        lines.forEach(([txt, c], i) => {
+          const f = sg(p, .05 + i * .14, .17 + i * .14);
+          if (f > 0) s += T(180, 128 + i * 40, txt.slice(0, Math.ceil(txt.length * f)), c);
+        });
+        s += op(sg(p, .9, 1), R(470, 360, 160, 30, "boxa", 'rx="4"') + T(550, 380, "linguaggio naturale", "ta", "middle"));
+        return s;
+      } },
+    { t: "Modello comportamentale", ph: "Front-end · comportamentale", ref: "Lez002 p.5",
+      io: ["le specifiche", "un programma eseguibile (C, MATLAB) + vettori di test"],
+      what: "Il comportamento diventa un programma che si può eseguire. Si simula con vettori di test e si controlla che rispetti le specifiche.",
+      ex: "maggioranza(a,b,c) restituisce a+b+c ≥ 2. Le 8 combinazioni di ingresso hanno ciascuna un risultato atteso, e il programma le passa tutte.",
+      why: "Non ci sono ancora clock, porte o transistori: solo cosa calcolare. La descrizione però è univoca, a differenza delle specifiche.",
+      draw(p) {
+        const code = ["int maggioranza(int a, int b, int c)", "{", "    return (a + b + c) >= 2;", "}", "", "/* prova su tutti i vettori */", "for (v = 0; v < 8; v++)", "    verifica(maggioranza(v>>2&1,", "                         v>>1&1, v&1));"];
+        let s = R(24, 30, 400, 380, "paper", 'rx="6"') + T(40, 58, "modello.c", "tm");
+        code.forEach((c, i) => { s += op(sg(p, i * .04, i * .04 + .08), T(40, 92 + i * 24, c, "ts")); });
+        s += R(450, 30, 326, 380, "paper", 'rx="6"');
+        s += T(480, 62, "a", "tm", "middle") + T(515, 62, "b", "tm", "middle") + T(550, 62, "c", "tm", "middle") + T(625, 62, "atteso", "tm", "middle") + T(715, 62, "ottenuto", "tm", "middle");
+        s += L(465, 72, 760, 72, "dash");
+        for (let v = 0; v < 8; v++) {
+          const a = v >> 2 & 1, b = v >> 1 & 1, c = v & 1, y = (a + b + c) >= 2 ? 1 : 0;
+          const f = sg(p, .3 + v * .08, .36 + v * .08); const Y = 104 + v * 38;
+          s += op(f, T(480, Y, a, "t", "middle") + T(515, Y, b, "t", "middle") + T(550, Y, c, "t", "middle") + T(625, Y, y, "t", "middle") +
+            T(700, Y, y, "t", "middle") + T(728, Y, "✓", "tg", "middle"));
+        }
+        return s;
+      } },
+    { t: "Descrizione RTL", ph: "Front-end · RTL", ref: "Lez002 pp.6–7",
+      io: ["il modello comportamentale", "codice HDL (Verilog, VHDL): registri + logica combinatoria"],
+      what: "Si sceglie l'architettura: quali registri ci sono e quale logica combinatoria sta fra un registro e l'altro. Il comportamento è noto ciclo per ciclo di clock.",
+      ex: "Un registro (y) e un blocco combinatorio (la maggioranza) davanti al suo ingresso D. Nelle forme d'onda y cambia solo sui fronti di salita del clock, con i valori campionati in quel momento.",
+      why: "Prima del primo fronte y è indefinito: è la lacuna delle specifiche. In un progetto vero si aggiungerebbe un reset.",
+      draw(p) {
+        const code = ["module riporto_reg(input clk, a, b, c,", "                  output reg y);", "  always @(posedge clk)", "    y <= (a & b) | (a & c) | (b & c);", "endmodule"];
+        let s = R(20, 20, 420, 165, "paper", 'rx="6"') + T(34, 42, "riporto_reg.v", "tm");
+        code.forEach((c, i) => { s += op(sg(p, i * .04, i * .04 + .08), T(34, 72 + i * 23, c, "ts")); });
+        // schema a blocchi
+        const o = sg(p, .15, .3);
+        let b = "";
+        ["a", "b", "c"].forEach((n, i) => { b += T(462, 58 + i * 28, n, "t", "end") + L(468, 54 + i * 28, 510, 54 + i * 28, "wire"); });
+        b += R(510, 34, 120, 100, "boxa", 'rx="8"') + T(570, 78, "logica", "ta", "middle") + T(570, 96, "combinatoria", "ta", "middle");
+        b += L(630, 82, 668, 82, "wire") + T(650, 76, "D", "tm", "middle") + R(668, 50, 60, 70, "box") + `<path d="M668,104 l10,7 l-10,7" class="wire"/>` +
+             T(698, 90, "y", "t", "middle") + L(728, 82, 770, 82, "wire") + T(774, 86, "y", "t") + L(660, 150, 660, 111, "wire") + L(660, 111, 668, 111, "wire") + T(660, 166, "clk", "tm", "middle");
+        s += op(o, b);
+        // forme d'onda
+        const X0 = 120, CW = 160, top = 205;
+        const vals = [[1, 1, 0], [0, 1, 0], [1, 0, 1], [0, 0, 1]];
+        const maj = v => (v[0] + v[1] + v[2]) >= 2 ? 1 : 0;
+        const rows = ["clk", "a", "b", "c", "y"];
+        rows.forEach((r, i) => { s += T(100, top + 26 + i * 44, r, "t", "end"); });
+        let w = "";
+        // clock
+        let ck = [[X0 - 40, top + 36]];
+        for (let k = 0; k < 4; k++) { const x = X0 + k * CW; ck.push([x, top + 36], [x, top + 14], [x + CW/2, top + 14], [x + CW/2, top + 36]); }
+        ck.push([X0 + 4 * CW, top + 36], [X0 + 4 * CW, top + 14], [X0 + 4 * CW + 20, top + 14]);
+        w += PL(ck, "wire");
+        // ingressi: cambiano 20 px dopo il fronte
+        for (let j = 0; j < 3; j++) {
+          const yb = top + 44 * (j + 1); const hi = yb + 14, lo = yb + 36;
+          const init = [0, 0, 1];
+          const pts = [[X0 - 40, init[j] ? hi : lo]];
+          for (let k = 0; k < 4; k++) {
+            const x = X0 + k * CW + 20; const v = vals[k][j] ? hi : lo;
+            pts.push([x, pts[pts.length-1][1]], [x, v]);
+          }
+          pts.push([X0 + 4 * CW + 20, pts[pts.length-1][1]]);
+          w += PL(pts, "wire");
+        }
+        // uscita y: indefinita fino al primo fronte, poi la maggioranza dei valori campionati sul fronte
+        const yb = top + 44 * 4, hi = yb + 14, lo = yb + 36;
+        w += `<rect x="${X0 - 40}" y="${hi}" width="50" height="${lo - hi}" fill="url(#hatch)"/>` + T(X0 - 15, yb + 30, "?", "tw", "middle");
+        const samp = [[0, 0, 1], ...vals];
+        const ypts = [];
+        for (let k = 0; k < 5; k++) {
+          const x = X0 + k * CW + 10, v = maj(samp[k]) ? hi : lo;
+          if (ypts.length) ypts.push([x, ypts[ypts.length-1][1]]);
+          ypts.push([x, v]);
+        }
+        ypts.push([X0 + 4 * CW + 25, ypts[ypts.length-1][1]]);
+        w += PL(ypts, "wirea");
+        for (let k = 0; k < 4; k++) w += L(X0 + k * CW, top + 8, X0 + k * CW, yb + 40, "dash");
+        const cx = lerp(X0 - 40, X0 + 4 * CW + 25, sg(p, .3, 1));
+        s += `<defs><clipPath id="wclip"><rect x="0" y="${top}" width="${cx}" height="240"/></clipPath>` +
+             `<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="wirem"/></pattern></defs>`;
+        s += `<g clip-path="url(#wclip)">${w}</g>`;
+        if (p > .3 && p < 1) s += L(cx, top + 6, cx, yb + 42, "wirea");
+        return s;
+      } },
+    { t: "Sintesi logica", ph: "Front-end · da RTL a gate", ref: "Lez002 pp.8–9",
+      io: ["RTL + vincoli di timing + libreria di celle", "una rete di istanze di celle"],
+      what: "Il programma di sintesi traduce l'HDL in porte logiche, scegliendole dalla libreria della fonderia in modo da rispettare i vincoli.",
+      ex: "La maggioranza diventa 3 NAND2 e 1 NAND3: una NAND di NAND realizza la somma di prodotti ab + ac + bc. Il registro diventa una cella DFF.",
+      why: "In libreria c'è una sola cella NAND2_X1, ma nel circuito ne servono tre copie: U1, U2 e U3 sono tre istanze della stessa cella.",
+      draw(p) {
+        const lib = ["INV_X1", "NAND2_X1", "NAND2_X2", "NAND3_X1", "NOR2_X1", "AOI21_X1", "DFF_X1"];
+        const cardX = i => 18 + i * 110, cardY = 372;
+        let s = T(18, 362, "libreria della fonderia", "tm");
+        const used = { "NAND2_X1": 1, "NAND3_X1": 1, "DFF_X1": 1 };
+        lib.forEach((n, i) => {
+          const hl = used[n] && p > .12;
+          s += R(cardX(i), cardY, 100, 50, hl ? "boxa" : "box", 'rx="5"') + T(cardX(i) + 50, cardY + 30, n, hl ? "ta" : "ts", "middle");
+        });
+        // istanze che volano dalla scheda alla posizione
+        const fly = [["U1", 1, .14, .3], ["U2", 1, .26, .42], ["U3", 1, .38, .54], ["U4", 3, .52, .66], ["U5", 6, .64, .78]];
+        const o = {};
+        fly.forEach(([id, ci, a, b]) => {
+          const f = sg(p, a, b); o[id] = f >= 1 ? 1 : 0;
+          if (f > 0 && f < 1) {
+            const tx = id === "U5" ? FF.x + 40 : G[id].x + 30, ty = id === "U5" ? FF.y + 45 : G[id].y;
+            const x = lerp(cardX(ci) + 50, tx, ez(f)), y = lerp(cardY + 25, ty, ez(f));
+            s += R(x - 40, y - 14, 80, 28, "boxa", 'rx="4"') + T(x, y + 4, id, "ta", "middle");
+          }
+        });
+        s += schemGates(o);
+        s += op(sg(p, .78, .84), schemLabels(1));
+        const wf = sg(p, .8, 1);
+        if (wf > 0) s += schemNets(wf);
+        s += op(sg(p, .9, 1), T(300, 40, "1 cella in libreria (NAND2_X1) → 3 istanze: U1, U2, U3", "ta"));
+        return s;
+      } },
+    { t: "Netlist", ph: "Fine del front-end", ref: "Lez002 pp.8, 25–27",
+      io: ["il risultato della sintesi", "l'elenco delle istanze e delle net che le collegano"],
+      what: "La netlist elenca ogni istanza con la sua cella e dice a quale net è collegato ciascun pin. Una net è un collegamento elettrico, cioè un insieme di pin da unire.",
+      ex: "Net a: ingresso a, U1.A, U2.A, quindi fan-out 2. Il wireload model ne stima la capacità solo dal fan-out e dall'area del blocco, perché i fili non esistono ancora.",
+      why: "Dalla netlist sappiamo chi è collegato a chi, non dove sono le celle: per questo la stima dei fili può sbagliare di molto (net A, B, C di p.27).",
+      draw(p) {
+        const nl = [
+          ["NAND2_X1 U1 (.A(a),  .B(b),  .Y(n1));", "U1", "n1"],
+          ["NAND2_X1 U2 (.A(a),  .B(c),  .Y(n2));", "U2", "n2"],
+          ["NAND2_X1 U3 (.A(b),  .B(c),  .Y(n3));", "U3", "n3"],
+          ["NAND3_X1 U4 (.A(n1), .B(n2), .C(n3), .Y(d));", "U4", "d"],
+          ["DFF_X1   U5 (.D(d),  .CK(clk), .Q(y));", "U5", "y"]
+        ];
+        const k = Math.min(4, Math.floor(p * 5.5));
+        const cur = p < .92 ? nl[k] : null;
+        let s = `<g transform="translate(32,-6) scale(.92)">` + schemGates({}, cur ? cur[1] : null) + schemNets(1, cur ? cur[2] : (p >= .92 ? "a" : null)) + schemLabels(1) + `</g>`;
+        s += R(18, 340, 764, 96, "paper", 'rx="6"');
+        nl.forEach(([txt, id], i) => {
+          const f = sg(p, i * .17, i * .17 + .1);
+          s += op(f, T(34, 360 + i * 16, txt, cur && cur[1] === id ? "ta" : "ts"));
+        });
+        s += op(sg(p, .92, 1), R(228, 22, 330, 30, "boxa", 'rx="4"') + T(240, 42, "net a · fan-out 2 → C stimata col wireload", "ta"));
+        return s;
+      } },
+    { t: "Floorplanning", ph: "Back-end", ref: "Lez002 pp.30–31",
+      io: ["la netlist di tutto il chip: blocchi, macro, I/O", "la mappa del chip"],
+      what: "Si decide dove vanno i macroblocchi (memorie, IP, blocchi di celle standard) e i pad di I/O, e come si distribuiscono alimentazioni e clock.",
+      ex: "Il riporto registrato occupa un pezzetto di una riga di celle standard, vicino ai pad degli ingressi a, b, c. Accanto c'è una RAM, che è una macro e non si fa con le celle.",
+      why: "Obiettivi: area minima e ritardi minimi. I blocchi che si scambiano molti segnali vanno vicini, perché fili lunghi significano capacità e ritardi grandi.",
+      draw(p) {
+        let s = R(80, 18, 640, 404, "paper", 'rx="4"');
+        const pads = [];
+        for (let i = 0; i < 12; i++) { pads.push([100 + i * 50, 24]); pads.push([100 + i * 50, 394]); }
+        for (let i = 0; i < 7; i++) { pads.push([86, 70 + i * 46]); pads.push([692, 70 + i * 46]); }
+        const pf = sg(p, 0, .25);
+        pads.forEach((q, i) => { if (i / pads.length < pf) s += R(q[0], q[1], 22, 22, "box"); });
+        const names = [["a", 116], ["b", 162], ["c", 208], ["clk", 254], ["y", 300]];
+        s += op(sg(p, .2, .28), names.map(([n, y]) => T(98, y, n, "ta", "middle")).join(""));
+        const rf = sg(p, .25, .4);
+        if (rf > 0) s += `<rect x="130" y="66" width="540" height="306" fill="none" stroke="#c2412f" stroke-width="5" opacity="${rf}"/><rect x="140" y="76" width="520" height="286" fill="none" stroke="#3f6fd1" stroke-width="5" opacity="${rf}"/>`;
+        s += op(rf, T(400, 62, "anello di alimentazione (VDD / GND)", "tm", "middle"));
+        const mf = sg(p, .4, .55);
+        s += op(mf, `<rect x="478" y="92" width="168" height="150" class="dash"/>` + R(488, 102, 148, 130, "box") + T(562, 162, "RAM", "th", "middle") + T(562, 184, "macro (IP)", "tm", "middle") + T(562, 258, "halo", "tm", "middle"));
+        for (let i = 0; i < 8; i++) {
+          const f = sg(p, .55 + i * .03, .6 + i * .03);
+          s += op(f, R(160, 96 + i * 32, 290, 24, i === 2 && p > .9 ? "boxa" : "cell"));
+        }
+        s += op(sg(p, .58, .7), T(305, 358, "righe di celle standard", "tm", "middle"));
+        s += op(sg(p, .82, .9), R(302, 84, 6, 268, "rail"));
+        s += op(sg(p, .82, .9), T(318, 92, "power stripe", "tm"));
+        s += op(sg(p, .9, 1), `<path d="M455,172 L520,300" class="wirea"/>` + R(470, 300, 230, 46, "boxa", 'rx="4"') + T(585, 320, "il nostro circuito:", "ta", "middle") + T(585, 337, "5 celle in questa riga", "ta", "middle"));
+        return s;
+      } },
+    { t: "Placement", ph: "Back-end", ref: "Lez002 pp.20–21, 35–41",
+      io: ["la netlist + il layout delle celle", "la posizione di ogni istanza in una riga"],
+      what: "Ogni istanza viene messa in una riga. Le celle hanno la stessa altezza, quindi affiancandole i binari VDD e GND diventano continui da soli.",
+      ex: "U1, U2 e U3 vicine fra loro e vicine a U4, che sta accanto alla DFF U5: così i fili n1, n2, n3 e d restano corti.",
+      why: "La larghezza cambia da cella a cella: dipende dalla funzione, dal numero di ingressi e dalle W dei MOS. La DFF è larga quasi tre NAND3.",
+      draw(p) {
+        const g = rowGeom();
+        let s = "";
+        s += op(sg(p, .85, 1), R(40, ROW.y0, 720, 11, "rail") + R(40, ROW.y1 - 11, 720, 11, "rail") + T(36, ROW.y0 + 10, "VDD", "tm", "end") + T(36, ROW.y1 - 1, "GND", "tm", "end"));
+        CELLS.forEach((c, i) => {
+          const f = ez(sg(p, i * .15, i * .15 + .2));
+          const dy = lerp(170, 0, f), dx = lerp((i - 2) * 30, 0, f);
+          s += op(Math.max(.25, f), drawCell(g[c.id], dx, dy, false, f >= 1));
+        });
+        const a = sg(p, .85, 1);
+        s += op(a, `<path d="M${g.U1.x - 14},${ROW.y0} V${ROW.y1}" class="wirea"/>` + T(g.U1.x - 18, (ROW.y0 + ROW.y1) / 2 + 4, "stessa altezza", "ta", "end"));
+        s += op(a, T(400, 110, "i binari VDD e GND si collegano affiancando le celle", "ta", "middle"));
+        s += op(a, T(400, 345, "legenda cella: arancio = diffusione p (PMOS), blu = diffusione n (NMOS), rosso = poly, ■ = pin", "tm", "middle"));
+        return s;
+      } },
+    { t: "Routing", ph: "Back-end", ref: "Lez002 pp.38–41, 43–63",
+      io: ["le celle piazzate + la netlist", "i fili di metal che realizzano ogni net"],
+      what: "Il router disegna i collegamenti. Ogni livello di metal ha una direzione preferita e le vie collegano un livello all'altro. Con molti livelli si passa sopra le celle.",
+      ex: "La net a diventa un filo orizzontale (metal4) su una traccia sopra la riga e due tratti verticali (metal3) che scendono sui pin A di U1 e U2. Fili che si incrociano su livelli diversi non si toccano.",
+      why: "Ora i fili esistono davvero: lunghezza, resistenza e capacità di ogni net si possono calcolare.",
+      draw(p) {
+        const g = rowGeom();
+        return drawRow(g) + drawRoutes(g, p);
+      } },
+    { t: "Estrazione e chiusura del timing", ph: "Back-end · verifica", ref: "Lez002 pp.23–24, 28",
+      io: ["il layout", "R e C reali dei fili, simulazione post-layout"],
+      what: "Si estraggono R e C dei fili e si ricalcolano i ritardi. Se un cammino fra registri è troppo lento si interviene: buffer, celle più grandi, nuova sintesi di una parte.",
+      ex: "Il filo d è più lungo di quanto stimava il wireload e il cammino U1 → U4 → U5 sfora il periodo. L'in-place optimization sostituisce U4 con NAND3_X2: il cammino rientra.",
+      why: "La NAND3_X2 ha R dimezzata, ma presenta a U1 una capacità d'ingresso doppia: U1 rallenta un poco. È il compromesso sulla W della Lez004. Le barre sono illustrative.",
+      draw(p) {
+        const grow = ez(sg(p, .62, .75));
+        const g = rowGeom(lerp(95, 125, grow));
+        if (grow > .5) g.U4.c = Object.assign({}, g.U4.c, { type: "NAND3_X2", poly: [.15, .3, .45, .6] });
+        let s = `<g transform="translate(160,-18) scale(.6)">` + drawRow(g, { hl: grow > 0 ? ["U4"] : [] }) + drawRoutes(g, 1, ["n1", "d"]) + `</g>`;
+        s += op(sg(p, .05, .2), T(160 + .6 * g.U4.pins.Y + 40, 50, "R, C reali del filo d", "ta"));
+        // barre
+        const X = 250, TT = 380;
+        const bars = [
+          ["stima in sintesi (wireload)", [.22, .33, .12, .18], "tg", 0, .22],
+          ["dopo l'estrazione (fili veri)", [.22, .52, .20, .18], "tb", .25, .5],
+          ["dopo l'in-place optimization", [.25, .31, .20, .18], "tg", .78, .95]
+        ];
+        const cols = ["#6f9ad8", "#0f7c86", "#9a4fc4", "#8d9aa3"];
+        let b = L(X + TT, 238, X + TT, 420, "dash") + T(X + TT, 232, "periodo di clock T", "tm", "middle");
+        bars.forEach(([lab, segs, cls, a, z], i) => {
+          const f = sg(p, a, z); if (f <= 0) return;
+          const y = 252 + i * 56; let x = X; const tot = segs.reduce((m, n) => m + n, 0);
+          b += T(X - 10, y + 17, lab, "ts", "end");
+          segs.forEach((v, j) => { const w = v * TT * f; b += `<rect x="${x}" y="${y}" width="${w}" height="24" fill="${cols[j]}" opacity=".85"/>`; x += v * TT * f; });
+          if (f >= 1) b += T(X + tot * TT + 8, y + 17, tot > 1 ? `${tot.toFixed(2)} T · sfora` : `${tot.toFixed(2)} T · ok`, cls);
+        });
+        b += op(sg(p, .1, .2), [["U1 NAND2", 0], ["U4 NAND3", 1], ["filo d", 2], ["setup U5", 3]].map(([n, j]) =>
+          `<rect x="${X + j * 110}" y="${422}" width="10" height="10" fill="${cols[j]}"/>` + T(X + 14 + j * 110, 431, n, "tm")).join(""));
+        s += b;
+        return s;
+      } },
+    { t: "Tape-out", ph: "Fine del back-end", ref: "Lez002 p.23 · Lez001 pp.27–31",
+      io: ["il layout verificato", "le maschere per la fonderia"],
+      what: "Il layout finale va alla fonderia. Ogni strato del disegno (well, attivo, poly, impiantazioni, contatti, metal, vie) diventa una maschera fotolitografica.",
+      ex: "I rettangoli delle 5 celle e dei fili del riporto finiscono in ogni maschera, insieme a quelli di tutto il resto del chip.",
+      why: "Da qui il chip si fabbrica, passo per passo: è l'animazione «Dal wafer all'invertitore CMOS».",
+      draw(p) {
+        const layers = [["n-well", "#8cc49a"], ["attivo", "#e7e1cc"], ["poly", "#cf5a4c"], ["n+ / p+", "#5d8fd3"], ["contatti", "#4a4d55"], ["metal 1", "#8d939f"], ["via 1", "#4a4d55"], ["metal 2", "#9aa6c9"], ["metal 3", "#9a4fc4"], ["metal 4", "#3f6fd1"]];
+        let s = "";
+        const W = 300, SK = 90, D = 46;
+        const f = ez(sg(p, .05, .7));
+        layers.forEach(([n, col], i) => {
+          const y = lerp(400, 400 - i * 36, f), x0 = 70;
+          s += `<polygon points="${x0},${y} ${x0+W},${y} ${x0+W+SK},${y-D} ${x0+SK},${y-D}" fill="${col}" opacity=".78" stroke="#1d2430" stroke-opacity=".35"/>`;
+          // qualche rettangolo del disegno, deterministico
+          for (let k = 0; k < 4; k++) {
+            const u = ((i * 37 + k * 53) % 100) / 100, v = ((i * 61 + k * 29) % 100) / 100;
+            const px = x0 + 30 + u * (W - 80) + v * SK * .6, py = y - 8 - v * (D - 16);
+            s += `<rect x="${px}" y="${py - 6}" width="${18 + (k * 7) % 20}" height="6" fill="#1d2430" opacity=".35"/>`;
+          }
+          s += op(sg(p, .3 + i * .03, .4 + i * .03), T(x0 + W + SK + 14, y - D / 2 + 4, `maschera ${i + 1} · ${n}`, "ts"));
+        });
+        s += op(sg(p, .8, .95), `<path d="M640,240 h70" class="wirea"/><path d="M704,232 l10,8 l-10,8" class="wirea"/>` + R(660, 260, 120, 60, "boxa", 'rx="6"') + T(720, 286, "fonderia", "ta", "middle") + T(720, 304, "→ wafer", "ta", "middle"));
+        s += op(sg(p, .7, .8), T(70, 432, "layout esploso: uno strato = una maschera", "th"));
+        return s;
+      } }
+  ];
+
+  // ================= QUATTRO APPROCCI =================
+  const STACK = ["metal alti (4…n)", "metal 2–3 e vie", "metal 1 e contatti", "poly e impiantazioni", "attivo e well"];
+  const APP = [
+    { t: "FPGA", ph: "Chip già fatto, si programma", ref: "Lez001 pp.40–43, 63",
+      what: "Il chip esiste già: una matrice di blocchi logici programmabili e di interconnessioni programmabili. Progettare significa caricare una configurazione.",
+      ex: "La maggioranza a 3 ingressi entra in una sola LUT a 3 ingressi: 8 celle di memoria con la tabella di verità 0 0 0 1 0 1 1 1, e a, b, c scelgono quale leggere. Il registro y è il flip-flop dello stesso blocco logico. Gli interruttori accesi portano i segnali fino ai pin.",
+      why: "LUT e flip-flop del blocco logico sono un dettaglio da fonte esterna (Weste-Harris, logiche programmabili): le slide parlano di «blocchi logici» programmabili. Gli interruttori aggiungono R e C: per questo la FPGA è più lenta.",
+      stack: [0, 0, 0, 0, 0], stackNote: "nessuna maschera: si carica la configurazione", time: "settimane o pochi mesi", m: [1, 1, 1, 4, 4],
+      draw(p) {
+        let s = "";
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+          const x = 40 + c * 95, y = 40 + r * 95, hl = r === 1 && c === 1 && p > .08;
+          s += R(x, y, 62, 62, hl ? "boxa" : "box", 'rx="4"') + (hl ? "" : T(x + 31, y + 36, "BL", "tm", "middle"));
+          s += `<rect x="${x + 70}" y="${y + 70}" width="10" height="10" transform="rotate(45 ${x + 75} ${y + 75})" class="fl"/>`;
+        }
+        s += T(40, 425, "BL = blocco logico · ◆ = interruttori programmabili", "tm");
+        // percorso acceso
+        const route = [[20, 166], [130, 166], [130, 160], [135, 160]];
+        const lit = sg(p, .7, .95);
+        s += PL([[20, 151], [135, 151]], "wirea", lit) + PL([[20, 166], [135, 166]], "wirea", lit) + PL([[20, 181], [135, 181]], "wirea", lit);
+        s += op(lit, T(16, 140, "a b c", "ta"));
+        s += PL([[197, 166], [265, 166], [265, 260], [400, 260]], "wirea", lit) + op(lit, T(404, 264, "y", "ta"));
+        if (lit > .5) [[170, 170], [265, 265]].forEach(([x, y]) => { s += `<rect x="${x}" y="${y}" width="10" height="10" transform="rotate(45 ${x + 5} ${y + 5})" class="fa"/>`; });
+        // zoom sul blocco
+        s += op(sg(p, .05, .15), `<path d="M197,135 L440,30 M197,197 L440,420" class="dash"/>` + R(440, 30, 340, 390, "paper", 'rx="6"') + T(458, 54, "dentro il blocco logico", "tm"));
+        const bits = [0, 0, 0, 1, 0, 1, 1, 1];
+        bits.forEach((b, i) => {
+          const f = sg(p, .15 + i * .06, .2 + i * .06), y = 76 + i * 34;
+          s += T(480, y + 21, (i >> 2 & 1) + "" + (i >> 1 & 1) + (i & 1), "tm", "middle") + R(500, y, 30, 28, f >= 1 ? "boxa" : "box") + op(f, T(515, y + 19, b, "ta", "middle"));
+          s += L(530, y + 14, 570, y + 14, "wirem");
+        });
+        s += T(515, 366, "8 bit di SRAM", "tm", "middle") + T(470, 70, "abc", "tm", "middle");
+        s += `<polygon points="570,80 620,120 620,320 570,360" class="box"/>` + T(595, 224, "MUX", "ts", "middle") + T(595, 240, "8:1", "tm", "middle");
+        s += L(583, 352, 583, 392, "wire") + L(595, 342, 595, 392, "wire") + L(607, 332, 607, 392, "wire") + T(595, 408, "a b c", "t", "middle");
+        s += L(620, 220, 670, 220, "wire") + R(670, 190, 60, 70, "box") + T(700, 230, "FF", "ts", "middle") + L(730, 220, 768, 220, "wire") + T(772, 224, "y", "t");
+        s += op(sg(p, .62, .7), T(628, 160, "LUT a 3 ingressi", "ta"));
+        return s;
+      } },
+    { t: "Structured ASIC", ph: "Master wafer + pochi metal", ref: "Lez001 pp.58–60, 63",
+      what: "Si parte da un master wafer prefabbricato, uguale per tutti i clienti, con celle primitive già realizzate ma non collegate. Il progetto personalizza solo pochi livelli di metal e le vie.",
+      ex: "Fra le celle già presenti nella matrice se ne scelgono 4 porte NAND e un flip-flop vicini, e si disegnano solo i fili che li collegano. Le altre celle restano dove sono, inutilizzate.",
+      why: "Le maschere degli strati bassi sono condivise fra tutti i clienti, quindi il progetto paga solo quelle dei pochi metal. Il prezzo: celle non ottimizzate né piazzate per l'applicazione.",
+      stack: [1, 0, 0, 0, 0], stackNote: "solo i livelli di metal e via di personalizzazione", time: "6–9 mesi", m: [2, 2, 2, 3, 3],
+      draw(p) {
+        let s = T(40, 28, "master wafer: celle primitive prefabbricate, non collegate", "tm");
+        const pos = (r, c) => [50 + c * 115, 50 + r * 92];
+        const kind = (r, c) => ((r + c) % 3 === 2 ? "FF" : "NAND");
+        const pick = { "1,1": "U1", "1,2": "U2", "2,1": "U3", "2,2": "U4", "2,3": "U5" };
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+          const [x, y] = pos(r, c), id = pick[r + "," + c];
+          const hl = id && p > .15 + Object.keys(pick).indexOf(r + "," + c) * .06;
+          const k = id === "U5" ? "FF" : (id ? "NAND" : kind(r, c));
+          s += R(x, y, 80, 58, hl ? "boxa" : "box", 'rx="3"') + T(x + 40, y + 27, k, hl ? "ta" : "tm", "middle") + (hl ? T(x + 40, y + 45, id, "ta", "middle") : "");
+          s += `<rect x="${x + 4}" y="${y + 50}" width="5" height="5" class="fm"/><rect x="${x + 71}" y="${y + 50}" width="5" height="5" class="fm"/>`;
+        }
+        const f = sg(p, .5, .95);
+        const [x11, y11] = pos(1, 1), [x12, y12] = pos(1, 2), [x21, y21] = pos(2, 1), [x22, y22] = pos(2, 2), [x23, y23] = pos(2, 3);
+        const ws = [
+          [[x11 + 80, y11 + 29], [x11 + 97, y11 + 29], [x11 + 97, y22 + 18], [x22, y22 + 18]],
+          [[x12 + 40, y12 + 58], [x12 + 40, y12 + 74], [x22 + 30, y12 + 74], [x22 + 30, y22]],
+          [[x21 + 80, y21 + 40], [x22, y22 + 40]],
+          [[x22 + 80, y22 + 29], [x23, y23 + 29]],
+          [[20, y11 + 15], [x11, y11 + 15]], [[20, y12 - 12], [x12 + 20, y12 - 12], [x12 + 20, y12]], [[20, y21 + 15], [x21, y21 + 15]],
+          [[x23 + 80, y23 + 29], [x23 + 97, y23 + 29], [x23 + 97, y23 + 75], [780, y23 + 75]]
+        ];
+        ws.forEach((w, i) => { s += metal(w, sg(f, i / ws.length, (i + 1) / ws.length), false); });
+        s += op(sg(p, .9, 1), T(400, 425, "solo questi fili (pochi livelli di metal) sono del nostro progetto", "ta", "middle"));
+        return s;
+      } },
+    { t: "ASIC a celle standard", ph: "Tutte le maschere, celle di libreria", ref: "Lez001 pp.56–57 · Lez002 pp.20–21",
+      what: "Tutto il chip si fabbrica per il progetto. Le celle vengono dalla libreria pre-caratterizzata e i CAD le piazzano e le collegano.",
+      ex: "È il flusso dell'altra scheda: 3 istanze di NAND2_X1, una di NAND3_X1 e una di DFF_X1 affiancate in una riga, collegate su più livelli di metal.",
+      why: "Nessuno disegna i transistori delle celle: sono già fatti e verificati. Si progetta collegando celle e IP.",
+      stack: [1, 1, 1, 1, 1], stackNote: "tutte le maschere", time: "anche 18–24 mesi", m: [3, 3, 3, 2, 2],
+      draw(p) {
+        const g = rowGeom();
+        let s = "";
+        CELLS.forEach((c, i) => { s += op(sg(p, i * .08, i * .08 + .1), drawCell(g[c.id])); });
+        s += drawRoutes(g, sg(p, .45, 1));
+        s += op(sg(p, .1, .3), T(400, 30, "celle prese dalla libreria, piazzate in riga e collegate dal CAD", "ta", "middle"));
+        return s;
+      } },
+    { t: "Full-custom", ph: "Ogni rettangolo disegnato a mano", ref: "Lez001 pp.54–55 · Lez004 pp.31–32",
+      what: "Il progettista disegna a mano la geometria di ogni transistore e di ogni filo, senza libreria: massima libertà di ottimizzare area, velocità e potenza.",
+      ex: "Il riporto diventa la porta complessa della Lez004: 5 NMOS (2W₀) e 5 PMOS (4W₀) con al più 2 MOS in serie, più l'invertitore finale. Ogni rettangolo è scelto e dimensionato.",
+      why: "Il disegno qui è uno schema, non un layout reale. Serve a mostrare cosa cambia: non ci sono celle, c'è la geometria di ogni dispositivo.",
+      stack: [1, 1, 1, 1, 1], stackNote: "tutte le maschere, disegnate a mano", time: "il più lungo (elevato tempo di progetto)", m: [4, 4, 4, 1, 1],
+      draw(p) {
+        const rects = [
+          [40, 50, 720, 20, "rail", "VDD"], [40, 350, 720, 20, "rail", "GND"],
+          [110, 108, 420, 64, "#e8a25c", "diffusione p · PMOS 4W₀"], [110, 262, 420, 32, "#6f9ad8", "diffusione n · NMOS 2W₀"],
+          [170, 92, 14, 218, "#cf5a4c", "a"], [240, 92, 14, 218, "#cf5a4c", "b"], [310, 92, 14, 218, "#cf5a4c", "c"], [380, 92, 14, 218, "#cf5a4c", "a"], [450, 92, 14, 218, "#cf5a4c", "b"],
+          [590, 108, 90, 64, "#e8a25c", ""], [590, 262, 90, 32, "#6f9ad8", ""], [628, 92, 14, 218, "#cf5a4c", "inv"],
+          [126, 70, 12, 50, "#8d939f", ""], [126, 284, 12, 66, "#8d939f", ""], [500, 132, 12, 150, "#8d939f", "C̄out"], [500, 200, 134, 12, "#8d939f", ""],
+          [660, 132, 12, 150, "#8d939f", "Cout"]
+        ];
+        let s = "", cur = null;
+        const n = rects.length;
+        rects.forEach(([x, y, w, h, col, lab], i) => {
+          const f = sg(p, i / n * .9, (i + 1) / n * .9);
+          if (f <= 0) return;
+          const cls = col === "rail" ? 'class="rail"' : `fill="${col}" opacity=".85"`;
+          s += `<rect x="${x}" y="${y}" width="${w * (h > w ? 1 : f)}" height="${h * (h > w ? f : 1)}" ${cls}/>`;
+          if (f >= 1 && lab) {
+            if (col === "#cf5a4c") s += T(x + 7, 326, lab, "t", "middle");
+            else if (col === "rail") s += T(x + 4, y - 4, lab, "tm");
+            else if (col === "#8d939f") s += T(x + 18, y + 14, lab, "ta");
+          }
+          if (f > 0 && f < 1) cur = [x + w * (h > w ? 1 : f), y + h * (h > w ? f : 1)];
+        });
+        if (cur) s += `<path d="M${cur[0]},${cur[1]} l14,-30 l8,4 z" class="fa"/>`;
+        s += op(sg(p, .25, .35), T(400, 396, "arancio: diffusione p, PMOS 4W₀ · blu: diffusione n, NMOS 2W₀ · rosso: poly · grigio: metal", "tm", "middle"));
+        s += op(sg(p, .92, 1), T(400, 422, "porta complessa per C̄out (10 MOS) + invertitore: nessuna cella, solo geometria", "ta", "middle"));
+        return s;
+      } }
+  ];
+  const MET = ["Prestazioni", "Costi non ricorrenti", "Tempo di prototipazione", "Costi ricorrenti", "Potenza dissipata"];
+
+  // ================= stato e interfaccia =================
+  let mode = "flusso", step = 0, p = 1, playing = false, raf = 0, last = 0, hold = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const list = () => mode === "flusso" ? FLOW : APP;
+  const DUR = 5200;
+
+  function legend() {
+    const L1 = [["metal4 · orizzontale", "var(--mh)"], ["metal3 · verticale", "var(--mv)"], ["via / pin", "var(--via)"], ["binari VDD, GND", "var(--rail)"], ["poly", "#cf5a4c"], ["diffusione p", "#e8a25c"], ["diffusione n", "#6f9ad8"]];
+    const show = mode === "approcci" || step >= 6;
+    $("legend").innerHTML = show ? L1.map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join("") : "";
+  }
+  function card() {
+    const S = list()[step], n = list().length;
+    $("cnum").textContent = (mode === "flusso" ? `Fase ${step + 1} di ${n} · ` : `Approccio ${step + 1} di ${n} · `) + S.ph;
+    $("ctitle").textContent = S.t;
+    $("cwhat").textContent = S.what;
+    if (mode === "flusso") {
+      $("cmid").innerHTML = `<dl class="facts"><dt>Entra</dt><dd>${esc(S.io[0])}</dd><dt>Esce</dt><dd>${esc(S.io[1])}</dd></dl>`;
+    } else {
+      const st = STACK.map((n, i) => `<li class="${S.stack[i] ? "c" : "p"}"><span>${n}</span><span>${S.stack[i] ? "del progetto" : "già fatto"}</span></li>`).join("");
+      const me = MET.map((n, i) => `<span>${n}</span><span class="dots" aria-label="${S.m[i]} su 4">${[0,1,2,3].map(k => `<i class="${k < S.m[i] ? "on" : ""}"></i>`).join("")}</span>`).join("");
+      $("cmid").innerHTML = `<dl class="facts"><dt>Si personalizza</dt><dd>${esc(S.stackNote)}</dd><dt>Fino al prototipo</dt><dd>${esc(S.time)}</dd></dl>` +
+        `<ul class="stack" aria-label="Strati del chip">${st}</ul><div class="meters">${me}</div>`;
+    }
+    $("cex").innerHTML = `<b>Nel nostro circuito</b>${esc(S.ex)}`;
+    $("cwhy").textContent = S.why;
+    $("cref").textContent = "Slide: " + S.ref + (mode === "approcci" ? " · tendenze: Lez001 p.39" : "");
+    const tl = $("tl");
+    tl.style.gridTemplateColumns = `repeat(${n}, minmax(0,1fr))`;
+    tl.innerHTML = list().map((s, i) => `<button data-i="${i}" ${i === step ? 'aria-current="step"' : ""} class="${i < step ? "done" : ""}"><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(s.t)}</button>`).join("");
+    legend();
+  }
+  function render() { SV.innerHTML = list()[step].draw(p); }
+  function tick(ts) {
+    raf = 0;
+    if (!last) last = ts;
+    const dt = ts - last; last = ts;
+    const spd = parseFloat($("spd").value) || 1;
+    if (p < 1) { p = Math.min(1, p + dt * spd / DUR); render(); }
+    else if (playing) {
+      hold += dt;
+      if (hold > 1800 / spd) {
+        hold = 0;
+        if (step < list().length - 1) go(step + 1, true); else { setPlay(false); }
+        return;
+      }
+    }
+    if (p < 1 || playing) raf = requestAnimationFrame(tick);
+  }
+  function loop() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
+  function go(i, animate) {
+    step = Math.max(0, Math.min(list().length - 1, i));
+    p = (animate && !reduce) ? 0 : 1; hold = 0;
+    card(); render(); if (p < 1 || playing) loop();
+  }
+  function setPlay(on) {
+    playing = on; $("play").textContent = on ? "❚❚ Pausa" : "▶ Avvia";
+    if (on) { if (p >= 1 && step === list().length - 1) go(0, true); else loop(); }
+  }
+  function setMode(m) {
+    mode = m;
+    $("tab-flusso").setAttribute("aria-selected", m === "flusso");
+    $("tab-approcci").setAttribute("aria-selected", m === "approcci");
+    setPlay(false); go(0, true);
+  }
+  $("prev").onclick = () => go(step - 1, true);
+  $("next").onclick = () => go(step + 1, true);
+  $("replay").onclick = () => go(step, true);
+  $("play").onclick = () => setPlay(!playing);
+  $("tl").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i, true); };
+  $("tab-flusso").onclick = () => setMode("flusso");
+  $("tab-approcci").onclick = () => setMode("approcci");
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input")) return;
+    if (e.key === "ArrowRight") go(step + 1, true);
+    if (e.key === "ArrowLeft") go(step - 1, true);
+  });
+  if (location.hash === "#approcci") mode = "approcci";
+  $("tab-flusso").setAttribute("aria-selected", mode === "flusso");
+  $("tab-approcci").setAttribute("aria-selected", mode === "approcci");
+  step = 0; p = 1; card(); render();
+})();
+</script>

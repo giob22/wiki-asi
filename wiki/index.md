@@ -6,6 +6,28 @@
 
 ## Concetti
 
+**Sistemi VLSI, costi e implementazione** (Lez001)
+- [[sistemi-vlsi]] — cosa sono, applicazioni, sistema → chip → wafer (media)
+- [[storia-e-legge-di-moore]] — Kilby, legge di Moore, nodi tecnologici, 4004 (media)
+- [[costi-dei-circuiti-integrati]] — $C_1 = C_F/N + C_V$, $C_{processo} \approx C_{wafer}(A/A_W)e^{AD}$ (alta)
+- [[resa-di-fabbricazione]] — $Y_W \approx e^{-AD}$ (alta)
+- [[fabbricazione-cmos]] — maschere, sezione, layout; come si costruiscono i MOSFET (media)
+- [[tecniche-di-implementazione]] — FPGA, structured ASIC, ASIC cell-based/full-custom, confronto (alta)
+- [[system-on-chip-e-ip]] — SoC, IP soft/hard, co-design HW-SW (media)
+- [[idm-fabless-e-fonderie]] — modelli di business (bassa)
+
+**Flusso di progetto e back-end** (Lez002)
+- [[livelli-di-astrazione]] — specifiche, comportamentale, RTL, gate, transistor, layout (alta)
+- [[flussi-top-down-bottom-up]] — ritorni a layout, gate, RTL (media)
+- [[progettazione-gerarchica]] — scomposizione ricorsiva, esempio ALU (media)
+- [[flusso-di-progetto-semicustom]] — front-end, back-end, chiusura del timing, sintesi fisica (alta)
+- [[wireload-model]] — capacità di filo da fan-out e area, limiti (media)
+- [[floorplanning]] — macroblocchi, I/O, alimentazioni, clock (media)
+- [[piazzamento-celle-standard]] — righe, livelli di metal, utilizzo, power stripes (media)
+- [[channel-routing-left-edge]] — tracce, VCG, left-edge, dogleg (alta)
+- [[maze-routing]] — multi-layer, algoritmo di Lee, ordine delle net (media)
+- [[esempio-guidato-dal-codice-al-chip]] — 🧩 esempio unico: il riporto registrato dalle specifiche al tape-out; cella vs porta vs istanza; stesso circuito con le 4 tecniche (alta)
+
 **Dispositivo MOS e modelli**
 - [[transistore-mos]] — struttura NMOS, body, simboli, $L$/$W$, capacità di gate (alta)
 - [[modello-mos-primo-ordine]] — level 1: tre regioni, $K_n$, effetto body (alta)
@@ -60,6 +82,11 @@
 - [[latch-impulsati]] — un latch con impulso di 3 invertitori (media)
 
 ## Entità
+- [[fpga]] — dispositivo: logica programmabile; costi fissi bassi, prestazioni ridotte
+- [[asic-full-custom]] — architettura: ASIC, ASSP, progetto full-custom
+- [[celle-standard]] — architettura: celle di libreria, righe, tabella dei ritardi NAND3
+- [[structured-asic]] — architettura: master wafer personalizzati con pochi metal
+- [[intel-4004]] — dispositivo: primo microprocessore (1971), layout a mano
 - [[strained-silicon]] — dispositivo/processo: stress meccanico per aumentare $\mu$
 - [[utb-soi]] — dispositivo: canale ultrasottile su ossido sepolto
 - [[finfet]] — dispositivo: canale a pinna, gate su 3 lati
@@ -68,6 +95,8 @@
 - [[addizionatore-ripple-carry]] — architettura: $n$ full-adder in cascata; cella carry con $X_i = \sqrt2X_c$
 
 ## Fonti
+- [[introduzione-al-corso]] — Lez001-introduzione.pdf, pp. 1–63
+- [[tecniche-di-progetto-vlsi]] — Lez002-TecnicheDiProgetto.pdf, pp. 1–63
 - [[caratteristiche-modelli-mos]] — Lez003-MOS.pdf, pp. 1–57
 - [[richiami-logiche-cmos]] — Lez004-Richiami CMOS.pdf, pp. 1–36
 - [[electrical-logical-effort]] — Lez005-effort.pdf, pp. 1–40
@@ -76,6 +105,7 @@
 
 ## Esercizi
 - [[rapporto-id0-ioff]] — $S$, $I_{D0}/I_{OFF}$, $I_{OFF}$ (bassa)
+- [[routing-left-edge-e-maze]] — left-edge passo per passo, dogleg, maze routing (media)
 - [[ritardo-switch-level]] — $R_N$, $C_{go}$, $t_p$, FO4, catena a due stadi (bassa)
 - [[sintesi-dimensionamento-porte-cmos]] — sintesi AOI/OAI, dimensionamento sul cammino peggiore, celle del full-adder (media)
 - [[logical-effort-cammini]] — ritardo di cammini, $G/H/F$, dimensionamento ottimo, ripple-carry, fili (media)
@@ -90,3 +120,9 @@ Grafici Lez004 — script `genera_grafici_cmos.py`: transitorio RC ($0.69RC$, $2
 Grafici Lez005 — script `genera_grafici_effort.py`: $t_p/t_{p0}$ vs $h$ per porta (pendenza $g$), ritardo per bit del ripple-carry vs $X_i/X_c$, effort per stadio in 4 casi.
 Schemi a transistori (🧩) — script `genera_schemi_porte.py`: invertitore, NAND2, NAND3, NOR2, NOR3, 1x vs 3x, $\overline{ABC+DE}$, fattorizzazione di A, celle carry e sum, con larghezze e calcolo di $g$.
 Grafici Lez006 — script `genera_grafici_latch.py`: caratteristica del bistabile, budget temporale fra registri.
+Figure Lez001/Lez002: 24 slide (`lez001-intro-pN-*.png`) e 40 slide (`lez002-progetto-pN-*.png`).
+Grafici Lez001 — script `genera_grafici_intro.py`: resa e costo di processo in funzione dell'area, costo per chip in funzione del volume. Schema `genera_fabbricazione_cmos.py`: le fasi del processo CMOS in sezione.
+Figure Lez002 (🧩) — script `genera_figure_progetto.py`: il riporto registrato a ogni livello di astrazione, porte logiche (simboli e funzioni), layout schematico della cella NAND2 1x e 2x, una cella e tre istanze, RTL con forme d'onda, schema a porte con netlist, floorplan, placement e routing, chiusura del timing (ritardo di U4), le quattro tecniche (`figura-progetto-*.svg`).
+Animazioni interattive (🧩) in `output/`: `animazione-fabbricazione-cmos.html` (dal wafer all'invertitore) e `animazione-dal-codice-al-chip.html` (flusso cell-based fase per fase e confronto delle quattro tecniche); online come artifact, link nelle pagine [[fabbricazione-cmos]] e [[esempio-guidato-dal-codice-al-chip]].
+_Aggiornato: 2026-10-03 — esempio guidato della Lez002 e animazione «Dal codice al chip»_
+_Aggiornato: 2026-10-03 — figure della Lez002 (genera_figure_progetto.py)_

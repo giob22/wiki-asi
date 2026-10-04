@@ -125,6 +125,7 @@ $$
 - [[nuove-generazioni-mos]]: strained silicon, UTB SOI e FinFET modificano questa struttura planare.
 - [[capacita-di-carico]]: $C_G = \sum W_iL_iC'_{ox}$ sui MOS pilotati da una porta ([[Lez004-Richiami CMOS.pdf#page=13]]).
 - [[dimensionamento-dei-dispositivi]]: $L$ minima e $W$ grado di libertà, ripresi per le porte logiche ([[Lez004-Richiami CMOS.pdf#page=14]]).
+- [[fabbricazione-cmos]]: come si realizzano in pratica substrato, n-well, diffusioni, ossido di gate e polisilicio; $L$ = larghezza della striscia di poly ([[Lez001-introduzione.pdf#page=29]]).
 
 ## Fonti
 
@@ -133,3 +134,4 @@ $$
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
 _Aggiornato: 2026-09-24 — collegamenti alla Lez004 (logiche CMOS)_
+_Aggiornato: 2026-10-02 — collegamenti alle Lez001/Lez002_

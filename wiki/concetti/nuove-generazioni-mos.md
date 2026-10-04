@@ -64,6 +64,7 @@ Collega i problemi fisici visti nella lezione (mobilità, canale corto, leakage 
 - [[utb-soi]] → [[correnti-di-leakage]] ($I_1$ azzerata) e [[subthreshold-slope]] ($S$ ridotta).
 - [[finfet]], [[gaafet]] → controllo del gate su 3–4 lati.
 - [[transistore-mos]]: il MOS planare di partenza.
+- [[storia-e-legge-di-moore]]: l'evoluzione dei nodi tecnologici da 10 µm a pochi nm ([[Lez001-introduzione.pdf#page=19]]).
 
 ## Fonti
 
@@ -71,3 +72,4 @@ Collega i problemi fisici visti nella lezione (mobilità, canale corto, leakage 
 - [[Lez003-MOS.pdf#page=48]], [[Lez003-MOS.pdf#page=53]], [[Lez003-MOS.pdf#page=56]], [[Lez003-MOS.pdf#page=57]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
+_Aggiornato: 2026-10-02 — collegamenti alle Lez001/Lez002_

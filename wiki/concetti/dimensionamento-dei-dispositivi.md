@@ -86,6 +86,7 @@ La stessa logica si applica alle porte complesse: gate 1x, 2x, 4x ([[dimensionam
 - [[transistore-mos]]: già in Lez003 $L$ minima e $W$ grado di libertà ([[Lez003-MOS.pdf#page=5]]).
 - [[dimensionamento-porte-complesse]]: stessa regola sui cammini serie.
 - [[dimensionamento-ottimo]]: il compromesso sulla $W$ risolto quantitativamente per un cammino: stadi con effort uguali $F^{1/N}$ ([[Lez005-effort.pdf#page=25]]).
+- [[celle-standard]]: la larghezza delle celle di libreria dipende dalle $W$ dei MOS ([[Lez002-TecnicheDiProgetto.pdf#page=21]]).
 
 ## Fonti
 
@@ -94,3 +95,4 @@ La stessa logica si applica alle porte complesse: gate 1x, 2x, 4x ([[dimensionam
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez004-Richiami CMOS.pdf_
 _Aggiornato: 2026-09-28 — collegamenti alla Lez005 (electrical & logical effort)_
+_Aggiornato: 2026-10-02 — collegamenti alle Lez001/Lez002_

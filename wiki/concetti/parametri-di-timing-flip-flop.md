@@ -27,6 +27,9 @@ Un flip-flop **ideale** memorizza **istantaneamente** il dato presente su D in c
 ![[lez006-latch-p16-clock-to-q.png]]
 *Figura di [[Lez006-latch-registri.pdf#page=16]] (slide 11): $t_s$, $t_h$ e $t_q$ insieme; $t_q$ va dal fronte del clock al momento in cui Q è stabile.*
 
+![[grafico-timing-setup-hold.svg]]
+*🧩 Diagramma mio, versione più precisa delle figure di pp. 14–16. Fronti di durata finita e tutti i tempi misurati al 50 % di $V_{DD}$, come per il ritardo di propagazione ([[ritardo-di-propagazione]]). La finestra $[t_{fronte} - t_s,\ t_{fronte} + t_h]$ è evidenziata su tutte le tracce (azzurro: setup; arancio: hold). Valori illustrativi: $t_s = 3t_i + t_m = 38$ ps e $t_q = t_i + t_m = 18$ ps con $t_i$ = 10 ps, $t_m$ = 8 ps; $t_h$ = 12 ps disegnato apposta diverso da zero per renderlo visibile (nel master-slave delle slide $t_h = 0$). Sopra il caso corretto, sotto una violazione del setup: D cambia 14 ps prima del fronte e Q resta metastabile per un tempo non prevedibile, poi va a 1 o a 0 ([[bistabile-e-metastabilita]]). Script: `output/grafici/genera_timing_ff.py`.*
+
 ## Formule
 
 > 🧮 Formula chiave ([[Lez006-latch-registri.pdf#page=21]], slide 16): il **ritardo complessivo** del flip-flop è
@@ -86,6 +89,7 @@ Con la Lez005 si calcola il ritardo della logica ($t_{logica}$). Questi tre para
 - [[bistabile-e-metastabilita]]: conseguenza della violazione di $t_s$/$t_h$.
 - [[ritardo-su-un-cammino]]: $t_{logica}$ fra due registri.
 - [[latch-impulsati]], [[registro-sense-amplifier]]: architetture con $t_s$ più piccolo.
+- [[floorplanning]]: la distribuzione del clock si decide nel floorplan ([[Lez002-TecnicheDiProgetto.pdf#page=30]]).
 
 ## Fonti
 
@@ -93,3 +97,4 @@ Con la Lez005 si calcola il ritardo della logica ($t_{logica}$). Questi tre para
 - [[Lez006-latch-registri.pdf#page=3]], [[Lez006-latch-registri.pdf#page=4]] (appunti); [[Lez006-latch-registri.pdf#page=14]], [[Lez006-latch-registri.pdf#page=15]], [[Lez006-latch-registri.pdf#page=16]], [[Lez006-latch-registri.pdf#page=21]] (slide 9–11, 16)
 
 _Aggiornato: 2026-10-01 — creazione da ingest Lez006-latch-registri.pdf_
+_Aggiornato: 2026-10-02 — collegamenti alle Lez001/Lez002_

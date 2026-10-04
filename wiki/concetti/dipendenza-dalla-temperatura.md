@@ -74,6 +74,7 @@ Determina in quali condizioni verificare le prestazioni (velocità alla temperat
 - [[degradazione-della-mobilita]]: la mobilità cala anche con la temperatura.
 - [[alpha-power-law]]: $B$ e $V_T$ dipendono da $T$.
 - [[conduzione-sottosoglia]], [[subthreshold-slope]]: $V_{th}$ nell'esponente e in $S = nV_{th}\ln10$, per cui $S$ peggiora anch'essa con $T$ (🧩 mia).
+- [[celle-standard]]: nella tabella NAND3 della Lez002 il corner lento è 1.2 V e 125 °C ([[Lez002-TecnicheDiProgetto.pdf#page=34]]).
 
 ## Fonti
 
@@ -81,3 +82,4 @@ Determina in quali condizioni verificare le prestazioni (velocità alla temperat
 - [[Lez003-MOS.pdf#page=33]], [[Lez003-MOS.pdf#page=47]], [[Lez003-MOS.pdf#page=39]]
 
 _Aggiornato: 2026-09-24 — creazione da ingest Lez003-MOS.pdf; revisione di copertura totale vs PDF_
+_Aggiornato: 2026-10-02 — collegamenti alle Lez001/Lez002_

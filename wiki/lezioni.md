@@ -6,10 +6,190 @@ Ordine delle lezioni ricavato dalla data di creazione dei PDF.
 
 ---
 
+## Lezione 1 — Introduzione al corso
+**PDF:** [[Lez001-introduzione.pdf]] (pp. 1–63) · **Fonte:** [[introduzione-al-corso]]
+
+### Percorso di lettura (file in ordine)
+
+1. [[introduzione-al-corso]] § punti chiave 1–4 — pp. 1–5 (docente, testi, esame, esercitazioni)
+2. [[sistemi-vlsi]] — pp. 6–12
+3. [[storia-e-legge-di-moore]] — pp. 13–23 (e [[intel-4004]])
+4. [[costi-dei-circuiti-integrati]] — pp. 24–27
+5. [[fabbricazione-cmos]] — pp. 28–31, più la spiegazione del processo di fabbricazione dei MOSFET
+6. [[costi-dei-circuiti-integrati]] § costi variabili — pp. 32–33, 36–37
+7. [[resa-di-fabbricazione]] — pp. 34–35
+8. [[tecniche-di-implementazione]] — pp. 38–39 (albero e tendenze)
+9. [[fpga]] — pp. 40–43
+10. [[asic-full-custom]] § ASIC e ASSP — pp. 44–45
+11. [[idm-fabless-e-fonderie]] — pp. 46–47
+12. [[system-on-chip-e-ip]] — pp. 48–52
+13. [[asic-full-custom]] § full-custom — pp. 53–55
+14. [[celle-standard]] — pp. 56–57
+15. [[structured-asic]] — pp. 58–60
+16. [[tecniche-di-implementazione]] § confronto — pp. 61–63
+
+### Argomenti in ordine di PDF
+
+1. Titolo, prof. Nicola Petra → [[introduzione-al-corso]] ([[Lez001-introduzione.pdf#page=1]])
+2. Contatti → [[introduzione-al-corso]] ([[Lez001-introduzione.pdf#page=2]])
+3. Materiale didattico: Weste–Harris, Rabaey → [[introduzione-al-corso]] ([[Lez001-introduzione.pdf#page=3]])
+4. Esame orale, incluse le esercitazioni → [[introduzione-al-corso]] ([[Lez001-introduzione.pdf#page=4]])
+5. Organizzazione: teoria + esercitazioni CAD, elaborato → [[introduzione-al-corso]] ([[Lez001-introduzione.pdf#page=5]])
+6. Sezione «Problematiche progettuali per i sistemi integrati» → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=6]])
+7. Cosa sono i sistemi VLSI → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=7]])
+8. Applicazioni; ASIC → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=8]])
+9. Fattori di sviluppo: tecnologia e applicazioni → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=9]])
+10. Sistema elettronico su PCB: discreti e integrati → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=10]])
+11. Circuito integrato: package e chip → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=11]])
+12. Lingotto, wafer, chip → [[sistemi-vlsi]] ([[Lez001-introduzione.pdf#page=12]])
+13. Gli inventori del circuito integrato → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=13]])
+14. Il circuito integrato di Kilby → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=14]])
+15. Primi circuiti integrati: ECL Motorola 1966 → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=15]])
+16. Legge di Moore (1965) → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=16]])
+17. Grafici della legge di Moore (originale, DRAM) → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=17]])
+18. Nodo tecnologico → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=18]])
+19. Nodi tecnologici: da µm a nm → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=19]])
+20. Nodi TSMC → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=20]])
+21. Vantaggi della riduzione delle dimensioni → [[storia-e-legge-di-moore]] ([[Lez001-introduzione.pdf#page=21]])
+22. Intel 4004 contro Core 10ª generazione → [[storia-e-legge-di-moore]], [[intel-4004]] ([[Lez001-introduzione.pdf#page=22]])
+23. Schema del 4004 → [[intel-4004]] ([[Lez001-introduzione.pdf#page=23]])
+24. Tecniche di implementazione; COTS → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=24]])
+25. Perché realizzare sistemi VLSI → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=25]])
+26. Costi ricorrenti e non ricorrenti; $C_1 = C_F/N + C_V$ → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=26]])
+27. Costi fissi: progetto e maschere → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=27]])
+28. Maschere nel processo CMOS; layout → [[fabbricazione-cmos]] ([[Lez001-introduzione.pdf#page=28]])
+29. Circuito CMOS: vista in sezione → [[fabbricazione-cmos]] ([[Lez001-introduzione.pdf#page=29]])
+30. Circuito CMOS: vista in prospettiva → [[fabbricazione-cmos]] ([[Lez001-introduzione.pdf#page=30]])
+31. Circuito CMOS: layout → [[fabbricazione-cmos]] ([[Lez001-introduzione.pdf#page=31]])
+32. Costi variabili: processo, package, test → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=32]])
+33. Costo di processo, $n_C$ → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=33]])
+34. Resa e difetti → [[resa-di-fabbricazione]] ([[Lez001-introduzione.pdf#page=34]])
+35. $Y_W \approx e^{-AD}$ → [[resa-di-fabbricazione]] ([[Lez001-introduzione.pdf#page=35]])
+36. $C_{processo} \approx C_{wafer}(A/A_W)e^{AD}$ → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=36]])
+37. Ricapitolazione dei costi → [[costi-dei-circuiti-integrati]] ([[Lez001-introduzione.pdf#page=37]])
+38. Sezione «Tecniche di implementazione» → [[tecniche-di-implementazione]] ([[Lez001-introduzione.pdf#page=38]])
+39. Albero delle tecniche e tendenze → [[tecniche-di-implementazione]] ([[Lez001-introduzione.pdf#page=39]])
+40. Sezione FPGA → [[fpga]] ([[Lez001-introduzione.pdf#page=40]])
+41. FPGA: definizione, Virtex-II Pro → [[fpga]] ([[Lez001-introduzione.pdf#page=41]])
+42. FPGA: programmazione → [[fpga]] ([[Lez001-introduzione.pdf#page=42]])
+43. FPGA: pregi e difetti → [[fpga]] ([[Lez001-introduzione.pdf#page=43]])
+44. Sezione ASIC custom → [[asic-full-custom]] ([[Lez001-introduzione.pdf#page=44]])
+45. ASIC, ASSP → [[asic-full-custom]] ([[Lez001-introduzione.pdf#page=45]])
+46. IDM e fabless → [[idm-fabless-e-fonderie]] ([[Lez001-introduzione.pdf#page=46]])
+47. Fonderie di silicio, modello ibrido → [[idm-fabless-e-fonderie]] ([[Lez001-introduzione.pdf#page=47]])
+48. SoC e IP → [[system-on-chip-e-ip]] ([[Lez001-introduzione.pdf#page=48]])
+49. Soft IP e hard IP → [[system-on-chip-e-ip]] ([[Lez001-introduzione.pdf#page=49]])
+50. Esempio di IP: baseband processor → [[system-on-chip-e-ip]] ([[Lez001-introduzione.pdf#page=50]])
+51. Esempio di IP: die → [[system-on-chip-e-ip]] ([[Lez001-introduzione.pdf#page=51]])
+52. Hardware-software co-design → [[system-on-chip-e-ip]] ([[Lez001-introduzione.pdf#page=52]])
+53. Sezione full-custom e cell-based → [[asic-full-custom]] ([[Lez001-introduzione.pdf#page=53]])
+54. Full-custom → [[asic-full-custom]] ([[Lez001-introduzione.pdf#page=54]])
+55. Approccio custom: Intel 4004 → [[asic-full-custom]], [[intel-4004]] ([[Lez001-introduzione.pdf#page=55]])
+56. Cell-based: celle standard → [[celle-standard]] ([[Lez001-introduzione.pdf#page=56]])
+57. Organizzazione a righe delle celle standard → [[celle-standard]] ([[Lez001-introduzione.pdf#page=57]])
+58. Sezione ASIC semicustom → [[structured-asic]] ([[Lez001-introduzione.pdf#page=58]])
+59. Semicustom: idea, master wafer → [[structured-asic]] ([[Lez001-introduzione.pdf#page=59]])
+60. Structured ASIC: personalizzazione con pochi metal → [[structured-asic]] ([[Lez001-introduzione.pdf#page=60]])
+61. Confronto delle tecniche → [[tecniche-di-implementazione]] ([[Lez001-introduzione.pdf#page=61]])
+62. Costo e volume di produzione → [[tecniche-di-implementazione]] ([[Lez001-introduzione.pdf#page=62]])
+63. Tabella di confronto → [[tecniche-di-implementazione]] ([[Lez001-introduzione.pdf#page=63]])
+
+---
+
+## Lezione 2 — Tecniche di progetto dei sistemi VLSI
+**PDF:** [[Lez002-TecnicheDiProgetto.pdf]] (pp. 1–63) · **Fonte:** [[tecniche-di-progetto-vlsi]]
+
+### Percorso di lettura (file in ordine)
+
+1. [[livelli-di-astrazione]] — pp. 2–12
+2. [[flussi-top-down-bottom-up]] — pp. 13–17
+3. [[progettazione-gerarchica]] — pp. 18–19
+4. [[celle-standard]] § organizzazione del layout — pp. 20–21
+5. [[flusso-di-progetto-semicustom]] — pp. 22–24
+6. [[wireload-model]] — pp. 25–27
+7. [[flusso-di-progetto-semicustom]] § sintesi fisica — p. 28
+8. [[floorplanning]] — pp. 29–31
+9. [[celle-standard]] § caratterizzazione (NAND3) — pp. 32–34
+10. [[piazzamento-celle-standard]] — pp. 35–42
+11. [[channel-routing-left-edge]] — pp. 43–59
+12. [[routing-left-edge-e-maze]] — esercizio sull'esempio delle slide
+13. [[maze-routing]] — pp. 60–63
+14. [[esempio-guidato-dal-codice-al-chip]] — 🧩 ripasso: tutto il flusso su un solo circuito, con l'animazione «Dal codice al chip»
+
+### Argomenti in ordine di PDF
+
+1. Titolo → [[tecniche-di-progetto-vlsi]] ([[Lez002-TecnicheDiProgetto.pdf#page=1]])
+2. Complessità, time to market, capisaldi → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=2]])
+3. Livelli di astrazione → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=3]])
+4. Specifiche → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=4]])
+5. Descrizione comportamentale → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=5]])
+6. Descrizione RTL → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=6]])
+7. Microcontrollore a livello RTL → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=7]])
+8. Livello gate: libreria, netlist → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=8]])
+9. Sintesi automatica → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=9]])
+10. Livello transistor → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=10]])
+11. Livello layout → [[livelli-di-astrazione]], [[fabbricazione-cmos]] ([[Lez002-TecnicheDiProgetto.pdf#page=11]])
+12. Piazzamento e collegamento automatico → [[livelli-di-astrazione]] ([[Lez002-TecnicheDiProgetto.pdf#page=12]])
+13. Sezione flussi top-down e bottom-up → [[flussi-top-down-bottom-up]] ([[Lez002-TecnicheDiProgetto.pdf#page=13]])
+14. Top-down non basta → [[flussi-top-down-bottom-up]] ([[Lez002-TecnicheDiProgetto.pdf#page=14]])
+15. Bottom-up: layout → [[flussi-top-down-bottom-up]] ([[Lez002-TecnicheDiProgetto.pdf#page=15]])
+16. Bottom-up: gate → [[flussi-top-down-bottom-up]] ([[Lez002-TecnicheDiProgetto.pdf#page=16]])
+17. Bottom-up: RTL → [[flussi-top-down-bottom-up]] ([[Lez002-TecnicheDiProgetto.pdf#page=17]])
+18. Progettazione gerarchica → [[progettazione-gerarchica]] ([[Lez002-TecnicheDiProgetto.pdf#page=18]])
+19. Esempio gerarchico: ALU → [[progettazione-gerarchica]] ([[Lez002-TecnicheDiProgetto.pdf#page=19]])
+20. Cell-based ASIC → [[celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=20]])
+21. Organizzazione a righe → [[celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=21]])
+22. Flusso semicustom: front-end → [[flusso-di-progetto-semicustom]] ([[Lez002-TecnicheDiProgetto.pdf#page=22]])
+23. Flusso semicustom: back-end → [[flusso-di-progetto-semicustom]] ([[Lez002-TecnicheDiProgetto.pdf#page=23]])
+24. Chiusura del timing → [[flusso-di-progetto-semicustom]] ([[Lez002-TecnicheDiProgetto.pdf#page=24]])
+25. Wireload model: idea → [[wireload-model]] ([[Lez002-TecnicheDiProgetto.pdf#page=25]])
+26. Tabella del wireload → [[wireload-model]] ([[Lez002-TecnicheDiProgetto.pdf#page=26]])
+27. Limiti del wireload model → [[wireload-model]] ([[Lez002-TecnicheDiProgetto.pdf#page=27]])
+28. Sintesi fisica, in-place optimization → [[flusso-di-progetto-semicustom]] ([[Lez002-TecnicheDiProgetto.pdf#page=28]])
+29. Sezione floorplanning → [[floorplanning]] ([[Lez002-TecnicheDiProgetto.pdf#page=29]])
+30. Floorplanning → [[floorplanning]] ([[Lez002-TecnicheDiProgetto.pdf#page=30]])
+31. Chip planning → [[floorplanning]] ([[Lez002-TecnicheDiProgetto.pdf#page=31]])
+32. Sezione piazzamento e collegamento → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=32]])
+33. Cosa si conosce di una cella → [[celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=33]])
+34. Esempio: NAND3 ST e tabella dei ritardi → [[celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=34]])
+35. Due livelli di metal → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=35]])
+36. Routing con due livelli → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=36]])
+37. Layout a due livelli: utilizzo scadente → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=37]])
+38. Più livelli di metal → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=38]])
+39. Righe ribaltate, routing sopra le celle → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=39]])
+40. Routing con metal3/metal4 → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=40]])
+41. Sette livelli di metal, utilizzo > 90 % → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=41]])
+42. Alimentazioni: power stripes → [[piazzamento-celle-standard]] ([[Lez002-TecnicheDiProgetto.pdf#page=42]])
+43. Routing: caso con due layer → [[channel-routing-left-edge]] ([[Lez002-TecnicheDiProgetto.pdf#page=43]])
+44. Channel routing: tracce, regole di progetto → [[channel-routing-left-edge]] ([[Lez002-TecnicheDiProgetto.pdf#page=44]])
+45. Channel routing su due layer → [[channel-routing-left-edge]] ([[Lez002-TecnicheDiProgetto.pdf#page=45]])
+46. Left-edge: altezza minima, il problema → [[channel-routing-left-edge]], [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=46]])
+47. Numerazione delle colonne → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=47]])
+48. Grafi → [[channel-routing-left-edge]] ([[Lez002-TecnicheDiProgetto.pdf#page=48]])
+49. VCG: colonna 2 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=49]])
+50. VCG: colonna 3 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=50]])
+51. VCG: colonna 4 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=51]])
+52. Passo 1: VCG completo → [[channel-routing-left-edge]], [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=52]])
+53. Passo 2: candidate N1, N4, N10 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=53]])
+54. Traccia 1: N1, N10 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=54]])
+55. Traccia 2: N4 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=55]])
+56. Traccia 3: N5, N7 → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=56]])
+57. Risultato: 5 tracce → [[routing-left-edge-e-maze]] ([[Lez002-TecnicheDiProgetto.pdf#page=57]])
+58. Dogleg: il problema dei cicli → [[channel-routing-left-edge]] ([[Lez002-TecnicheDiProgetto.pdf#page=58]])
+59. Dogleg: la soluzione → [[channel-routing-left-edge]] ([[Lez002-TecnicheDiProgetto.pdf#page=59]])
+60. Routing multi-layer → [[maze-routing]] ([[Lez002-TecnicheDiProgetto.pdf#page=60]])
+61. Area routing: algoritmo di Lee → [[maze-routing]] ([[Lez002-TecnicheDiProgetto.pdf#page=61]])
+62. Maze routing: propagazione e ri-tracciamento → [[maze-routing]] ([[Lez002-TecnicheDiProgetto.pdf#page=62]])
+63. Ordine delle net → [[maze-routing]] ([[Lez002-TecnicheDiProgetto.pdf#page=63]])
+
+Esercizi collegati: [[routing-left-edge-e-maze]]
+
+---
+
 ## Lezione 3 — Caratteristiche e modelli per il transistore MOS
 **PDF:** [[Lez003-MOS.pdf]] (pp. 1–57) · **Fonte:** [[caratteristiche-modelli-mos]]
 
-> Numerazione dal nome del file («Lez003»). Le lezioni 1 e 2 non sono ancora state ingerite.
+> Numerazione dal nome del file («Lez003»).
 
 ### Percorso di lettura (file in ordine)
 
@@ -330,3 +510,5 @@ _Aggiornato: 2026-09-24 — aggiunta Lezione 3 (Lez003-MOS.pdf) con percorso di 
 _Aggiornato: 2026-09-24 — aggiunta Lezione 4 (Lez004-Richiami CMOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-28 — aggiunta Lezione 5 (Lez005-effort.pdf + appunti a mano) con percorso di lettura_
 _Aggiornato: 2026-10-01 — aggiunta Lezione 6 (Lez006-latch-registri.pdf) con percorso di lettura_
+_Aggiornato: 2026-10-02 — aggiunte Lezione 1 (Lez001-introduzione.pdf) e Lezione 2 (Lez002-TecnicheDiProgetto.pdf) con percorsi di lettura_
+_Aggiornato: 2026-10-03 — Lezione 2: aggiunto il passo 14 (esempio guidato)_

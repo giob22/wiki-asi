@@ -1,0 +1,429 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dal wafer all'invertitore CMOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco di lavoro della "yellow room" — sezione animata grande a sinistra, scheda del passo a destra, timeline dei 13 passi sotto. */
+:root{
+  --bg:#f3f1ea; --surface:#fbfaf6; --stage:#ece8dc; --ink:#1d2430; --muted:#5b6170; --line:#d6d1c2;
+  --amber:#b8740a; --amber-soft:#f4dfb5; --focus:#2b6cb0;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14171d; --surface:#1b1f27; --stage:#232833; --ink:#e7e4da; --muted:#a3a6ae; --line:#323846;
+  --amber:#f0b34a; --amber-soft:#3b2f18; --focus:#7fb2ee; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#14171d; --surface:#1b1f27; --stage:#232833; --ink:#e7e4da; --muted:#a3a6ae; --line:#323846;
+  --amber:#f0b34a; --amber-soft:#3b2f18; --focus:#7fb2ee; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 48px;display:grid;gap:22px}
+header{display:grid;gap:6px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:68ch;color:var(--muted)}
+.bench{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:880px){.bench{grid-template-columns:1fr}}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;min-width:0}
+.stage svg{width:100%;height:auto;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--amber)}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button.primary{background:var(--amber);border-color:var(--amber);color:#1b1408;font-weight:500}
+.speed{display:flex;gap:6px;align-items:center;margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.speed input{accent-color:var(--amber)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:grid;gap:12px;min-width:0}
+.card .num{font-family:var(--f-mono);font-size:12px;color:var(--amber);letter-spacing:.08em}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:0;text-wrap:balance}
+.card p{margin:0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}
+.facts dt{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.facts dd{margin:0}
+.why{border-left:3px solid var(--amber);padding-left:12px;font-size:15px}
+.mask{display:grid;gap:6px}
+.mask .lbl{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mask svg{width:100%;max-width:300px;height:auto;background:var(--stage);border-radius:6px;border:1px solid var(--line)}
+.wiki{font-size:13px;color:var(--muted)}
+.wiki code{font-family:var(--f-mono);font-size:12px;color:var(--ink)}
+.timeline{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;overflow-x:auto}
+@media (max-width:700px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.timeline button{display:grid;gap:2px;text-align:left;padding:8px;font-family:var(--f-body);font-size:12.5px;line-height:1.2;min-width:0}
+.timeline button .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.timeline button[aria-current="step"]{border-color:var(--amber);background:var(--amber-soft)}
+.timeline button.done .n{color:var(--amber)}
+section h2.sec{font-family:var(--f-display);font-size:24px;font-weight:600;margin:0 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:11px;border-radius:2px;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.video{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;min-width:0}
+.video a{font-family:var(--f-display);font-size:19px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.15}
+.video a:hover{color:var(--amber);text-decoration:underline}
+.video .tag{font-family:var(--f-mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
+.video p{margin:0;font-size:14px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);max-width:80ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Architettura dei Sistemi Integrati · fabbricazione CMOS, processo n-well</div>
+    <h1>Dal wafer all'invertitore CMOS, un passo alla volta</h1>
+    <p class="lede">Un invertitore (un NMOS e un PMOS) costruito sul silicio con gli stessi passi di un processo reale: ossidazione, fotolitografia, incisione, impiantazione, deposizione. Premi ▶ per vedere l'animazione, oppure scegli un passo dalla linea in basso. La sezione è schematica e non in scala.</p>
+  </header>
+
+  <div class="bench">
+    <div class="stage">
+      <svg id="xs" viewBox="0 0 800 430" role="img" aria-label="Sezione del wafer durante il passo corrente"></svg>
+      <div class="controls">
+        <button id="prev" aria-label="Passo precedente">◀ Indietro</button>
+        <button id="play" class="primary" aria-label="Avvia o ferma l'animazione">▶ Avvia</button>
+        <button id="next" aria-label="Passo successivo">Avanti ▶</button>
+        <button id="replay" aria-label="Ripeti il passo">↺ Ripeti passo</button>
+        <label class="speed" for="spd">velocità <input id="spd" type="range" min="0.5" max="2.5" step="0.25" value="1"></label>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <article class="card" aria-live="polite">
+      <div class="num" id="cnum">Passo 1 di 13</div>
+      <h2 id="ctitle">Wafer di partenza</h2>
+      <p id="cwhat"></p>
+      <dl class="facts">
+        <dt>Tecnica</dt><dd id="ctech"></dd>
+        <dt>Maschera</dt><dd id="cmask"></dd>
+      </dl>
+      <p class="why" id="cwhy"></p>
+      <div class="mask">
+        <div class="lbl">Maschere usate finora · vista dall'alto</div>
+        <svg id="top" viewBox="0 0 300 170" aria-label="Vista dall'alto delle maschere usate"></svg>
+      </div>
+      <p class="wiki" id="cwiki"></p>
+    </article>
+  </div>
+
+  <nav class="timeline" id="tl" aria-label="Passi del processo"></nav>
+
+  <section>
+    <h2 class="sec">Video da guardare</h2>
+    <p class="note">I video si aprono su YouTube in una nuova scheda: questa pagina non può incorporarli. Sono in inglese; il primo è il più vicino a questa animazione.</p>
+    <div class="videos">
+      <div class="video"><span class="tag">animazione · invertitore</span><a href="https://www.youtube.com/watch?v=w7YcB_1SFQQ" target="_blank" rel="noopener">Basic CMOS Inverter Fabrication Steps Animation</a><p>Gli stessi passi di questa pagina, animati in sezione: well, gate, impiantazioni, contatti e metal.</p></div>
+      <div class="video"><span class="tag">animazione · layout</span><a href="https://www.youtube.com/watch?v=8nmgOenilCE" target="_blank" rel="noopener">CMOS Integrated Circuits Fabrication and Layout Design Animation</a><p>Collega i passi di processo al layout e alle maschere, come la slide 31 della Lezione 1.</p></div>
+      <div class="video"><span class="tag">dalla sabbia al chip</span><a href="https://www.youtube.com/watch?v=Q7yLKDbOb0k" target="_blank" rel="noopener">CMOS inverter fabrication process</a><p>Dal silicio al lingotto, al wafer, fino all'invertitore integrato.</p></div>
+      <div class="video"><span class="tag">panoramica · TED-Ed</span><a href="https://www.youtube.com/watch?v=IkRXpFIRUl4" target="_blank" rel="noopener">How are microchips made? (G. Zaidan, S. Saini)</a><p>Breve introduzione generale: camera pulita, fotolitografia, scala dei dispositivi.</p></div>
+      <div class="video"><span class="tag">lezioni in serie</span><a href="https://www.youtube.com/playlist?list=PLgwJf8NK-2e7RYgpn3JSMVbDfh1nXYVcT" target="_blank" rel="noopener">CMOS Fabrication (playlist)</a><p>Una serie di video passo per passo sul processo, utile per approfondire i singoli passi.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // ---------- colori dei materiali (fisici, uguali nei due temi) ----------
+  const M = {
+    psub:"#c9dfc8", nwell:"#8cc49a", oxide:"#e7e1cc", sti:"#cfc6a8", gox:"#e8b33c",
+    poly:"#cf5a4c", nplus:"#5d8fd3", pplus:"#df8a3a", resist:"#a684d2", resistExp:"#e2d3f2",
+    ild:"#d9e2ea", tung:"#4a4d55", metal:"#8d939f", chrome:"#3a3d44", uv:"#7b5cff", ion:"#2e3a8c", ionp:"#a3460f"
+  };
+  const LEG = [["substrato p","psub"],["n-well","nwell"],["ossido / STI","sti"],["ossido di gate","gox"],["polisilicio","poly"],
+               ["diffusione n+","nplus"],["diffusione p+","pplus"],["fotoresist","resist"],["dielettrico","ild"],["contatti (W)","tung"],["metal","metal"]];
+  document.getElementById("legend").innerHTML = LEG.map(([t,k]) => `<span><i style="background:${M[k]}"></i>${t}</span>`).join("");
+
+  // ---------- geometria ----------
+  const SY = 260, X0 = 40, X1 = 760, BOT = 410;
+  const NW = [430, 740];                 // n-well
+  const GN = [205, 255], GP = [570, 620]; // gate NMOS / PMOS
+  const SDN = [[115,205],[255,345]], SDP = [[480,570],[620,710]];
+  const STI = [[40,70],[388,430],[742,760]];
+  const CONT = [[150,10],[290,10],[515,10],[655,10]]; // contatti su S/D (x, larghezza)
+  const GC = [[225,10],[590,10]];                     // contatti sui gate
+
+  const STEPS = [
+    {t:"Wafer di partenza", tech:"silicio monocristallino dal lingotto", mask:"nessuna",
+     what:"Si parte da una fetta di silicio monocristallino leggermente drogato p, tagliata dal lingotto e lucidata.",
+     why:"Il substrato p farà da body per tutti gli NMOS e sarà collegato al potenziale più basso (GND).",
+     wiki:"Lez001 p.12 · sistemi-vlsi"},
+    {t:"Ossidazione", tech:"crescita termica di SiO₂ in forno a ~1000 °C", mask:"nessuna",
+     what:"Il wafer viene riscaldato in atmosfera di ossigeno: in superficie cresce uno strato di ossido di silicio.",
+     why:"L'ossido protegge la superficie e fa da base per la fotolitografia successiva.",
+     wiki:"fabbricazione-cmos § strumenti"},
+    {t:"Stesura del fotoresist", tech:"spin coating", mask:"nessuna",
+     what:"Una goccia di fotoresist (resina sensibile alla luce UV) viene distribuita facendo ruotare il wafer ad alta velocità: si forma uno strato uniforme.",
+     why:"Il resist è lo «stencil» temporaneo che trasferisce sul wafer il disegno della maschera.",
+     wiki:"fabbricazione-cmos § strumenti"},
+    {t:"Esposizione UV (maschera n-well)", tech:"fotolitografia", mask:"n-well",
+     what:"La luce UV passa solo dove la maschera è trasparente (sopra la futura n-well) e altera chimicamente il resist esposto.",
+     why:"Ogni colore del layout è una maschera: questa è la prima, quella della well (Lez001 p.28).",
+     wiki:"Lez001 p.28 · fabbricazione-cmos"},
+    {t:"Sviluppo del resist", tech:"bagno di sviluppo (resist positivo)", mask:"n-well",
+     what:"Il resist esposto si scioglie: resta una finestra aperta proprio dove andrà la n-well.",
+     why:"Dove resta il resist, il silicio sotto è protetto dal passo successivo.",
+     wiki:"fabbricazione-cmos § strumenti"},
+    {t:"Impiantazione della n-well", tech:"impiantazione ionica di fosforo + ricottura", mask:"n-well",
+     what:"Ioni donatori (fosforo) vengono sparati sul wafer: si fermano nel resist e penetrano solo nella finestra. Poi si toglie il resist e un trattamento termico fa diffondere il drogante: nasce la «vasca» n.",
+     why:"Il PMOS ha bisogno di un corpo di tipo n: la n-well sarà il suo body, collegato a V_DD.",
+     wiki:"Lez001 p.29 · pmos · transistore-mos"},
+    {t:"Isolamento STI", tech:"incisione di trincee + riempimento con ossido + CMP", mask:"attivo (STI)",
+     what:"Fra le zone dei transistori si scavano trincee poco profonde, riempite di ossido e poi levigate.",
+     why:"Senza isolamento le diffusioni di transistori vicini sarebbero collegate attraverso il silicio.",
+     wiki:"fabbricazione-cmos § flusso, passo 3"},
+    {t:"Ossido di gate e polisilicio", tech:"ossidazione sottile + deposizione CVD di poly", mask:"nessuna",
+     what:"Cresce l'ossido di gate, spesso pochi nanometri; sopra si deposita uno strato di polisilicio su tutto il wafer.",
+     why:"Lo spessore t_ox fissa C'ox = ε_ox/t_ox e quindi la corrente del MOS (Lez003 p.6).",
+     wiki:"Lez003 p.6 · transistore-mos · correnti-di-leakage"},
+    {t:"Definizione dei gate", tech:"fotolitografia + incisione del poly", mask:"poly",
+     what:"Con la maschera del poly il resist resta solo sopra i futuri gate; il poly scoperto viene inciso. Restano due strisce: i gate di NMOS e PMOS.",
+     why:"È la maschera più critica: la larghezza della striscia di poly è la lunghezza di canale L, la minima della tecnologia.",
+     wiki:"dimensionamento-dei-dispositivi · Lez004 p.14"},
+    {t:"Impiantazione n+ (NMOS)", tech:"impiantazione di arsenico", mask:"n+ select",
+     what:"Il resist copre la zona PMOS. Gli ioni n+ entrano nel silicio ai due lati del gate NMOS: il gate stesso li ferma sopra il canale.",
+     why:"Source e drain risultano allineati al gate da soli (processo self-aligned): non serve allineare a mano due maschere.",
+     wiki:"fabbricazione-cmos § self-aligned"},
+    {t:"Impiantazione p+ (PMOS)", tech:"impiantazione di boro", mask:"p+ select",
+     what:"Ora il resist copre la zona NMOS e gli ioni p+ formano source e drain del PMOS dentro la n-well.",
+     why:"Due impiantazioni diverse per i due tipi di transistore: è il «complementare» di CMOS.",
+     wiki:"pmos · porta-logica-cmos"},
+    {t:"Dielettrico e contatti", tech:"deposizione di ossido + incisione dei fori + riempimento in tungsteno", mask:"contatti",
+     what:"Tutto viene coperto da un dielettrico isolante; con la maschera dei contatti si aprono fori sopra diffusioni e gate, riempiti di tungsteno.",
+     why:"I contatti sono l'unico punto in cui i fili toccano i dispositivi.",
+     wiki:"Lez001 p.29 (Via 1)"},
+    {t:"Metal 1: l'invertitore è pronto", tech:"deposizione di metallo + incisione", mask:"metal 1",
+     what:"Uno strato di metallo viene depositato e sagomato: GND al source dell'NMOS, V_DD al source del PMOS, uscita comune sui due drain, ingresso comune sui due gate.",
+     why:"Sopra si ripetono dielettrico, via e metal fino a una decina di livelli (Lez001 p.29). Poi test, taglio del wafer e package.",
+     wiki:"Lez001 p.29–31 · piazzamento-celle-standard"}
+  ];
+  const N = STEPS.length;
+
+  // ---------- utilità ----------
+  const clamp = (x,a=0,b=1) => Math.max(a,Math.min(b,x));
+  const seg = (p,a,b) => clamp((p-a)/(b-a));          // porzione [a,b] di un passo
+  const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+  const R = (x,y,w,h,f,extra="") => (w>0&&h>0) ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${extra}/>` : "";
+  const T = (x,y,s,cls="lab",anchor="middle") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${s}</text>`;
+
+  // c(k): completamento del passo k dato lo stato corrente
+  function state(step,p){ return k => k<step ? 1 : k===step ? p : 0; }
+
+  // ---------- disegno della sezione ----------
+  function draw(step,p,time){
+    const c = state(step,p);
+    let g = [];
+    g.push(`<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(0,0,0,.18)" stroke-width="2"/></pattern></defs>`);
+    // substrato
+    g.push(R(X0,SY,X1-X0,BOT-SY,M.psub,'stroke="rgba(0,0,0,.25)"'));
+    g.push(T(110,BOT-12,"substrato p","lab2"));
+    // n-well (passo 5)
+    const wellP = c(5);
+    const wellH = 95*ease(seg(wellP,.15,.85));
+    g.push(R(NW[0],SY,NW[1]-NW[0],wellH,M.nwell));
+    if(wellH>40) g.push(T((NW[0]+NW[1])/2,SY+wellH-10,"n-well","lab2"));
+    // STI (passo 6)
+    const sti = c(6);
+    STI.forEach(([a,b]) => {
+      const d = 40*ease(seg(sti,0,.45));
+      if(d>0) g.push(R(a,SY,b-a,d, sti<.5 ? "rgba(20,20,30,.55)" : M.sti));
+      if(sti>=.5) g.push(R(a,SY-4*seg(sti,.5,1),b-a,40+4*seg(sti,.5,1),M.sti,'stroke="rgba(0,0,0,.2)"'));
+    });
+    // diffusioni n+ (passo 9) e p+ (passo 10)
+    const np = ease(seg(c(9),.2,.8)), pp = ease(seg(c(10),.2,.8));
+    SDN.forEach(([a,b]) => g.push(R(a,SY,b-a,22*np,M.nplus)));
+    SDP.forEach(([a,b]) => g.push(R(a,SY,b-a,22*pp,M.pplus)));
+    if(np>.9) { g.push(T(160,SY+16,"n+","lab3")); g.push(T(300,SY+16,"n+","lab3")); }
+    if(pp>.9) { g.push(T(525,SY+16,"p+","lab3")); g.push(T(665,SY+16,"p+","lab3")); }
+
+    // ossido termico (passo 1), rimosso alla fine del passo 5
+    const ox = c(1)*(1-seg(c(5),.8,1));
+    if(ox>0) g.push(R(X0,SY-8*Math.min(ox*1.2,1),X1-X0,8*Math.min(ox*1.2,1),M.oxide,'opacity="'+Math.min(1,ox*1.5)+'"'));
+    const oxTop = SY - (ox>0 ? 8 : 0);
+
+    // resist n-well (passi 2-5)
+    const rs = c(2), dev = c(4), strip = seg(c(5),.75,.95);
+    if(rs>0 && strip<1){
+      const h = 24*ease(rs);
+      const exp = seg(c(3),.25,1);
+      // parte coperta
+      g.push(R(X0,oxTop-h,NW[0]-X0,h,M.resist,`opacity="${1-strip}"`));
+      // parte esposta (sopra la well)
+      const expColor = exp>0 ? M.resistExp : M.resist;
+      const devOp = 1-ease(dev);
+      g.push(R(NW[0],oxTop-h,NW[1]-NW[0],h, expColor, `opacity="${(1-strip)*devOp}"`));
+      g.push(R(NW[1],oxTop-h,X1-NW[1],h,M.resist,`opacity="${1-strip}"`));
+      if(step===2 && p<1){ // icona di rotazione
+        const a = time/120;
+        g.push(`<g transform="translate(400,150) rotate(${(a*57)%360})"><path d="M-26,0 A26,26 0 1,1 0,26" fill="none" stroke="${M.resist}" stroke-width="5"/><path d="M0,26 l-8,-6 l9,-5z" fill="${M.resist}"/></g>`);
+        g.push(T(400,110,"rotazione 3000 giri/min","lab2"));
+      }
+    }
+    // maschera + UV (passo 3)
+    if(step===3){
+      const y = 70;
+      g.push(R(X0,y,NW[0]-X0,14,M.chrome)); g.push(R(NW[1],y,X1-NW[1],14,M.chrome));
+      g.push(R(NW[0],y,NW[1]-NW[0],14,"rgba(160,200,255,.25)",'stroke="rgba(0,0,0,.3)"'));
+      g.push(T(400,y-8,"maschera n-well (cromo su quarzo)","lab2"));
+      for(let i=0;i<14;i++){
+        const x = NW[0]+12+i*22;
+        const off = ((time/9)+i*13)%60;
+        g.push(`<line x1="${x}" y1="${y+16+off}" x2="${x}" y2="${Math.min(oxTop-24, y+46+off)}" stroke="${M.uv}" stroke-width="2.4" opacity=".75"/>`);
+      }
+      for(let i=0;i<20;i++){ const x=X0+10+i*36; if(x<NW[0]||x>NW[1]) g.push(`<line x1="${x}" y1="20" x2="${x}" y2="${y-2}" stroke="${M.uv}" stroke-width="1.6" opacity=".35"/>`); }
+      g.push(T(80,40,"UV","lab2","start"));
+    }
+
+    // ossido di gate + poly (passi 7-8)
+    const go = c(7), pat = c(8);
+    if(go>0){
+      const goxH = 3*seg(go,0,.3);
+      const polyH = 18*ease(seg(go,.3,1));
+      const etched = ease(seg(pat,.35,.75));
+      // ossido di gate su tutta l'area attiva prima dell'incisione, poi solo sotto i gate
+      const keep = [GN,GP];
+      if(etched<1){
+        g.push(R(X0,SY-goxH,X1-X0,goxH,M.gox,`opacity="${1-etched}"`));
+        g.push(R(X0,SY-goxH-polyH,X1-X0,polyH,M.poly,`opacity="${1-etched}"`));
+      }
+      keep.forEach(([a,b]) => { g.push(R(a,SY-goxH,b-a,goxH,M.gox)); g.push(R(a,SY-goxH-polyH,b-a,polyH,M.poly)); });
+      // resist sui gate durante la definizione
+      const rOn = seg(pat,0,.25)*(1-seg(pat,.8,1));
+      if(rOn>0) keep.forEach(([a,b]) => g.push(R(a,SY-21-14,b-a,14,M.resist,`opacity="${rOn}"`)));
+      if(pat>=1) { g.push(T(230,SY-28,"gate","lab2")); g.push(T(595,SY-28,"gate","lab2")); }
+    }
+    const gateTop = SY-21;
+
+    // impiantazioni n+ / p+ (passi 9-10): resist + ioni
+    function implant(k, coverA, coverB, openA, openB, col){
+      const pk = c(k); if(step!==k) return;
+      const rOn = seg(pk,0,.15)*(1-seg(pk,.85,1));
+      g.push(R(coverA,SY-30,coverB-coverA,30,M.resist,`opacity="${rOn}"`));
+      if(pk>.12 && pk<.85){
+        for(let i=0;i<34;i++){
+          const x = openA + 6 + ((i*37)%(openB-openA-12));
+          const ph = ((time/7) + i*29) % 140;
+          let y = 40 + ph*1.4;
+          const onGate = (x>=GN[0]&&x<=GN[1])||(x>=GP[0]&&x<=GP[1]);
+          const stopY = onGate ? gateTop : SY+14;
+          if(y>stopY) y = stopY;
+          g.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="3" fill="${col}" opacity=".85"/>`);
+        }
+        g.push(T((openA+openB)/2,30, k===9 ? "ioni As⁺ (tipo n)" : "ioni B⁺ (tipo p)","lab2"));
+      }
+    }
+    implant(9, 400, X1, X0, 400, M.ion);
+    implant(10, X0, 400, 400, X1, M.ionp);
+    if(step===5 && p>.05 && p<.75){
+      for(let i=0;i<46;i++){
+        const x = X0 + 8 + ((i*53)%(X1-X0-16));
+        const ph = ((time/7) + i*31) % 140;
+        let y = 40 + ph*1.4;
+        const inWin = x>NW[0] && x<NW[1];
+        const stopY = inWin ? SY+20 : oxTop-24;
+        if(y>stopY) y = stopY;
+        g.push(`<circle cx="${x}" cy="${y.toFixed(1)}" r="3" fill="${M.ion}" opacity=".85"/>`);
+      }
+      g.push(T(400,30,"ioni P⁺ (donatori)","lab2"));
+    }
+
+    // dielettrico + contatti (passo 11)
+    const il = c(11);
+    if(il>0){
+      const h = 58*ease(seg(il,0,.45));
+      g.push(R(X0,SY-h,X1-X0,h,M.ild,'opacity=".82" stroke="rgba(0,0,0,.15)"'));
+      const holes = ease(seg(il,.5,.75)), fill = ease(seg(il,.75,1));
+      CONT.forEach(([x,w]) => { const top=SY-58, hh=58; g.push(R(x,top,w,hh*holes,fill>0?M.tung:"rgba(30,30,40,.6)")); });
+      GC.forEach(([x,w]) => { const top=SY-58, hh=58-21; g.push(R(x,top,w,hh*holes,fill>0?M.tung:"rgba(30,30,40,.6)")); });
+    }
+    // metal 1 (passo 12)
+    const me = c(12);
+    if(me>0){
+      const y = SY-58-14;
+      const dep = ease(seg(me,0,.35)), etch = ease(seg(me,.4,.8));
+      if(etch<1) g.push(R(X0,y,X1-X0,14*dep,M.metal,`opacity="${1-etch}"`));
+      const lines = [[120,45,"GND"],[280,320,"uscita"],[640,60,"V<tspan baseline-shift='sub' font-size='70%'>DD</tspan>"]];
+      lines.forEach(([x,w]) => g.push(R(x,y,w,14*dep,M.metal,'stroke="rgba(0,0,0,.25)"')));
+      // ingresso comune: due tratti sui gate + ponte più in alto
+      GC.forEach(([x,w]) => g.push(R(x-6,y,w+12,14*dep,M.metal,'stroke="rgba(0,0,0,.25)"')));
+      if(me>.85){
+        const o = seg(me,.85,1);
+        g.push(`<path d="M230,${y} V${y-34} H595 V${y}" fill="none" stroke="${M.metal}" stroke-width="7" opacity="${o}"/>`);
+        g.push(`<g opacity="${o}">` + T(142,y-8,"GND","lab") + T(440,y-8,"uscita","lab") + T(670,y-8,"V<tspan baseline-shift='sub' font-size='70%'>DD</tspan>","lab") + T(412,y-40,"ingresso (gate comuni)","lab") + `</g>`);
+      }
+    }
+    if(step>=10 && c(10)>.9){ g.push(T(230,BOT+14,"NMOS","lab4")); g.push(T(595,BOT+14,"PMOS","lab4")); }
+    g.push(`<style>.lab{font:600 13px var(--f-mono);fill:var(--ink)}.lab2{font:12px var(--f-mono);fill:var(--muted)}.lab3{font:600 12px var(--f-mono);fill:#fff}.lab4{font:700 14px var(--f-display);fill:var(--ink);letter-spacing:.06em}</style>`);
+    xs.innerHTML = g.join("");
+  }
+
+  // ---------- vista dall'alto delle maschere ----------
+  const MASKS = [ // [passo in cui la maschera è usata, disegno]
+    [3, '<rect x="160" y="15" width="128" height="140" fill="#8cc49a" opacity=".8"/>', "n-well"],
+    [6, '<rect x="30" y="35" width="105" height="40" fill="none" stroke="#6b6450" stroke-width="2"/><rect x="175" y="95" width="105" height="40" fill="none" stroke="#6b6450" stroke-width="2"/>', "attivo"],
+    [8, '<rect x="76" y="22" width="12" height="66" fill="#cf5a4c"/><rect x="222" y="82" width="12" height="66" fill="#cf5a4c"/>', "poly"],
+    [9, '<rect x="22" y="27" width="121" height="56" fill="#5d8fd3" opacity=".35"/>', "n+"],
+    [10,'<rect x="167" y="87" width="121" height="56" fill="#df8a3a" opacity=".35"/>', "p+"],
+    [11,'<rect x="44" y="50" width="8" height="8" fill="#4a4d55"/><rect x="112" y="50" width="8" height="8" fill="#4a4d55"/><rect x="190" y="110" width="8" height="8" fill="#4a4d55"/><rect x="258" y="110" width="8" height="8" fill="#4a4d55"/><rect x="78" y="10" width="8" height="8" fill="#4a4d55"/><rect x="224" y="150" width="8" height="8" fill="#4a4d55"/>', "contatti"],
+    [12,'<rect x="38" y="46" width="20" height="16" fill="#8d939f" opacity=".85"/><path d="M116,54 V100 H194 V114" fill="none" stroke="#8d939f" stroke-width="10" opacity=".85"/><rect x="254" y="106" width="20" height="16" fill="#8d939f" opacity=".85"/><path d="M82,14 H160 V154 H228" fill="none" stroke="#8d939f" stroke-width="7" opacity=".85"/>', "metal 1"]
+  ];
+  function drawTop(step){
+    let s = '<rect x="0" y="0" width="300" height="170" fill="transparent"/>';
+    MASKS.forEach(([k,svg,name]) => {
+      if(k<=step){ const cur = k===step || (k===3 && (step===4||step===5)); s += `<g opacity="${cur?1:.45}">${svg}</g>`; }
+    });
+    s += `<text x="8" y="164" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity=".7">NMOS in basso a sinistra · PMOS nella n-well</text>`;
+    if(step<3) s += `<text x="150" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" opacity=".7">nessuna maschera ancora</text>`;
+    top.innerHTML = s; top.style.color = getComputedStyle(document.body).color;
+  }
+
+  // ---------- interfaccia ----------
+  const xs = document.getElementById("xs"), top = document.getElementById("top");
+  const tl = document.getElementById("tl");
+  tl.innerHTML = STEPS.map((s,i) => `<button data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span>${s.t}</button>`).join("");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let step = 0, p = 1, playing = false, last = 0, speed = 1, raf = 0;
+
+  function card(){
+    const s = STEPS[step];
+    cnum.textContent = `Passo ${step+1} di ${N}`;
+    ctitle.textContent = s.t;
+    cwhat.textContent = s.what; ctech.textContent = s.tech; cmask.textContent = s.mask;
+    cwhy.textContent = s.why;
+    cwiki.innerHTML = `Nel wiki: <code>${s.wiki}</code>`;
+    [...tl.children].forEach((b,i) => { b.toggleAttribute("aria-current", i===step); if(i===step) b.setAttribute("aria-current","step"); b.classList.toggle("done", i<step); });
+    drawTop(step);
+  }
+  function go(i, animate=true){
+    step = Math.max(0, Math.min(N-1, i)); p = (animate && !reduce) ? 0 : 1; card(); loop();
+  }
+  function loop(){
+    cancelAnimationFrame(raf);
+    const tick = (now) => {
+      const dt = last ? (now-last)/1000 : 0; last = now;
+      if(p<1) p = Math.min(1, p + dt*speed/3.2);
+      else if(playing){ if(step<N-1){ step++; p=0; card(); } else { playing=false; playBtn.textContent="▶ Avvia"; } }
+      draw(step,p,now);
+      raf = requestAnimationFrame(tick);
+    };
+    last = 0; raf = requestAnimationFrame(tick);
+  }
+  const playBtn = document.getElementById("play");
+  playBtn.onclick = () => {
+    playing = !playing;
+    if(playing && step===N-1 && p>=1) { step=0; p=0; card(); }
+    playBtn.textContent = playing ? "❚❚ Pausa" : "▶ Avvia";
+  };
+  document.getElementById("prev").onclick = () => go(step-1);
+  document.getElementById("next").onclick = () => go(step+1);
+  document.getElementById("replay").onclick = () => go(step);
+  document.getElementById("spd").oninput = e => speed = +e.target.value;
+  tl.onclick = e => { const b = e.target.closest("button"); if(b) { playing=false; playBtn.textContent="▶ Avvia"; go(+b.dataset.i); } };
+  document.addEventListener("keydown", e => { if(e.key==="ArrowRight") go(step+1); if(e.key==="ArrowLeft") go(step-1); });
+
+  // stato iniziale: il risultato finale, così la pagina è completa anche ferma
+  step = N-1; p = 1; card(); draw(step,p,0); loop();
+})();
+</script>

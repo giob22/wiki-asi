@@ -60,3 +60,28 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 
 ## [2026-10-01] correzione | latch dinamico degli appunti Lez006 p.3
 - il circuito intitolato «porta NMOS» è una porta di trasmissione (NMOS + PMOS in parallelo, CK/CK̄) con capacità sul nodo Q: corretti latch-statico, latch-e-registri, correnti-di-leakage; aggiunta nota 📚 sul perché servono due transistori (livelli pieni) e sul confronto con la cella DRAM 1T1C
+
+## [2026-10-02] ingest | Introduzione al corso (Lez001-introduzione.pdf) e Tecniche di progetto dei sistemi VLSI (Lez002-TecnicheDiProgetto.pdf) | pagine coperte: 1-63 e 1-63
+- fonti: [[introduzione-al-corso]], [[tecniche-di-progetto-vlsi]]
+- concetti creati (17): sistemi-vlsi, storia-e-legge-di-moore, costi-dei-circuiti-integrati, resa-di-fabbricazione, fabbricazione-cmos, tecniche-di-implementazione, system-on-chip-e-ip, idm-fabless-e-fonderie, livelli-di-astrazione, flussi-top-down-bottom-up, progettazione-gerarchica, flusso-di-progetto-semicustom, wireload-model, floorplanning, piazzamento-celle-standard, channel-routing-left-edge, maze-routing
+- entità create (5): fpga, asic-full-custom, celle-standard, structured-asic, intel-4004
+- esercizi (1): routing-left-edge-e-maze (esempio delle slide passo per passo, verificato con script: 5 tracce = densità del canale)
+- overview: docente (prof. Nicola Petra), testi (Weste-Harris, Rabaey), esame orale + elaborato delle esercitazioni, temi principali
+- fabbricazione-cmos: spiegazione del processo di fabbricazione dei MOSFET su richiesta (📚 Weste-Harris, Rabaey) + schema in 8 fasi (output/grafici/genera_fabbricazione_cmos.py)
+- grafici: genera_grafici_intro.py (resa vs area, costo di processo vs area, costo per chip vs volume)
+- figure: 24 slide Lez001 (lez001-intro-pN-*), 40 slide Lez002 (lez002-progetto-pN-*)
+- derivazioni: C1 = CF/N + CV, Cprocesso = Cwafer/(nC YW) → Cwafer (A/AW) e^{AD}, Y = e^{-AD} (Poisson), N* di pareggio, scaling densità ∝ s², tabella wireload ≈ lineare nel fan-out, tabella NAND3 ↔ 0.69RC e tempi di salita, left-edge e dogleg, Lee
+- refusi: Lez001 p.63 «costi ricorrenti» → non ricorrenti; p.33 «provi»; Lez002 p.54 «ad N.» → N1; p.30 «definsce»
+- lezioni.md: Lezione 1 (16 passi) e Lezione 2 (13 passi) + 126 argomenti; rimandi aggiunti in 8 pagine esistenti
+- revisione di copertura totale: tutte le 126 pagine citate, nessun link rotto, nessuna pagina orfana
+
+## [2026-10-03] esempi | Lez002 — esempio guidato «dal codice al chip» e animazione
+- nuova pagina [[esempio-guidato-dal-codice-al-chip]] (🧩): il riporto registrato $y \leftarrow ab+ac+bc$ in 10 fasi (specifiche → tape-out), con il codice C, il Verilog RTL e la netlist; un glossario cella / porta / istanza / gate del MOS / pin / net / fan-out; lo stesso circuito con FPGA, structured ASIC, celle standard e full-custom; i ritorni bottom-up e la gerarchia sull'esempio
+- derivazioni: forma NAND-NAND del riporto (De Morgan, 18 MOS contro 12 della porta complessa Lez004 p.32); lettura della tabella wireload (net a: FO 2 → 0.95; n1, d: FO 1 → 0.65); ritardo di U4 con la tabella NAND3 di p.34 (0.274 → 0.611 ns con valori ipotetici, 0.358 ns con NAND3_X2)
+- riquadri «🧩 esempio concreto» in 12 pagine: livelli-di-astrazione, celle-standard, flusso-di-progetto-semicustom, wireload-model, floorplanning, piazzamento-celle-standard, progettazione-gerarchica, flussi-top-down-bottom-up, tecniche-di-implementazione, fpga (LUT 📚 Weste-Harris), structured-asic, asic-full-custom
+- animazione interattiva [Dal codice al chip](https://claude.ai/artifact/Wgj4KiCZDbdPXnM6tgCZjo) (10 fasi + 4 approcci + glossario), copia locale `output/animazione-dal-codice-al-chip.html`; aggiunta la dichiarazione di charset alla copia locale `output/animazione-fabbricazione-cmos.html`
+- lezioni.md: Lezione 2, passo 14 del percorso di lettura
+
+## [2026-10-03] figure | Lez002 — figure di celle, porte, RTL, netlist e back-end
+- script `output/grafici/genera_figure_progetto.py` (SVG, nessuna dipendenza), 10 figure 🧩 `figura-progetto-*.svg`: livelli di astrazione sul riporto, porte logiche, cella NAND2 X1/X2 (layout schematico con n-well, diffusioni, poly, metal, pin; versione 2x a dita), cella vs istanze, RTL (Verilog + blocchi + forme d'onda), schema a porte + netlist, floorplan, placement + routing (metal3/metal4), chiusura del timing (0.274 / 0.611 / 0.358 ns scomposti in t0, kC·C, kT·T), quattro tecniche
+- inserite con didascalia in [[esempio-guidato-dal-codice-al-chip]] (insieme alle figure vere delle slide: NAND3 ST p.34, layout dell'invertitore Lez001 p.31, microcontrollore RTL p.7, routing p.40, FPGA Virtex Lez001 p.41, Intel 4004 Lez001 p.55) e in livelli-di-astrazione, celle-standard, flusso-di-progetto-semicustom, floorplanning, piazzamento-celle-standard, tecniche-di-implementazione

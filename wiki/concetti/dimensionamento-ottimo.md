@@ -157,6 +157,7 @@ INV 1x → NAND2 → NOR2 → INV → $20C_{go}$: $G = 20/9$, $H = 20$, $F = 400
 - [[cammini-con-diramazioni]]: quando $F$ non è fisso serve una minimizzazione numerica.
 - [[dimensionamento-dei-dispositivi]]: il compromesso "driver grande = carico grande per lo stadio prima" della Lez004, ora risolto quantitativamente.
 - [[fo4]]: nell'esempio $f_{opt}$ = 1.93, cioè ogni stadio ha un ritardo pari a circa metà di un FO4 (🧩: $1.93\,t_{p0}$ contro $4\,t_{p0}$).
+- [[flusso-di-progetto-semicustom]]: l'in-place optimization dei CAD (buffer, dimensioni delle celle) applica automaticamente queste idee ([[Lez002-TecnicheDiProgetto.pdf#page=28]]).
 
 ## Fonti
 
@@ -165,3 +166,4 @@ INV 1x → NAND2 → NOR2 → INV → $20C_{go}$: $G = 20/9$, $H = 20$, $F = 400
 - [[lezione5_appunti_a_mano.pdf#page=2]]
 
 _Aggiornato: 2026-09-28 — creazione da ingest Lez005-effort.pdf + appunti lezione 5_
+_Aggiornato: 2026-10-02 — collegamenti alle Lez001/Lez002_
