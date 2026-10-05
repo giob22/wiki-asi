@@ -40,6 +40,22 @@ difficoltà: media
 
 **Passo 0 — intervalli** (🧩 calcolati da me dalla tabella):
 
+> 🧩 **Cos'è un intervallo, in parole semplici.**
+> - Nel left-edge ogni net usa **un solo tratto orizzontale**, su una traccia. Da quel tratto partono i tratti verticali che salgono ai pin di sopra e scendono ai pin di sotto ([[channel-routing-left-edge]]).
+> - Il tratto orizzontale deve quindi passare sopra **tutti** i pin della net: parte dalla colonna del pin più a sinistra e arriva alla colonna del pin più a destra. **Quell'insieme di colonne è l'intervallo.**
+> - Esempio: **N4** ha pin nelle colonne 3 (sopra) e 9 (sopra), quindi intervallo **3–9**. **N5** ha pin nelle colonne 4 (sopra), 3 e 5 (sotto), quindi intervallo **3–5**. Conta il pin più a sinistra e quello più a destra, sopra o sotto che siano.
+>
+> **A cosa serve:**
+> - **Due net possono stare sulla stessa traccia solo se i loro intervalli non hanno colonne in comune.** Altrimenti i due fili orizzontali, sullo stesso metal e alla stessa altezza, si toccherebbero: sarebbe un corto circuito.
+> - **Densità:** se in una colonna passano 5 intervalli, lì servono 5 tracce diverse. Il numero massimo, su tutte le colonne, è il minimo numero di tracce possibile.
+
+![[figura-progetto-intervalli-left-edge.svg]]
+*🧩 Figura mia (`output/grafici/genera_figure_progetto.py`).*
+- *① Il canale delle slide: la net N4 ha i pin nelle colonne 3 e 9, quindi il suo tratto orizzontale copre le colonne da 3 a 9.*
+- *② Gli intervalli di tutte le net, con i pin (●). La colonna 3 è attraversata da 5 intervalli (in rosso): la densità è 5.*
+- *③ Il risultato del left-edge: su ogni traccia solo intervalli che non si sovrappongono. Per esempio N1 e N10 insieme sulla traccia 1.*
+
+
 | Net | N1 | N2 | N3 | N4 | N5 | N6 | N7 | N8 | N9 | N10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Intervallo | 2–5 | 1–6 | 2–4 | 3–9 | 3–5 | 6–7 | 7–11 | 8–10 | 9–12 | 11–12 |
@@ -138,3 +154,4 @@ Spiegazione delle candidate, 🧩 passo per passo:
 - [[Lez002-TecnicheDiProgetto.pdf#page=46]] – [[Lez002-TecnicheDiProgetto.pdf#page=63]]
 
 _Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
+_Aggiornato: 2026-10-05 — spiegazione semplice degli intervalli e figura_

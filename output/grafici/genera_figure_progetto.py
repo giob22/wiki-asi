@@ -763,6 +763,70 @@ def fig_canali():
     save("figura-progetto-due-canali.svg", ox2 + W2 + 16, oy + H + 64, b, "«Canale»: due significati diversi")
 
 
+def fig_intervalli():
+    """Intervalli delle net nel left-edge, sull'esempio di Lez002 pp.46-57."""
+    top = {2: "N1", 3: "N4", 4: "N5", 5: "N1", 6: "N6", 7: "N7", 9: "N4", 10: "N9", 11: "N10", 12: "N10"}
+    bot = {1: "N2", 2: "N3", 3: "N5", 4: "N3", 5: "N5", 6: "N2", 7: "N6", 8: "N8", 9: "N9", 10: "N8", 11: "N7", 12: "N9"}
+    nets = [f"N{i}" for i in range(1, 11)]
+    cols = {n: sorted([c for c, m in top.items() if m == n] + [c for c, m in bot.items() if m == n]) for n in nets}
+    itv = {n: (min(v), max(v)) for n, v in cols.items()}
+    assert itv["N4"] == (3, 9) and itv["N9"] == (9, 12) and itv["N2"] == (1, 6)
+    X0, CW = 170, 58
+    x = lambda c: X0 + (c - 1) * CW
+    b = ""
+    # ---------- A: il canale e l'intervallo di una net
+    b += T(16, 58, "① Il canale: pin sopra e sotto, colonne 1–12", 14, INK, "start", "bold")
+    ya, yb = 96, 196
+    b += R(x(1) - 26, ya, 12 * CW - 6, yb - ya, ACC2, ACC, 1, .5)
+    for c in range(1, 13):
+        b += T(x(c), 80, str(c), 11, INK2)
+        if c in top:
+            hl = top[c] == "N4"
+            b += R(x(c) - 18, ya - 2, 36, 18, ACC if hl else "#ffffff", ACC if hl else INK2, 1, 1, 3) + T(x(c), ya + 11, top[c], 10, "#ffffff" if hl else INK, weight="bold" if hl else "normal")
+        if c in bot:
+            b += R(x(c) - 18, yb - 16, 36, 18, "#ffffff", INK2, 1, 1, 3) + T(x(c), yb - 3, bot[c], 10, INK)
+    b += T(x(1) - 34, ya + 11, "sopra", 10, INK2, "end") + T(x(1) - 34, yb - 3, "sotto", 10, INK2, "end")
+    b += Ln(x(3), ya + 16, x(3), 150, ACC, 3) + Ln(x(9), ya + 16, x(9), 150, ACC, 3) + Ln(x(3), 150, x(9), 150, ACC, 4)
+    b += dot(x(3), 150, 4, ACC) + dot(x(9), 150, 4, ACC)
+    b += T((x(3) + x(9)) / 2, 168, "la net N4 ha pin nelle colonne 3 e 9: il suo tratto orizzontale va da 3 a 9", 11.5, ACC, weight="bold")
+    b += T(x(12) + 36, 140, "intervallo di N4", 11, ACC, "start") + T(x(12) + 36, 155, "= [3, 9]", 11, ACC, "start")
+    # ---------- B: tutti gli intervalli e la densità
+    b += T(16, 246, "② Gli intervalli di tutte le net: dalla colonna più a sinistra a quella più a destra dei loro pin", 14, INK, "start", "bold")
+    y0, RH = 266, 26
+    b += R(x(3) - 14, y0 - 6, 28, 10 * RH + 8, "#f6d9d3")
+    for c in range(1, 13):
+        b += Ln(x(c), y0 - 6, x(c), y0 + 10 * RH + 2, "#dddbd3", 1) + T(x(c), y0 + 10 * RH + 18, str(c), 11, INK2)
+    for i, n in enumerate(nets):
+        yy = y0 + i * RH + 9
+        a, z = itv[n]
+        hit = a <= 3 <= z
+        col = BAD if hit else INK2
+        b += T(X0 - 60, yy + 4, n, 12, INK, "end", "bold") + T(X0 - 30, yy + 4, f"{a}–{z}", 11, INK2, "middle")
+        b += Ln(x(a), yy, x(z), yy, col, 6)
+        for c in cols[n]:
+            b += dot(x(c), yy, 4.5, INK)
+    b += T(x(3), y0 + 10 * RH + 36, "colonna 3: la attraversano 5 intervalli (N1, N2, N3, N4, N5)", 11.5, BAD, "start", "bold")
+    b += T(x(3), y0 + 10 * RH + 52, "→ lì servono 5 tracce diverse: densità del canale = 5 = numero minimo di tracce", 11.5, BAD, "start")
+    b += T(x(12) + 26, y0 + 30, "● = pin della net", 10.5, INK2, "start") + T(x(12) + 26, y0 + 46, "barra = intervallo", 10.5, INK2, "start")
+    # ---------- C: tracce
+    yc = y0 + 10 * RH + 90
+    b += T(16, yc, "③ Sulla stessa traccia solo intervalli che NON si sovrappongono (risultato del left-edge, pp.53–57)", 14, INK, "start", "bold")
+    tracks = [["N1", "N10"], ["N4"], ["N5", "N7"], ["N3", "N6", "N9"], ["N2", "N8"]]
+    tcol = [ACC, "#3f6fd1", "#9a4fc4", "#e08a3c", GOOD]
+    for t, ns in enumerate(tracks):
+        yy = yc + 30 + t * 30
+        b += T(X0 - 60, yy + 4, f"traccia {t + 1}", 12, INK, "end", "bold")
+        b += Ln(x(1) - 20, yy, x(12) + 20, yy, "#dddbd3", 1, "4 4")
+        for n in ns:
+            a, z = itv[n]
+            b += Ln(x(a), yy, x(z), yy, tcol[t], 8) + T((x(a) + x(z)) / 2, yy - 8, f"{n} ({a}–{z})", 10.5, tcol[t], weight="bold")
+    yn = yc + 30 + 5 * 30 + 10
+    b += T(16, yn, "• N1 (2–5) e N10 (11–12) non hanno colonne in comune → stanno sulla stessa traccia 1.", 12, INK2, "start")
+    b += T(16, yn + 18, "• N1 (2–5) e N4 (3–9) si sovrappongono nelle colonne 3, 4, 5 → sulla stessa traccia i due fili si toccherebbero: N4 va sulla traccia 2.", 12, INK2, "start")
+    b += T(16, yn + 36, "• Anche toccarsi in una sola colonna è sovrapposizione: N4 (3–9) e N9 (9–12) condividono la colonna 9.", 12, INK2, "start")
+    save("figura-progetto-intervalli-left-edge.svg", 1000, yn + 52, b, "Gli intervalli nel left-edge (esempio di Lez002 pp.46–57)")
+
+
 if __name__ == "__main__":
     fig_livelli()
     fig_porte()
@@ -775,3 +839,4 @@ if __name__ == "__main__":
     fig_timing()
     fig_approcci()
     fig_canali()
+    fig_intervalli()

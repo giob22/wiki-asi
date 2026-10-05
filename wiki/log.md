@@ -89,3 +89,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-05] chiarimento | canale di routing vs canale del MOSFET
 - [[channel-routing-left-edge]]: riquadro ⚠️ sul doppio significato di «canale» e figura 🧩 `figura-progetto-due-canali.svg` (sezione del MOSFET con il canale sotto il gate; vista dall'alto di un canale di routing fra due righe di celle, con tracce, pin e fili)
 - script: `fig_canali()` in `output/grafici/genera_figure_progetto.py`
+
+## [2026-10-05] chiarimento | intervalli nel left-edge
+- [[routing-left-edge-e-maze]] § Passo 0: spiegazione semplice di intervallo, sovrapposizione e densità; figura 🧩 `figura-progetto-intervalli-left-edge.svg` (canale con l'intervallo di N4, barre degli intervalli con la colonna 3 a densità 5, assegnazione alle 5 tracce)
+- [[channel-routing-left-edge]]: rimando alla spiegazione

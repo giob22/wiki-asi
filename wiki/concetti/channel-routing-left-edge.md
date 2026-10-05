@@ -45,6 +45,8 @@ Il **channel routing** collega i terminali che si affacciano su un **canale** di
 - **intervallo di una net:** il tratto orizzontale di una net va dalla colonna più a sinistra alla colonna più a destra dei suoi terminali, $[\,col_{min},\ col_{max}\,]$. Due net possono stare sulla **stessa traccia** solo se i loro intervalli **non si sovrappongono**;
 - **densità del canale:** il massimo, su tutte le colonne, del numero di intervalli che attraversano quella colonna. 📚 È un **limite inferiore** al numero di tracce: in quella colonna ogni net che passa ha bisogno della sua traccia.
 
+Spiegazione semplice e figura sull'esempio delle slide: [[routing-left-edge-e-maze]] § Passo 0.
+
 ## Spiegazione
 
 ### Il grafo dei vincoli verticali
@@ -115,3 +117,4 @@ L'altezza del canale è area del chip, e l'area è costo ([[costi-dei-circuiti-i
 
 _Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
 _Aggiornato: 2026-10-05 — chiarimento canale di routing vs canale del MOSFET, con figura_
+_Aggiornato: 2026-10-05 — rimando alla spiegazione degli intervalli_
