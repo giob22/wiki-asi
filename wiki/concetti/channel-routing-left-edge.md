@@ -20,6 +20,19 @@ Il **channel routing** collega i terminali che si affacciano su un **canale** di
 - **L'altezza del canale è determinata dal numero di tracce orizzontali** necessarie per completare i collegamenti. **Obiettivo: collegare tutto con un canale di altezza minima**, per ottimizzare l'area.
 - L'algoritmo più semplice è il **left-edge**.
 
+> ⚠️ **«Canale» qui NON è il canale del MOSFET.** (🧩 chiarimento mio)
+> - Il **canale del MOSFET** (Lez003, [[transistore-mos]]) è lo strato sottilissimo di silicio **sotto il gate**, fra source e drain, dove scorre la corrente. Sta **dentro** ogni transistore, quindi dentro le celle; la sua lunghezza è $L$.
+> - Il **canale di routing** (questa pagina) è la **striscia vuota fra due righe di celle**, sopra il silicio, dove si disegnano i **fili di metallo** che collegano i pin delle celle ([[Lez002-TecnicheDiProgetto.pdf#page=43]], [[Lez002-TecnicheDiProgetto.pdf#page=44]]). Non contiene transistori: solo tracce di metal e vie.
+>
+> È come «canale» in idraulica e in televisione: stessa parola, oggetti diversi. Nel back-end «canale» significa sempre il canale di routing.
+
+![[figura-progetto-due-canali.svg]]
+*🧩 Figura mia (`output/grafici/genera_figure_progetto.py`).*
+- ***A sinistra, il canale del MOSFET** in sezione: sotto il gate in poly e il sottile ossido c'è lo strato di silicio (verde acqua) dove passano gli elettroni da source a drain.*
+- ***A destra, il canale di routing** visto dall'alto: due righe di celle (sopra e sotto) e, fra loro, la striscia vuota (azzurra) divisa in **tracce** orizzontali.*
+- *I pin delle celle (■) si affacciano sui bordi superiore e inferiore del canale. Ogni net (a, b, c) usa un tratto **orizzontale** su una traccia e tratti **verticali** fino ai suoi pin, su due layer di metal diversi.*
+- *Più tracce servono, più il canale è alto: per questo l'obiettivo del left-edge è usarne il meno possibile.*
+
 ![[lez002-progetto-p44-channel-routing.png]]
 *Figura di [[Lez002-TecnicheDiProgetto.pdf#page=44]]: un canale di altezza «height» con i terminali b, a, b in alto e a, b in basso. La net a è collegata con una linea a gradini (due tratti orizzontali), la net b con un tratto orizzontale lungo («horizontal track») e tratti verticali («vertical track», tratteggiati).*
 
@@ -101,3 +114,4 @@ L'altezza del canale è area del chip, e l'area è costo ([[costi-dei-circuiti-i
 - [[Lez002-TecnicheDiProgetto.pdf#page=43]] – [[Lez002-TecnicheDiProgetto.pdf#page=59]]
 
 _Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
+_Aggiornato: 2026-10-05 — chiarimento canale di routing vs canale del MOSFET, con figura_

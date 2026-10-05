@@ -85,3 +85,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-03] figure | Lez002 — figure di celle, porte, RTL, netlist e back-end
 - script `output/grafici/genera_figure_progetto.py` (SVG, nessuna dipendenza), 10 figure 🧩 `figura-progetto-*.svg`: livelli di astrazione sul riporto, porte logiche, cella NAND2 X1/X2 (layout schematico con n-well, diffusioni, poly, metal, pin; versione 2x a dita), cella vs istanze, RTL (Verilog + blocchi + forme d'onda), schema a porte + netlist, floorplan, placement + routing (metal3/metal4), chiusura del timing (0.274 / 0.611 / 0.358 ns scomposti in t0, kC·C, kT·T), quattro tecniche
 - inserite con didascalia in [[esempio-guidato-dal-codice-al-chip]] (insieme alle figure vere delle slide: NAND3 ST p.34, layout dell'invertitore Lez001 p.31, microcontrollore RTL p.7, routing p.40, FPGA Virtex Lez001 p.41, Intel 4004 Lez001 p.55) e in livelli-di-astrazione, celle-standard, flusso-di-progetto-semicustom, floorplanning, piazzamento-celle-standard, tecniche-di-implementazione
+
+## [2026-10-05] chiarimento | canale di routing vs canale del MOSFET
+- [[channel-routing-left-edge]]: riquadro ⚠️ sul doppio significato di «canale» e figura 🧩 `figura-progetto-due-canali.svg` (sezione del MOSFET con il canale sotto il gate; vista dall'alto di un canale di routing fra due righe di celle, con tracce, pin e fili)
+- script: `fig_canali()` in `output/grafici/genera_figure_progetto.py`

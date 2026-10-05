@@ -672,6 +672,97 @@ def fig_livelli():
     save("figura-progetto-livelli-riporto.svg", 3 * W + 44, 2 * H + 96, b, "Il riporto registrato a ogni livello di astrazione")
 
 
+def fig_canali():
+    """Due significati di «canale»: canale del MOSFET (Lez003) e canale di routing (Lez002 p.43-44)."""
+    b = ""
+    # ---------------- pannello sinistro: MOSFET in sezione
+    ox, oy, W, H = 16, 44, 440, 430
+    b += R(ox, oy, W, H, PANEL, "none", 0, 1, 8)
+    b += T(ox + 14, oy + 26, "Canale del MOSFET (Lez003)", 15, INK, "start", "bold")
+    b += T(ox + 14, oy + 44, "vista in sezione di UN transistore", 11, INK2, "start")
+    sy = oy + 200                                    # superficie del silicio
+    b += R(ox + 20, sy, W - 40, 150, "#cfe8d6", INK2, .8) + T(ox + 70, sy + 136, "substrato p", 11, INK2)
+    b += R(ox + 50, sy, 110, 40, L["ndiff"], INK2, .8) + T(ox + 105, sy + 25, "source n+", 11, "#ffffff", weight="bold")
+    b += R(ox + W - 160, sy, 110, 40, L["ndiff"], INK2, .8) + T(ox + W - 105, sy + 25, "drain n+", 11, "#ffffff", weight="bold")
+    b += R(ox + 160, sy - 6, W - 320, 6, "#f2c14e")                     # ossido di gate
+    b += R(ox + 160, sy - 46, W - 320, 40, L["poly"], INK2, .8) + T(ox + W / 2, sy - 21, "gate (poly)", 12, "#ffffff", weight="bold")
+    b += T(ox + W - 156, sy - 1, "← ossido di gate", 10, INK2, "start")
+    # canale: strato sottile sotto l'ossido
+    b += R(ox + 160, sy, W - 320, 9, ACC, op=.9)
+    for i in range(9):
+        b += dot(ox + 170 + i * 12.5, sy + 4.5, 2.2, "#ffffff")
+    b += arrow(ox + W / 2 - 50, sy + 26, ox + W / 2 + 50, sy + 26, ACC, 1.8) + T(ox + W / 2, sy + 44, "corrente I_D", 11, ACC)
+    b += arrow(ox + W / 2 + 10, sy + 80, ox + W / 2, sy + 12, ACC, 1.4)
+    b += T(ox + W / 2 + 14, sy + 92, "CANALE: strato sottilissimo di silicio", 12, ACC, "middle", "bold")
+    b += T(ox + W / 2 + 14, sy + 108, "sotto il gate, fra source e drain", 12, ACC)
+    # quota L
+    b += arrow(ox + W / 2, sy - 64, ox + 160, sy - 64, INK2) + arrow(ox + W / 2, sy - 64, ox + W - 160, sy - 64, INK2)
+    b += T(ox + W / 2, sy - 70, "L = lunghezza di canale", 11, INK2)
+    notes = ["• è dentro il silicio, in ogni singolo transistore",
+             "• lo crea la tensione sul gate (V_GS > V_T)",
+             "• ci scorrono le cariche (elettroni nell'NMOS)",
+             "• la sua lunghezza L è la minima della tecnologia (nm)"]
+    for i, t in enumerate(notes):
+        b += T(ox + 20, oy + 64 + i * 17, t, 11.5, INK2, "start")
+    # ---------------- pannello destro: canale di routing visto dall'alto
+    ox2 = ox + W + 16
+    W2 = 520
+    b += R(ox2, oy, W2, H, PANEL, "none", 0, 1, 8)
+    b += T(ox2 + 14, oy + 26, "Canale di routing (Lez002 pp.43–44)", 15, INK, "start", "bold")
+    b += T(ox2 + 14, oy + 44, "vista dall'alto di un pezzo di blocco a celle standard", 11, INK2, "start")
+    x0, x1 = ox2 + 30, ox2 + W2 - 20
+    top0, top1 = oy + 62, oy + 140          # riga di celle superiore
+    bot0, bot1 = oy + 300, oy + 378         # riga di celle inferiore
+    widths = [70, 95, 60, 110, 80, 55]
+    def row(y0, y1, flip):
+        out, x = "", x0
+        for w in widths:
+            w = min(w, x1 - x)
+            if w <= 10:
+                break
+            out += R(x, y0, w, y1 - y0, "#ffffff", "#8d9aa3", 1)
+            out += R(x, y0 if not flip else y1 - 8, w, 8, L["rail"])
+            out += R(x + 6, y0 + (14 if not flip else 22), w - 12, 16, L["pdiff"], op=.45)
+            out += R(x + 6, y0 + (40 if not flip else 48), w - 12, 12, L["ndiff"], op=.45)
+            x += w
+        return out
+    b += row(top0, top1, False) + row(bot0, bot1, True)
+    b += T(x0 - 6, (top0 + top1) / 2 + 4, "riga", 10, INK2, "end") + T(x0 - 6, (bot0 + bot1) / 2 + 4, "riga", 10, INK2, "end")
+    # il canale
+    cy0, cy1 = top1, bot0
+    b += R(x0, cy0, x1 - x0, cy1 - cy0, ACC2, ACC, 1.2, .55)
+    tracks = [cy0 + 40, cy0 + 80, cy0 + 120]
+    for k, ty in enumerate(tracks):
+        b += Ln(x0, ty, x1, ty, ACC, 1, "6 5") + T(x1 - 4, ty - 4, f"traccia {k + 1}", 10, ACC, "end")
+    # pin sui bordi del canale (colonne)
+    cols = [x0 + 40 + i * 52 for i in range(9)]
+    toppins = {1: "a", 3: "b", 6: "a", 7: "c"}
+    botpins = {0: "b", 4: "c", 5: "a", 8: "c"}
+    for i, n in toppins.items():
+        b += R(cols[i] - 4, cy0 - 4, 8, 8, L["cont"]) + T(cols[i], cy0 - 8, n, 11, INK, weight="bold")
+    for i, n in botpins.items():
+        b += R(cols[i] - 4, cy1 - 4, 8, 8, L["cont"]) + T(cols[i], cy1 + 16, n, 11, INK, weight="bold")
+    # fili: orizzontali (metal 1) su una traccia, verticali (metal 2) dai pin
+    nets = {"a": (tracks[0], [(1, "t"), (6, "t"), (5, "b")]),
+            "b": (tracks[1], [(3, "t"), (0, "b")]),
+            "c": (tracks[2], [(7, "t"), (4, "b"), (8, "b")])}
+    for n, (ty, pins) in nets.items():
+        xs = [cols[i] for i, _ in pins]
+        b += Ln(min(xs), ty, max(xs), ty, L["m2"], 3.4)
+        for i, side in pins:
+            yp = cy0 if side == "t" else cy1
+            b += Ln(cols[i], yp, cols[i], ty, L["m3"], 3.4) + R(cols[i] - 3.5, ty - 3.5, 7, 7, L["cont"])
+    # quota altezza del canale
+    b += arrow(ox2 + 16, (cy0 + cy1) / 2, ox2 + 16, cy0 + 2, INK2) + arrow(ox2 + 16, (cy0 + cy1) / 2, ox2 + 16, cy1 - 2, INK2)
+    b += f'<text x="{ox2 + 10}" y="{(cy0 + cy1) / 2}" font-family="{FONT}" font-size="10" fill="{INK2}" text-anchor="middle" transform="rotate(-90 {ox2 + 10} {(cy0 + cy1) / 2})">altezza del canale</text>'
+    b += T(ox2 + W2 / 2, oy + 400, "CANALE: striscia vuota fra due righe di celle, dove corrono i fili", 12, ACC, "middle", "bold")
+    b += T(ox2 + W2 / 2, oy + 416, "orizzontali (blu) su una traccia, verticali (viola) fino ai pin, vie ■ nei punti di contatto", 11, INK2)
+    # ---------------- collegamento fra le due scale
+    b += T(ox + W + 8, oy + H + 30, "Stessa parola, due cose diverse: il canale del MOSFET sta DENTRO ogni transistore, quindi dentro le celle (scala dei nm);", 12, INK, "middle")
+    b += T(ox + W + 8, oy + H + 48, "il canale di routing è lo spazio FUORI dalle celle, fra una riga e l'altra (scala delle righe di celle, migliaia di transistori).", 12, INK, "middle")
+    save("figura-progetto-due-canali.svg", ox2 + W2 + 16, oy + H + 64, b, "«Canale»: due significati diversi")
+
+
 if __name__ == "__main__":
     fig_livelli()
     fig_porte()
@@ -683,3 +774,4 @@ if __name__ == "__main__":
     fig_floorplan()
     fig_timing()
     fig_approcci()
+    fig_canali()
