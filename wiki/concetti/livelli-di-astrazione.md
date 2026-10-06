@@ -73,6 +73,8 @@ $$\text{Specifiche} \to \text{comportamentale} \to \text{RTL} \to \text{Gate} \t
 - *Sopra lo schema: le rotaie a, b, c portano gli ingressi alle tre NAND2; le loro uscite n1, n2, n3 entrano nella NAND3 U4; la sua uscita d va all'ingresso D del flip-flop U5.*
 - *Sotto la netlist corrispondente, una riga per istanza, e il riepilogo di istanze, celle, net e fan-out.*
 
+> 💡 Connessione: il linguaggio con cui si scrive l'RTL è [[verilog]] (Lez007). Lo schema RTL degli appunti della Lez007, una rete combinatoria più i registri, è lo stesso di questa tabella ([[Lez007_Verilog01.pdf#page=2]]). Per come si scrive un blocco: [[modulo-verilog]].
+
 ### Sintesi automatica
 > 📄 Fonte: [[Lez002-TecnicheDiProgetto.pdf#page=9]]
 
@@ -108,3 +110,4 @@ Ogni lezione del corso lavora a un livello: Lez003 dispositivo, Lez004–Lez005 
 _Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
 _Aggiornato: 2026-10-03 — aggiunto esempio concreto (riporto registrato, [[esempio-guidato-dal-codice-al-chip]])_
 _Aggiornato: 2026-10-03 — aggiunte figure (porte, celle, RTL, netlist, back-end) da `output/grafici/genera_figure_progetto.py`_
+_Aggiornato: 2026-10-06 — collegamenti alla Lez007 (Verilog)_

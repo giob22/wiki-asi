@@ -34,6 +34,8 @@ Nel corso la stessa idea compare in piccolo: l'addizionatore ripple-carry è una
 
 > 🧩 **Esempio concreto** ([[esempio-guidato-dal-codice-al-chip]]). L'albero è ALU → sommatore → full-adder → riporto → transistori. Il riporto registrato è una foglia: si progetta e si verifica da solo, con i suoi 8 vettori di test, e poi si istanzia tante volte quanti sono i bit del sommatore.
 
+> 💡 Connessione con la Lez007: il blocco **Aritm** di questa pagina è l'esempio usato per spiegare il modulo Verilog ([[Lez007_Verilog01.pdf#page=12]]). In Verilog diventa `module myModule`: il sotto-blocco `b_op` si definisce come modulo in un altro file e si usa come **istanza**. La gerarchia si scrive con le istanze, indipendentemente da come sono divisi i file ([[modulo-verilog]], [[module-items-verilog]], [[struttura-progetto-verilog]]).
+
 > 🎯 Esame: cos'è la progettazione gerarchica e un esempio.
 
 ## Connessioni
@@ -47,3 +49,4 @@ Nel corso la stessa idea compare in piccolo: l'addizionatore ripple-carry è una
 
 _Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
 _Aggiornato: 2026-10-03 — aggiunto esempio concreto (riporto registrato, [[esempio-guidato-dal-codice-al-chip]])_
+_Aggiornato: 2026-10-06 — collegamenti alla Lez007 (Verilog)_

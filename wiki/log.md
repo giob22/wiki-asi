@@ -93,3 +93,16 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-05] chiarimento | intervalli nel left-edge
 - [[routing-left-edge-e-maze]] § Passo 0: spiegazione semplice di intervallo, sovrapposizione e densità; figura 🧩 `figura-progetto-intervalli-left-edge.svg` (canale con l'intervallo di N4, barre degli intervalli con la colonna 3 a densità 5, assegnazione alle 5 tracce)
 - [[channel-routing-left-edge]]: rimando alla spiegazione
+
+## [2026-10-06] ingest | Verilog — parte 1 (Lez007_Verilog01.pdf) | pagine coperte: 1-59
+- fonte: [[verilog-parte-1]]
+- entità create (2): [[verilog]] (linguaggio), [[eda-playground]] (strumento)
+- concetti creati (5): [[struttura-progetto-verilog]], [[modulo-verilog]], [[tipi-di-dato-verilog]], [[module-items-verilog]], [[numeri-e-operatori-verilog]]
+- esercizi (1): [[verilog-modulo-e-testbench]] (dichiarazioni del blocco aritmetico, demo LU + testbench dalla foto di p.59 con i due errori, -8'h1a, stringa)
+- appunti a mano (pp. 2, 13 e annotazioni su 16 slide) riportati come ✍️ «da verificare»; incongruenze segnalate: «5 tipi di container» vs 3 nelle slide; «i parametri non modificano l'architettura» vs pipeline/uso selettivo (p.19); nota poco leggibile a p.40
+- derivazioni: -8'h1a = 1110_0110 = E6 (complemento a 2) e caso unsized; bit di una stringa (4·8 = 32, 0x61626364); larghezza di T = A*B (perdita dei 16 bit alti); part-select +: / -:; esempi di operatori e shift aritmetico (-106 >>> 2 = -27)
+- refusi: p.46 manca Z nella lista delle porte; pp. 56–57 lista (A,Y) ma uscita Z; p.3 «systemVerilog»
+- figure: 16 asset `lez007-verilog-pN-*`, 4 figure 🧩 (`genera_figure_verilog.py`)
+- collegamenti: livelli-di-astrazione, progettazione-gerarchica (il blocco Aritm è l'esempio delle slide), flusso-di-progetto-semicustom, esempio-guidato-dal-codice-al-chip
+- lezioni.md: Lezione 7 (8 passi) + 59 argomenti; overview: tema 7, area Verilog, filo logico
+- revisione di copertura totale: tutte le 59 pagine citate

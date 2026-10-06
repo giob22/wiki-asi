@@ -1,0 +1,92 @@
+---
+tipo: concetto
+importanza_esame: media
+prerequisiti: ["verilog", "progettazione-gerarchica"]
+fonti_pdf: ["Lez007_Verilog01.pdf#page=5", "Lez007_Verilog01.pdf#page=6", "Lez007_Verilog01.pdf#page=7", "Lez007_Verilog01.pdf#page=8", "Lez007_Verilog01.pdf#page=9"]
+---
+
+# Struttura di un progetto Verilog: file, container, gerarchia
+
+## Definizione
+
+> 📄 Fonte: [[Lez007_Verilog01.pdf#page=5]] – [[Lez007_Verilog01.pdf#page=7]]
+
+Un progetto Verilog/SystemVerilog è formato da:
+- **più file**;
+- una descrizione **mista Verilog-SystemVerilog** (file `.v` e `.sv`);
+- file **collegati** fra loro con **direttive di compilazione** (*compiler directives*) o con **script**.
+
+**Ogni file è una lista di blocchi** (***container***), ciascuno preceduto da eventuali direttive di compilazione e formato da un'interfaccia e da una descrizione.
+
+| Container | Linguaggio | Sintetizzabile? |
+|---|---|---|
+| **`module`** | Verilog | **può** esserlo |
+| **`program`** | SystemVerilog | **no** |
+| **`interface`** | SystemVerilog | **di solito sì** |
+
+Le **direttive di compilazione** si scrivono con l'**apice inverso** `` ` `` davanti, il carattere di codice **ASCII 96** ([[Lez007_Verilog01.pdf#page=7]]).
+> 📚 Fonte esterna (standard IEEE 1364): esempi di direttive sono `` `include `` (inserisce un altro file), `` `define `` (definisce una macro), `` `timescale `` (unità di tempo della simulazione).
+
+![[lez007-verilog-p5-struttura-progetto.png]]
+*Figura di [[Lez007_Verilog01.pdf#page=5]]: quattro file (tre `.v` e un `.sv`) collegati da frecce. Sotto, ✍️ gli appunti: «i file vanno collegati: direttive (pragma) / script di configurazione di simulazione o sintesi»; in verde «meglio evitarle» vicino alle direttive e «ho un'organizzazione migliore» sotto gli script; «2 tipi di file: sintesi / simulazione, verifica, testing».*
+
+![[lez007-verilog-p7-container-direttive.png]]
+*Figura di [[Lez007_Verilog01.pdf#page=7]]: un file è una sequenza di container; ognuno è preceduto da una `` `<compiler directive> `` ed è formato da «Container Interface» e «Container description». In basso: «ASCII: 96».*
+
+## Spiegazione
+
+### Codice sintetizzabile e non sintetizzabile
+> 📄 Fonte: [[Lez007_Verilog01.pdf#page=6]]
+
+I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere separate le strutture sintetizzabili da quelle non sintetizzabili**.
+
+✍️ Appunti di [[Lez007_Verilog01.pdf#page=5]] (da verificare): due tipi di file, quelli per la **sintesi** e quelli per **simulazione, verifica, testing**. Per collegare i file, gli **script** di configurazione di simulazione o di sintesi danno «un'organizzazione migliore» delle direttive, che sarebbe «meglio evitare».
+🧩 È coerente con [[Lez007_Verilog01.pdf#page=9]]: niente inclusioni annidate fra file, sarà il testbench o lo script a includerli tutti.
+
+### Progettazione gerarchica
+> 📄 Fonte: [[Lez007_Verilog01.pdf#page=8]]
+
+- La **gerarchia** serve a **progettare** e a **verificare** più facilmente ([[progettazione-gerarchica]]).
+- **La gerarchia è indipendente dall'organizzazione in file:** si realizza con **istruzioni dentro i container**. Un modulo ne contiene un altro **istanziandolo** ([[module-items-verilog]]), non perché sta nello stesso file.
+- **Top-level del circuito:** il container più esterno del circuito. **Tutto ciò che contiene dev'essere sintetizzabile.**
+- **Top-level della simulazione:** il **testbench**, che contiene il circuito e lo pilota.
+
+![[lez007-verilog-p8-progettazione-gerarchica.png]]
+*Figura di [[Lez007_Verilog01.pdf#page=8]]:*
+- *«module 1» contiene «program 1», «module 2» e «Interface 1» e «Interface 2»; «module 2» contiene «module 3» e «module 4», collegati alle interfacce.*
+- *A sinistra il **circuito**, il cui top-level è «module 2», con la nota «Everything within must be synthesizable». A destra il top-level della **simulazione**, «module 1», cioè il **testbench**.*
+- *✍️ In alto: «5 tipi di container ⇒ noi utilizzeremo solo il Module».*
+
+> ❓ ✍️ Gli appunti parlano di «5 tipi di container», ma le slide ne nominano tre (`module`, `program`, `interface`, [[Lez007_Verilog01.pdf#page=7]]). Da chiarire con il docente; in ogni caso nel corso si usa **solo il `module`**.
+
+🧩 **Perché il testbench sta fuori dal circuito:** il testbench genera gli ingressi e osserva le uscite. Usa costrutti di simulazione (tempi, valori iniziali, stampa) che non diventano hardware ([[tipi-di-dato-verilog]]). Mettendolo **sopra** il top-level del circuito, la sintesi può prendere solo il circuito.
+
+### Regole pratiche
+> 📄 Fonte: [[Lez007_Verilog01.pdf#page=9]]
+
+- Tenere i container **sintetizzabili** e **non sintetizzabili** in **file distinti**: simulazione e sintesi sono più facili da gestire.
+- **Evitare le inclusioni annidate:** usare il testbench (o gli script) per includere **tutti** i file.
+- **Definire sempre il container top-level** del circuito.
+- **Creare un testbench per ogni modulo o sotto-modulo** che deve essere verificato.
+
+🧩 **Esempio** (la demo di [[Lez007_Verilog01.pdf#page=59]], [[verilog-modulo-e-testbench]]): il file `design.sv` contiene il modulo `LU`, cioè il circuito; il file `testbench.sv` contiene il modulo `tb_LU`, che istanzia `LU` e ne pilota gli ingressi.
+
+> 🎯 Esame: come si organizza un progetto in file e container; perché la gerarchia non dipende dai file; differenza fra top-level del circuito e testbench; perché separare sintetizzabile e non sintetizzabile.
+
+## Perché importa
+
+È l'equivalente in codice della [[progettazione-gerarchica]] della Lez002: il blocco aritmetico dell'ALU diventa un `module`, il suo sotto-blocco `b_op` un modulo istanziato ([[modulo-verilog]]).
+
+## Connessioni
+
+- [[verilog]]: il linguaggio.
+- [[modulo-verilog]]: il container usato nel corso.
+- [[module-items-verilog]]: l'istanza di modulo, con cui si costruisce la gerarchia.
+- [[progettazione-gerarchica]], [[flusso-di-progetto-semicustom]]: simulazione pre-layout e sintesi logica partono da questi file ([[Lez002-TecnicheDiProgetto.pdf#page=22]]).
+
+## Fonti
+
+- [[verilog-parte-1]]
+- [[Lez007_Verilog01.pdf#page=5]] – [[Lez007_Verilog01.pdf#page=9]]
+
+_Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_

@@ -506,9 +506,90 @@ Riepilogo finale: [[latch-e-registri]].
 43. Latch impulsati (slide 38) → [[latch-impulsati]] ([[Lez006-latch-registri.pdf#page=43]])
 44. SRAM-latch pulsati (slide 39, ✍️ annotazioni) → [[latch-impulsati]] ([[Lez006-latch-registri.pdf#page=44]])
 
+## Lezione 7 — Verilog (parte 1)
+**PDF:** [[Lez007_Verilog01.pdf]] (pp. 1–59) · **Fonte:** [[verilog-parte-1]]
+
+> Le slide non sono numerate: si usa il numero di pagina del PDF. Le pp. 2 e 13 sono appunti a mano (✍️); altre annotazioni a mano sono sopra le slide. Gli appunti possono contenere errori: nel wiki sono confrontati con le slide.
+
+### Percorso di lettura (file in ordine)
+
+1. [[verilog]] — pp. 2–4 (appunti p.2: schema RTL)
+2. [[struttura-progetto-verilog]] — pp. 5–9
+3. [[modulo-verilog]] — pp. 10–22 (appunti p.13)
+4. [[tipi-di-dato-verilog]] — pp. 23–38
+5. [[module-items-verilog]] — pp. 39–47
+6. [[numeri-e-operatori-verilog]] — pp. 48–59
+7. [[eda-playground]] — appunti p.2, foto p.59
+8. [[verilog-modulo-e-testbench]] — esercizi: dichiarare il blocco aritmetico, la demo LU con testbench, numeri e stringhe
+
+Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Aritm di [[progettazione-gerarchica]] (Lez002 p.19); l'RTL è il livello di [[livelli-di-astrazione]].
+
+### Argomenti in ordine di PDF
+
+1. Titolo: Verilog → [[verilog-parte-1]] ([[Lez007_Verilog01.pdf#page=1]])
+2. ✍️ Appunti: descrivere il circuito dal punto di vista funzionale; schema RTL COMB + REGISTRI; f.d.t. ingresso-uscita; EDA Playground → [[verilog]], [[eda-playground]] ([[Lez007_Verilog01.pdf#page=2]])
+3. Storia di Verilog (✍️ annotazioni: da linguaggio per report a progettazione; niente classi; si studia Verilog) → [[verilog]] ([[Lez007_Verilog01.pdf#page=3]])
+4. Verilog vs SystemVerilog; estensioni .v e .sv → [[verilog]] ([[Lez007_Verilog01.pdf#page=4]])
+5. Struttura del progetto: più file, direttive o script (✍️ annotazioni) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=5]])
+6. Simulazione e sintesi: separare sintetizzabile e non → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=6]])
+7. Container: module, program, interface; direttive (ASCII 96) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=7]])
+8. Progettazione gerarchica: top-level del circuito e testbench (✍️ «5 tipi di container») → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=8]])
+9. Regole per la gerarchia e i testbench → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=9]])
+10. Module: struttura di riferimento → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=10]])
+11. Parole riservate; niente ; dopo endmodule → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=11]])
+12. Porte I/O; esempio del blocco aritmetico (✍️ «unità di calcolo») → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=12]])
+13. ✍️ Appunti: descrivere il circuito con le regole del linguaggio → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=13]])
+14. Dichiarazione delle porte: direzione, bit, signed (✍️) → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=14]])
+15. Segnali interni: B1, T, S → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=15]])
+16. Circuiteria interna: moltiplicatore, b_op, sommatore, MUX → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=16]])
+17. Module item: funzionalità e collegamenti → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=17]])
+18. Item concorrenti: l'ordine non conta (✍️ parametri) → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=18]])
+19. Parametri → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=19]])
+20. Task/funzioni/variabili: non sintetizzabili (✍️) → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=20]])
+21. Commenti → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=21]])
+22. Formato libero, dichiarazione implicita, case-sensitive → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=22]])
+23. Tipi di dato: regole e buona pratica → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=23]])
+24. Valori 0, 1, X, Z; vettori (✍️ quaternario) → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=24]])
+25. Variabili e net (✍️ driver, non valore) → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=25]])
+26. Tabella dei tipi e valori di default → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=26]])
+27. Tipi solo per simulazione → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=27]])
+28. Tipi da non usare in RTL (✍️ basso livello) → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=28]])
+29. Per i segnali solo reg e wire → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=29]])
+30. Dichiarazione dei segnali: i campi → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=30]])
+31. Direzione: input, output, inout → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=31]])
+32. Tipo: reg, wire, omesso → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=32]])
+33. Aritmetica: signed, complemento a 2 → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=33]])
+34. Vector range [MSB:LSB] → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=34]])
+35. Regole sui nomi → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=35]])
+36. Array range: memorie (✍️ signed/omesso) → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=36]])
+37. Esempio: dichiarazioni di myModule → [[tipi-di-dato-verilog]], [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=37]])
+38. Stringhe in un reg → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=38]])
+39. Module item: alcuni non sintetizzabili → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=39]])
+40. Tabella dei module item (✍️ descrizione procedurale) → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=40]])
+41. Continuous assign: da preferire, solo combinatorio → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=41]])
+42. Module instance: b_op → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=42]])
+43. Descrizione procedurale: sequenza di eventi, registri, testbench → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=43]])
+44. Gate e UDP instance → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=44]])
+45. Generate → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=45]])
+46. Continuous assign: assign T = A * B (✍️) → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=46]])
+47. Espressioni: net, variabili, operatori, costanti (✍️) → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=47]])
+48. Numeri: segno, size, base, cifre (✍️) → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=48]])
+49. Esempio -8'h1a; underscore, size omessa (✍️) → [[numeri-e-operatori-verilog]], [[verilog-modulo-e-testbench]] ([[Lez007_Verilog01.pdf#page=49]])
+50. Operatori: categorie → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=50]])
+51. Operatori logici e di riduzione → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=51]])
+52. Operatori bitwise → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=52]])
+53. Uguaglianza: == e === → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=53]])
+54. Operatore condizionale → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=54]])
+55. Concatenazione e replica → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=55]])
+56. Bit-select → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=56]])
+57. Part-select, +: e -: → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=57]])
+58. Operatori di shift → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=58]])
+59. Shift + foto della demo su EDA Playground (modulo LU e testbench) → [[numeri-e-operatori-verilog]], [[verilog-modulo-e-testbench]], [[eda-playground]] ([[Lez007_Verilog01.pdf#page=59]])
+
 _Aggiornato: 2026-09-24 — aggiunta Lezione 3 (Lez003-MOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-24 — aggiunta Lezione 4 (Lez004-Richiami CMOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-28 — aggiunta Lezione 5 (Lez005-effort.pdf + appunti a mano) con percorso di lettura_
 _Aggiornato: 2026-10-01 — aggiunta Lezione 6 (Lez006-latch-registri.pdf) con percorso di lettura_
 _Aggiornato: 2026-10-02 — aggiunte Lezione 1 (Lez001-introduzione.pdf) e Lezione 2 (Lez002-TecnicheDiProgetto.pdf) con percorsi di lettura_
 _Aggiornato: 2026-10-03 — Lezione 2: aggiunto il passo 14 (esempio guidato)_
+_Aggiornato: 2026-10-06 — aggiunta Lezione 7 (Lez007_Verilog01.pdf) con percorso di lettura_

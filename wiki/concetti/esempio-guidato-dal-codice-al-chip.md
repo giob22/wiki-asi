@@ -137,6 +137,8 @@ $$
 ![[lez002-progetto-p7-microcontrollore-rtl.png]]
 *Un RTL vero e più grande, da [[Lez002-TecnicheDiProgetto.pdf#page=7]]: il microcontrollore a 16 bit. Contiene gli stessi due ingredienti, registri (Data, Op, accum, PC) e logica combinatoria (ALU, mux, controllo) ([[livelli-di-astrazione]]).*
 
+> 💡 Il Verilog qui sotto usa lo stile «ANSI», con direzione e tipo nella lista delle porte. La Lez007 usa lo stile con le dichiarazioni dopo l'intestazione; sono equivalenti ([[modulo-verilog]]). `y` è `reg` perché tiene lo stato del registro; le descrizioni procedurali (`always`) sono l'unico item usabile per i registri ([[tipi-di-dato-verilog]], [[module-items-verilog]]).
+
 **Il codice RTL completo** (🧩, Verilog di esempio):
 ```verilog
 module riporto_reg(input clk, a, b, c,
@@ -289,3 +291,4 @@ Le slide della Lez002 descrivono le fasi una per una; l'esempio mostra **cosa pa
 
 _Aggiornato: 2026-10-03 — creazione: esempio guidato della Lez002 su richiesta, con l'animazione «Dal codice al chip»_
 _Aggiornato: 2026-10-03 — aggiunte figure (porte, celle, RTL, netlist, back-end) da `output/grafici/genera_figure_progetto.py`_
+_Aggiornato: 2026-10-06 — collegamenti alla Lez007 (Verilog)_

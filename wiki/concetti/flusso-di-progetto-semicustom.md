@@ -15,6 +15,7 @@ Il flusso di progetto di un sistema a **celle standard** si divide in due fasi, 
 
 **Front-end.**
 1. Il sistema è descritto a **livello RTL** in un **HDL** (*design capture*).
+   - 💡 Nel corso l'HDL è [[verilog]]. I file per la sintesi vanno tenuti separati dai testbench usati nella simulazione pre-layout ([[struttura-progetto-verilog]], [[Lez007_Verilog01.pdf#page=6]]).
 2. Si assegnano i **vincoli di temporizzazione** (per esempio la frequenza di clock).
 3. Si esegue la **sintesi logica**, che produce la **netlist** del sistema, cioè l'interconnessione di celle di libreria.
 4. Si fanno **simulazioni pre-layout** per verificare il funzionamento.
@@ -84,3 +85,4 @@ I CAD più recenti usano tecniche più avanzate del wireload model:
 _Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
 _Aggiornato: 2026-10-03 — aggiunto esempio concreto (riporto registrato, [[esempio-guidato-dal-codice-al-chip]])_
 _Aggiornato: 2026-10-03 — aggiunte figure (porte, celle, RTL, netlist, back-end) da `output/grafici/genera_figure_progetto.py`_
+_Aggiornato: 2026-10-06 — collegamenti alla Lez007 (Verilog)_
