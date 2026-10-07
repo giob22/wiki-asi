@@ -125,3 +125,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - [[module-items-verilog]]: un esempio per ognuno dei 5 item, collegamento per posizione e per nome, ripple-carry a 4 bit con 4 istanze di full-adder
 - [[verilog]]: lo stesso mux in Verilog + estensioni SystemVerilog (class, typedef enum)
 - tutti marcati 🧩 (esempi miei) e 📚 (sintassi IEEE 1364/1800, che le slide non mostrano)
+
+## [2026-10-07] fix | barre «\|» visibili nel codice dentro le tabelle
+- in Obsidian `\|` dentro un frammento di codice in una tabella mostra la barra rovesciata: 10 frammenti convertiti in `<code>` con `&#124;` (si vede «|», «||»)
+- pagine: [[numeri-e-operatori-verilog]] (OR, OR logico, riduzione OR/NOR), [[esempio-guidato-dal-codice-al-chip]] (riga RTL)

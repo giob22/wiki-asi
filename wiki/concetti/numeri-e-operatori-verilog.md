@@ -78,9 +78,9 @@ assign r3 = (a < 8'bx); // 1'bx  un operando con bit x rende il confronto sconos
 
 | Categoria | Simboli | Risultato | Fonte |
 |---|---|---|---|
-| **Logici** | `!` negazione logica, `&&` AND logico, `\|\|` OR logico | **un solo bit** | [[Lez007_Verilog01.pdf#page=51]] |
-| **Riduzione** (unari) | `&` AND, `\|` OR, `~&` NAND, `~\|` NOR, `^` XOR, `~^` o `^~` XNOR di riduzione | **un solo bit** | [[Lez007_Verilog01.pdf#page=51]] |
-| **Bitwise** binari | `&` AND, `\|` OR, `^` XOR, `~^` o `^~` XNOR | **un vettore** | [[Lez007_Verilog01.pdf#page=52]] |
+| **Logici** | `!` negazione logica, `&&` AND logico, <code>&#124;&#124;</code> OR logico | **un solo bit** | [[Lez007_Verilog01.pdf#page=51]] |
+| **Riduzione** (unari) | `&` AND, <code>&#124;</code> OR, `~&` NAND, <code>~&#124;</code> NOR, `^` XOR, `~^` o `^~` XNOR di riduzione | **un solo bit** | [[Lez007_Verilog01.pdf#page=51]] |
+| **Bitwise** binari | `&` AND, <code>&#124;</code> OR, `^` XOR, `~^` o `^~` XNOR | **un vettore** | [[Lez007_Verilog01.pdf#page=52]] |
 | **Bitwise** unario | `~` NOT | un vettore | [[Lez007_Verilog01.pdf#page=52]] |
 | **Uguaglianza** | `==` e `!=`: uguaglianza logica, **risultato sconosciuto** se gli operandi contengono X o Z. `===` e `!==`: *case equality*, **confronta anche i bit X e Z** | 1 bit | [[Lez007_Verilog01.pdf#page=53]] |
 | **Condizionale** (ternario) | `Expression1 ? Expression2 : Expression3`: se Expression1 è vera restituisce Expression2, altrimenti Expression3 | un vettore | [[Lez007_Verilog01.pdf#page=54]] |
@@ -157,11 +157,11 @@ $$
 | Espressione | Calcolo | Risultato |
 |---|---|---|
 | `A & B` | 1&0, 0&1, 1&1, 1&0 | `4'b0010` |
-| `A \| B` | 1\|0, 0\|1, 1\|1, 1\|0 | `4'b1111` |
+| <code>A &#124; B</code> | 1\|0, 0\|1, 1\|1, 1\|0 | `4'b1111` |
 | `A ^ B` | 1^0, 0^1, 1^1, 1^0 | `4'b1101` |
 | `~A` | ogni bit invertito | `4'b0100` |
 | `&A` | 1&0&1&1 | `1'b0` (c'è uno 0) |
-| `\|A` | 1\|0\|1\|1 | `1'b1` |
+| <code>&#124;A</code> | 1\|0\|1\|1 | `1'b1` |
 | `^A` | 1^0^1^1: tre bit a 1 | `1'b1` (parità dispari) |
 | `A && B` | A ≠ 0 e B ≠ 0 | `1'b1` |
 | `!A` | A ≠ 0, quindi A è «vero» | `1'b0` |
@@ -171,10 +171,10 @@ $$
 | `A[3]` | bit-select: il bit 3 | `1'b1` |
 | `A[1 +: 2]` | 2 bit a salire da 1 = A[2:1] | `2'b01` |
 | `~&A` | NAND di riduzione = NOT di `&A` | `1'b1` |
-| `~\|A` | NOR di riduzione = NOT di `\|A` | `1'b0` |
+| <code>~&#124;A</code> | NOR di riduzione = NOT di <code>&#124;A</code> | `1'b0` |
 | `~^A` | XNOR di riduzione = NOT di `^A` | `1'b0` |
 | `A ~^ B` | XNOR bit per bit = NOT di `A ^ B` = ~1101 | `4'b0010` |
-| `A \|\| 4'b0000` | A è vero, quindi l'OR logico è vero | `1'b1` |
+| <code>A &#124;&#124; 4'b0000</code> | A è vero, quindi l'OR logico è vero | `1'b1` |
 | `A != B` | 1011 diverso da 0110 | `1'b1` |
 | `4'b10x1 != 4'b10x1` | contiene X | `x` |
 | `4'b10x1 !== 4'b10x0` | differiscono nell'ultimo bit, anche contando X | `1` |
@@ -252,3 +252,4 @@ Gli operatori sono il modo in cui si scrive la logica combinatoria negli `assign
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
+_Aggiornato: 2026-10-07 — corretto il carattere | nel codice delle tabelle_

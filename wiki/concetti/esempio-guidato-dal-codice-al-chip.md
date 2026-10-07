@@ -116,7 +116,7 @@ $$
 |---|---|---|---|
 | 1 | **Specifiche** | «A ogni fronte del clock $y$ = 1 se almeno due fra $a$, $b$, $c$ valgono 1; clock ≥ 500 MHz; area minima». In linguaggio naturale, ed è **incompleta**: non dice quanto vale $y$ all'accensione | [[Lez002-TecnicheDiProgetto.pdf#page=4]] |
 | 2 | **Comportamentale** | un programma C, `maggioranza(a,b,c)` restituisce `a+b+c >= 2`, provato sugli 8 vettori di test (000 → 0, …, 011 → 1, …, 111 → 1). Non ci sono clock né porte | [[Lez002-TecnicheDiProgetto.pdf#page=5]] |
-| 3 | **RTL** | in Verilog: `always @(posedge clk) y <= (a & b) \| (a & c) \| (b & c);`. Un registro più la logica davanti al suo ingresso D; il comportamento è noto ciclo per ciclo | [[Lez002-TecnicheDiProgetto.pdf#page=6]] |
+| 3 | **RTL** | in Verilog: <code>always @(posedge clk) y &lt;= (a &amp; b) &#124; (a &amp; c) &#124; (b &amp; c);</code>. Un registro più la logica davanti al suo ingresso D; il comportamento è noto ciclo per ciclo | [[Lez002-TecnicheDiProgetto.pdf#page=6]] |
 | 4 | **Sintesi logica** | dalla libreria escono 3 istanze di NAND2_X1 (U1, U2, U3), una di NAND3_X1 (U4) e una di DFF_X1 (U5) | [[Lez002-TecnicheDiProgetto.pdf#page=8]], [[Lez002-TecnicheDiProgetto.pdf#page=9]] |
 | 5 | **Netlist** | 5 righe, una per istanza, per esempio `NAND2_X1 U1 (.A(a), .B(b), .Y(n1));`. Le net sono a, b, c, n1, n2, n3, d, clk, y | [[Lez002-TecnicheDiProgetto.pdf#page=8]] |
 | 6 | **Floorplanning** | il circuito finisce in una riga di celle standard, vicino ai pad di a, b, c. Accanto c'è una RAM, che è una macro e non si costruisce con le celle | [[Lez002-TecnicheDiProgetto.pdf#page=30]], [[Lez002-TecnicheDiProgetto.pdf#page=31]] |
@@ -292,3 +292,4 @@ Le slide della Lez002 descrivono le fasi una per una; l'esempio mostra **cosa pa
 _Aggiornato: 2026-10-03 — creazione: esempio guidato della Lez002 su richiesta, con l'animazione «Dal codice al chip»_
 _Aggiornato: 2026-10-03 — aggiunte figure (porte, celle, RTL, netlist, back-end) da `output/grafici/genera_figure_progetto.py`_
 _Aggiornato: 2026-10-06 — collegamenti alla Lez007 (Verilog)_
+_Aggiornato: 2026-10-07 — corretto il carattere | nel codice delle tabelle_
