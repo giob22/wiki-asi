@@ -26,7 +26,71 @@ I tipi di item mostrati nel corso sono quindi **5**. ✍️ È probabilmente que
 ![[lez007-verilog-p40-module-items.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=40]]: la tabella dei module item. ✍️ Annotazione sulla «Procedural description»: «viola(?) il funzionamento combinatorio di un circuito».*
 
-> ❓ ✍️ L'annotazione di [[Lez007_Verilog01.pdf#page=40]] non è chiara: si legge «viola il funzionamento combinatorio di un circuito». 🧩 Una lettura possibile: la descrizione procedurale descrive una **sequenza di eventi** ([[Lez007_Verilog01.pdf#page=43]]), non una rete combinatoria in cui tutto avviene insieme. Per questo è l'item dei **registri**. Da chiarire con il docente.
+> ⚠️ ✍️ **L'annotazione di [[Lez007_Verilog01.pdf#page=40]]** («viola il funzionamento combinatorio di un circuito») va letta così (🧩 chiarimento del 2026-10-07).
+> - La descrizione procedurale segue un **modello di scrittura sequenziale**: le istruzioni del blocco si leggono una dopo l'altra, una «sequenza di eventi» ([[Lez007_Verilog01.pdf#page=43]]). La logica combinatoria invece funziona tutta **in parallelo**. In questo senso è «diversa» dal funzionamento combinatorio.
+> - **Non** vuol dire che si usi solo per i registri. La slide p.43 dice che «sometimes simplifies the description of comb. logic». La frase giusta: **i registri si descrivono solo con la descrizione procedurale**, ma la descrizione procedurale serve anche per la **logica combinatoria** (sintetizzabile) e per i **testbench** (non sintetizzabile).
+> - La sequenza è solo il modo di scrivere. Il blocco resta un item **concorrente** con gli altri ([[modulo-verilog]]), e la sintesi ne ricava un circuito equivalente: un `if/else` diventa un multiplexer.
+
+### La descrizione procedurale: quattro casi
+> 🧩 Esempi miei; 📚 sintassi dello standard IEEE 1364 (le slide non mostrano il codice procedurale, rimandato alle prossime lezioni)
+
+**1. Logica combinatoria, sintetizzabile.** Un multiplexer 2:1:
+```verilog
+reg y;
+always @(*)            // si rivaluta quando cambia un qualsiasi ingresso
+  if (sel) y = a;
+  else     y = b;      // diventa un mux, nessun registro
+```
+
+**2. Registro, sintetizzabile.** Un flip-flop D ([[latch-e-flip-flop]]):
+```verilog
+reg q;
+always @(posedge clk)  // solo sul fronte di salita del clock
+  q <= d;              // diventa un flip-flop
+```
+
+**3. La trappola: un latch non voluto.**
+```verilog
+reg y;
+always @(*)
+  if (en) y = d;       // manca l'else: con en = 0, y deve "ricordare" il valore
+                       // → la sintesi inserisce un LATCH
+```
+🧩 Un'uscita che non viene assegnata in tutti i casi deve conservare il valore precedente, quindi serve un elemento di memoria. Per avere logica combinatoria pura ogni uscita va assegnata in **tutti** i rami.
+
+**4. Non sintetizzabile: un testbench** (l'uso di p.43, «used in testbench to drive the simulation»):
+```verilog
+module tb;
+  reg clk, a, b;
+  wire y;
+  and2 dut (a, b, y);            // il circuito da provare (istanza)
+
+  initial begin                  // generatore di clock
+    clk = 0;
+    forever #5 clk = ~clk;       // inverte clk ogni 5 unità di tempo
+  end
+
+  initial begin                  // stimoli
+    a = 0; b = 0;
+    #10 a = 1;
+    #10 b = 1;
+    #10 $display("y = %b", y);   // stampa sulla console del simulatore
+    $finish;                     // fine della simulazione
+  end
+endmodule
+```
+Perché non è sintetizzabile:
+- **`#10`, `#5`** sono ritardi «a orologio». In hardware nessun componente aspetta un tempo scritto nel codice: i ritardi veri dipendono da porte e fili ([[ritardo-di-propagazione]]).
+- **`$display`, `$finish`** sono comandi per il simulatore, senza equivalente fisico.
+- **`forever` senza clock** è un ciclo nel tempo della simulazione, non una struttura del circuito.
+- **`initial`** vuol dire «all'istante zero della simulazione». In un ASIC non esiste un istante zero: all'accensione i registri hanno un valore casuale, per questo serve il reset ([[reset-sincrono-e-asincrono]]).
+
+| Caso | Item | Sintetizzabile? | Diventa |
+|---|---|---|---|
+| 1 | `always @(*)` con tutte le uscite assegnate | sì | logica combinatoria |
+| 2 | `always @(posedge clk)` | sì | flip-flop |
+| 3 | `always @(*)` con un'uscita non sempre assegnata | sì, ma sbagliato | latch non voluto |
+| 4 | `initial` con `#ritardi`, `$display`, `forever` | **no** | solo simulazione |
 
 🧩 **UDP** (*user-defined primitive*) e **gate primitives**: 📚 Verilog ha porte predefinite (`and`, `or`, `nand`…) che si istanziano come moduli, per esempio `nand g1 (y, a, b);`. È una descrizione strutturale a livello gate ([[livelli-di-astrazione]]), che nell'RTL si usa raramente.
 
@@ -124,3 +188,4 @@ Ogni blocco dello schema di [[Lez007_Verilog01.pdf#page=12]] diventa un item; l'
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
+_Aggiornato: 2026-10-07 — chiarito il dubbio sulla descrizione procedurale (p.40) con 4 esempi_

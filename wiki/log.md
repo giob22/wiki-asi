@@ -112,3 +112,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - aggiornati [[struttura-progetto-verilog]] (riquadro ⚠️ con fonti 📚) e [[verilog-parte-1]] (domande aperte)
 - appunto ingrandito: il numero è davvero «5». Ipotesi più probabile: i 5 container non-interfaccia della figura di p.8 (module 1–4, program 1) contati come tipi. Aggiornati [[struttura-progetto-verilog]], [[verilog-parte-1]] e lezioni.md (Lezione 7, argomento 8)
 - nuova ipotesi, la più probabile (suggerita dallo studente): il «5» sono i **5 tipi di module item** della tabella di p.40, trascritti sulla slide dei container. Aggiornati [[struttura-progetto-verilog]], [[module-items-verilog]], [[verilog-parte-1]], lezioni.md
+
+## [2026-10-07] chiarimento | descrizione procedurale (Lez007 p.40)
+- [[module-items-verilog]]: il ❓ sull'appunto «viola il funzionamento combinatorio» diventa un riquadro ⚠️. Il modello di scrittura è sequenziale, ma la descrizione procedurale serve anche per la logica combinatoria (p.43), non solo per i registri
+- 4 esempi 🧩/📚: mux con `always @(*)`, flip-flop con `always @(posedge clk)`, latch non voluto (manca l'else), testbench non sintetizzabile (`initial`, `#ritardi`, `$display`, `forever`)
