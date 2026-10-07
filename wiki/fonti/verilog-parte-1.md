@@ -97,7 +97,7 @@ Figure mie (🧩), generate con `output/grafici/genera_figure_verilog.py`:
 
 ## Domande aperte
 
-- ✍️ [[Lez007_Verilog01.pdf#page=8]]: «5 tipi di container». Le slide ne nominano tre (`module`, `program`, `interface`, [[Lez007_Verilog01.pdf#page=7]]). Da verificare con il docente quali siano gli altri due.
+- ✍️ [[Lez007_Verilog01.pdf#page=8]]: «5 tipi di container». Le slide ne nominano tre (`module`, `program`, `interface`, [[Lez007_Verilog01.pdf#page=7]]). 📚 Lo standard SystemVerilog ne prevede 7 (`module`, `program`, `interface`, `checker`, `package`, `primitive`, `config`); il solo Verilog ne ha 3 (`module`, `primitive`, `config`). Nessuno standard ne conta 5: vedi [[struttura-progetto-verilog]]. Resta da chiedere al docente quali intendesse.
 - ✍️ [[Lez007_Verilog01.pdf#page=40]]: la nota sulla descrizione procedurale («viola(?) il funzionamento combinatorio di un circuito») non è chiara; vedi [[module-items-verilog]].
 - La descrizione procedurale, i generate e gli array sono rimandati a «future lessons» ([[Lez007_Verilog01.pdf#page=36]], [[Lez007_Verilog01.pdf#page=45]]).
 
@@ -112,3 +112,4 @@ Figure mie (🧩), generate con `output/grafici/genera_figure_verilog.py`:
 - Rappresentazione dei numeri (`-8'h1a`); operatori di riduzione, bitwise, logici; `==` contro `===`; part-select; shift logico e aritmetico.
 
 _Aggiornato: 2026-10-06 — ingest iniziale; revisione di copertura totale vs PDF (testo, figure, appunti)_
+_Aggiornato: 2026-10-07 — verificato il numero di container (standard IEEE 1800)_

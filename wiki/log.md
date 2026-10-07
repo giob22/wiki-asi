@@ -106,3 +106,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - collegamenti: livelli-di-astrazione, progettazione-gerarchica (il blocco Aritm è l'esempio delle slide), flusso-di-progetto-semicustom, esempio-guidato-dal-codice-al-chip
 - lezioni.md: Lezione 7 (8 passi) + 59 argomenti; overview: tema 7, area Verilog, filo logico
 - revisione di copertura totale: tutte le 59 pagine citate
+
+## [2026-10-07] verifica | numero di container in Verilog/SystemVerilog
+- appunto ✍️ di Lez007 p.8 «5 tipi di container» confrontato con lo standard: SystemVerilog (IEEE 1800-2009 e successivi) ha 7 design element (module, program, interface, checker, package, primitive, config); Verilog (IEEE 1364) ne ha 3 (module, primitive, config); le slide ne nominano 3
+- aggiornati [[struttura-progetto-verilog]] (riquadro ⚠️ con fonti 📚) e [[verilog-parte-1]] (domande aperte)

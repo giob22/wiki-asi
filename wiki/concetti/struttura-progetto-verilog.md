@@ -57,7 +57,13 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 - *A sinistra il **circuito**, il cui top-level è «module 2», con la nota «Everything within must be synthesizable». A destra il top-level della **simulazione**, «module 1», cioè il **testbench**.*
 - *✍️ In alto: «5 tipi di container ⇒ noi utilizzeremo solo il Module».*
 
-> ❓ ✍️ Gli appunti parlano di «5 tipi di container», ma le slide ne nominano tre (`module`, `program`, `interface`, [[Lez007_Verilog01.pdf#page=7]]). Da chiarire con il docente; in ogni caso nel corso si usa **solo il `module`**.
+> ⚠️ ✍️ **«5 tipi di container» non corrisponde a nessuno standard** (verificato il 2026-10-07). Le slide ne nominano tre: `module`, `program`, `interface` ([[Lez007_Verilog01.pdf#page=7]]).
+> 📚 Fonte esterna: lo standard SystemVerilog chiama questi blocchi *design element*.
+> - In una bozza dello standard la definizione è: «a design element is a SystemVerilog **module**, **program**, **interface**, **package**, **primitive** or **configuration**», cioè **6** ([Accellera, sv-bc 6293](https://accellera.org/images/eda/sv-bc/6293.html)).
+> - IEEE 1800-2009 aggiunge il **`checker`**: i container diventano **7**, cioè `module`, `program`, `interface`, `checker`, `package`, `primitive`, `config` ([COMP.CE.250, Tampere University](https://plus.tuni.fi/graderA/static/compce250-compce250-spring-2026/lec/COMP.CE.250-2-systemverilog-intro_ALL.pdf)).
+> - Nel solo Verilog (IEEE 1364) sono di meno: `module`, `primitive` (le UDP, [[module-items-verilog]]) e, da Verilog-2001, `config`.
+>
+> 🧩 Probabilmente a lezione ne sono stati elencati 5 a voce (per esempio i tre delle slide più `package` e `config`), oppure il numero è un errore di trascrizione. Conviene chiedere al docente quali intendeva. Per il corso non cambia nulla: si usa **solo il `module`**.
 
 🧩 **Perché il testbench sta fuori dal circuito:** il testbench genera gli ingressi e osserva le uscite. Usa costrutti di simulazione (tempi, valori iniziali, stampa) che non diventano hardware ([[tipi-di-dato-verilog]]). Mettendolo **sopra** il top-level del circuito, la sintesi può prendere solo il circuito.
 
@@ -90,3 +96,4 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 - [[Lez007_Verilog01.pdf#page=5]] – [[Lez007_Verilog01.pdf#page=9]]
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — verificato il numero di container (standard IEEE 1800)_
