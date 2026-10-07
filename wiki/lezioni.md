@@ -533,7 +533,7 @@ Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Arit
 5. Struttura del progetto: più file, direttive o script (✍️ annotazioni) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=5]])
 6. Simulazione e sintesi: separare sintetizzabile e non → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=6]])
 7. Container: module, program, interface; direttive (ASCII 96) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=7]])
-8. Progettazione gerarchica: top-level del circuito e testbench (✍️ «5 tipi di container») → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=8]])
+8. Progettazione gerarchica: top-level del circuito e testbench (✍️ «5 tipi di container»: i tipi nelle slide sono 3, il 5 è probabilmente il numero di container della figura) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=8]])
 9. Regole per la gerarchia e i testbench → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=9]])
 10. Module: struttura di riferimento → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=10]])
 11. Parole riservate; niente ; dopo endmodule → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=11]])
@@ -593,3 +593,4 @@ _Aggiornato: 2026-10-01 — aggiunta Lezione 6 (Lez006-latch-registri.pdf) con p
 _Aggiornato: 2026-10-02 — aggiunte Lezione 1 (Lez001-introduzione.pdf) e Lezione 2 (Lez002-TecnicheDiProgetto.pdf) con percorsi di lettura_
 _Aggiornato: 2026-10-03 — Lezione 2: aggiunto il passo 14 (esempio guidato)_
 _Aggiornato: 2026-10-06 — aggiunta Lezione 7 (Lez007_Verilog01.pdf) con percorso di lettura_
+_Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_

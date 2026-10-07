@@ -63,7 +63,12 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 > - IEEE 1800-2009 aggiunge il **`checker`**: i container diventano **7**, cioè `module`, `program`, `interface`, `checker`, `package`, `primitive`, `config` ([COMP.CE.250, Tampere University](https://plus.tuni.fi/graderA/static/compce250-compce250-spring-2026/lec/COMP.CE.250-2-systemverilog-intro_ALL.pdf)).
 > - Nel solo Verilog (IEEE 1364) sono di meno: `module`, `primitive` (le UDP, [[module-items-verilog]]) e, da Verilog-2001, `config`.
 >
-> 🧩 Probabilmente a lezione ne sono stati elencati 5 a voce (per esempio i tre delle slide più `package` e `config`), oppure il numero è un errore di trascrizione. Conviene chiedere al docente quali intendeva. Per il corso non cambia nulla: si usa **solo il `module`**.
+> 🧩 **Da dove può venire il 5.** Nell'appunto il numero è chiaramente un 5, quindi l'eventuale errore è avvenuto mentre si prendeva l'appunto. Ipotesi, dalla più probabile:
+> 1. **i blocchi della figura:** lo schema di questa slide contiene esattamente **5 container che non sono interfacce** (module 1, program 1, module 2, module 3, module 4). Il 5 potrebbe essere il conteggio dei container **della figura**, non dei **tipi**, che sono 3;
+> 2. un numero sentito male a lezione;
+> 3. un elenco a voce del docente con 5 dei 7 tipi dello standard.
+>
+> **Versione da usare all'esame:** i tipi di container delle slide sono **3** (`module`, `program`, `interface`). Nel corso si usa **solo il `module`**.
 
 🧩 **Perché il testbench sta fuori dal circuito:** il testbench genera gli ingressi e osserva le uscite. Usa costrutti di simulazione (tempi, valori iniziali, stampa) che non diventano hardware ([[tipi-di-dato-verilog]]). Mettendolo **sopra** il top-level del circuito, la sintesi può prendere solo il circuito.
 
@@ -97,3 +102,4 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — verificato il numero di container (standard IEEE 1800)_
+_Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_

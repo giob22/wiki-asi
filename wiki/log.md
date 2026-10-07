@@ -110,3 +110,4 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-07] verifica | numero di container in Verilog/SystemVerilog
 - appunto ✍️ di Lez007 p.8 «5 tipi di container» confrontato con lo standard: SystemVerilog (IEEE 1800-2009 e successivi) ha 7 design element (module, program, interface, checker, package, primitive, config); Verilog (IEEE 1364) ne ha 3 (module, primitive, config); le slide ne nominano 3
 - aggiornati [[struttura-progetto-verilog]] (riquadro ⚠️ con fonti 📚) e [[verilog-parte-1]] (domande aperte)
+- appunto ingrandito: il numero è davvero «5». Ipotesi più probabile: i 5 container non-interfaccia della figura di p.8 (module 1–4, program 1) contati come tipi. Aggiornati [[struttura-progetto-verilog]], [[verilog-parte-1]] e lezioni.md (Lezione 7, argomento 8)
