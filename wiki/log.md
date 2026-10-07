@@ -129,3 +129,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-07] fix | barre «\|» visibili nel codice dentro le tabelle
 - in Obsidian `\|` dentro un frammento di codice in una tabella mostra la barra rovesciata: 10 frammenti convertiti in `<code>` con `&#124;` (si vede «|», «||»)
 - pagine: [[numeri-e-operatori-verilog]] (OR, OR logico, riduzione OR/NOR), [[esempio-guidato-dal-codice-al-chip]] (riga RTL)
+
+## [2026-10-07] esempi | tabella degli operatori Verilog con colonna di esempi
+- [[numeri-e-operatori-verilog]]: nella tabella degli operatori la colonna «Fonte» diventa «Esempio» (esempi numerici con A = 4'b1011, B = 4'b0110); il link alla slide è accanto a ogni categoria
+- sezione «Logici, di riduzione, bitwise» riscritta: vettori come booleani (falso = 0000), operatori di riduzione con usi (flag zero, contatore, parità), riduzione vs bitwise (1 porta a N ingressi vs N porte a 2), logico vs bitwise, precedenza

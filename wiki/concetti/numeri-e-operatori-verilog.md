@@ -76,19 +76,21 @@ assign r3 = (a < 8'bx); // 1'bx  un operando con bit x rende il confronto sconos
 ### Le tabelle degli operatori
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=51]] – [[Lez007_Verilog01.pdf#page=58]]
 
-| Categoria | Simboli | Risultato | Fonte |
+Esempi nell'ultima colonna (🧩, miei) con **A = 4'b1011** (11) e **B = 4'b0110** (6). La fonte di ogni riga è il link accanto alla categoria.
+
+| Categoria | Simboli | Risultato | Esempio |
 |---|---|---|---|
-| **Logici** | `!` negazione logica, `&&` AND logico, <code>&#124;&#124;</code> OR logico | **un solo bit** | [[Lez007_Verilog01.pdf#page=51]] |
-| **Riduzione** (unari) | `&` AND, <code>&#124;</code> OR, `~&` NAND, <code>~&#124;</code> NOR, `^` XOR, `~^` o `^~` XNOR di riduzione | **un solo bit** | [[Lez007_Verilog01.pdf#page=51]] |
-| **Bitwise** binari | `&` AND, <code>&#124;</code> OR, `^` XOR, `~^` o `^~` XNOR | **un vettore** | [[Lez007_Verilog01.pdf#page=52]] |
-| **Bitwise** unario | `~` NOT | un vettore | [[Lez007_Verilog01.pdf#page=52]] |
-| **Uguaglianza** | `==` e `!=`: uguaglianza logica, **risultato sconosciuto** se gli operandi contengono X o Z. `===` e `!==`: *case equality*, **confronta anche i bit X e Z** | 1 bit | [[Lez007_Verilog01.pdf#page=53]] |
-| **Condizionale** (ternario) | `Expression1 ? Expression2 : Expression3`: se Expression1 è vera restituisce Expression2, altrimenti Expression3 | un vettore | [[Lez007_Verilog01.pdf#page=54]] |
-| **Concatenazione** | `{expression1, expression2, expression3, …}`: un vettore fatto **unendo i bit** di tutte le espressioni | un vettore | [[Lez007_Verilog01.pdf#page=55]] |
-| **Replica** | `{ (expression1) {expression2}, expression3, …}`: expression2 **replicata expression1 volte**. Expression1 dev'essere una costante **non X, non Z, non negativa** | un vettore | [[Lez007_Verilog01.pdf#page=55]] |
-| **Bit-select** | `Vector_name[<bit-index>]`, con l'indice dentro il range della dichiarazione | 1 bit | [[Lez007_Verilog01.pdf#page=56]] |
-| **Part-select** | `Vector_name[<start>:<stop>]`, `Vector_name[<start> +: <n. bit>]`, `Vector_name[<start> -: <n. bit>]` | un sotto-vettore | [[Lez007_Verilog01.pdf#page=57]] |
-| **Shift** | `<<` sinistra logico, `>>` destra logico (entrano 0); `<<<` sinistra aritmetico (entrano 0); `>>>` destra aritmetico: se il risultato è **unsigned** entrano 0, se è **signed** entrano copie dell'**MSB** | un vettore | [[Lez007_Verilog01.pdf#page=58]] |
+| **Logici** [[Lez007_Verilog01.pdf#page=51]] | `!` negazione logica, `&&` AND logico, <code>&#124;&#124;</code> OR logico | **un solo bit** | `A && B` = 1: entrambi diversi da 0 · `!A` = 0: A è «vero» · <code>4'b0000 &#124;&#124; 4'b0000</code> = 0 |
+| **Riduzione** (unari) [[Lez007_Verilog01.pdf#page=51]] | `&` AND, <code>&#124;</code> OR, `~&` NAND, <code>~&#124;</code> NOR, `^` XOR, `~^` o `^~` XNOR di riduzione | **un solo bit** | `&A` = 1&0&1&1 = 0 · <code>&#124;A</code> = 1&#124;0&#124;1&#124;1 = 1 · `^A` = 1 (tre 1, dispari) · <code>~&#124;A</code> = 0 (A non è zero) |
+| **Bitwise** binari [[Lez007_Verilog01.pdf#page=52]] | `&` AND, <code>&#124;</code> OR, `^` XOR, `~^` o `^~` XNOR | **un vettore** | `A & B` = 0010 · <code>A &#124; B</code> = 1111 · `A ^ B` = 1101 · `A ~^ B` = 0010 |
+| **Bitwise** unario [[Lez007_Verilog01.pdf#page=52]] | `~` NOT | un vettore | `~A` = 0100: ogni bit invertito |
+| **Uguaglianza** [[Lez007_Verilog01.pdf#page=53]] | `==` e `!=`: uguaglianza logica, **risultato sconosciuto** se gli operandi contengono X o Z. `===` e `!==`: *case equality*, **confronta anche i bit X e Z** | 1 bit | `A == B` = 0 · `A != B` = 1 · `4'b10x1 == 4'b10x1` = x · `4'b10x1 === 4'b10x1` = 1 |
+| **Condizionale** (ternario) [[Lez007_Verilog01.pdf#page=54]] | `Expression1 ? Expression2 : Expression3`: se Expression1 è vera restituisce Expression2, altrimenti Expression3 | un vettore | `(A > B) ? A : B` = 1011: 11 > 6, quindi restituisce A (il massimo dei due) |
+| **Concatenazione** [[Lez007_Verilog01.pdf#page=55]] | `{expression1, expression2, expression3, …}`: un vettore fatto **unendo i bit** di tutte le espressioni | un vettore | `{A, B}` = 1011_0110 (8 bit) · `{A[1:0], 2'b00}` = 1100 |
+| **Replica** [[Lez007_Verilog01.pdf#page=55]] | `{ (expression1) {expression2}, expression3, …}`: expression2 **replicata expression1 volte**. Expression1 dev'essere una costante **non X, non Z, non negativa** | un vettore | `{2{A}}` = 1011_1011 · `{4{1'b0}}` = 0000 · `{2{2'b10}, 1'b1}` = 10101 |
+| **Bit-select** [[Lez007_Verilog01.pdf#page=56]] | `Vector_name[<bit-index>]`, con l'indice dentro il range della dichiarazione | 1 bit | `A[3]` = 1 · `A[2]` = 0 · `A[0]` = 1 |
+| **Part-select** [[Lez007_Verilog01.pdf#page=57]] | `Vector_name[<start>:<stop>]`, `Vector_name[<start> +: <n. bit>]`, `Vector_name[<start> -: <n. bit>]` | un sotto-vettore | `A[3:2]` = 10 · `A[1 +: 2]` = A[2:1] = 01 · `A[3 -: 2]` = A[3:2] = 10 |
+| **Shift** [[Lez007_Verilog01.pdf#page=58]] | `<<` sinistra logico, `>>` destra logico (entrano 0); `<<<` sinistra aritmetico (entrano 0); `>>>` destra aritmetico: se il risultato è **unsigned** entrano 0, se è **signed** entrano copie dell'**MSB** | un vettore | `A << 1` = 0110 · `A >> 1` = 0101 · `A >>> 1` = 1101 se A è signed (−5 → −3), 0101 se unsigned |
 
 Regole aggiuntive:
 - **part-select:** **non inverte l'ordine dei bit**; nell'esempio il bit con indice 15 resta sempre il più a sinistra ([[Lez007_Verilog01.pdf#page=57]]);
@@ -199,12 +201,71 @@ $$
 ## Spiegazione
 
 ### Logici, di riduzione, bitwise: la differenza
-🧩 Gli stessi simboli fanno cose diverse a seconda di quanti operandi ci sono:
-- **`&A`** (riduzione, unario): fa l'AND di **tutti i bit di A**, risultato 1 bit. È una **porta AND a n ingressi**.
-- **`A & B`** (bitwise, binario): AND **bit per bit**, risultato a n bit. Sono **n porte AND a 2 ingressi** in parallelo.
-- **`A && B`** (logico): «A è vero e B è vero», dove vero vuol dire diverso da zero; risultato 1 bit.
+> 🧩 Spiegazione mia; esempi con A = 4'b1011 e B = 4'b0110
 
-In hardware: `|A` è un OR di tutti i bit, cioè un **rivelatore di «diverso da zero»**; `^A` è un **generatore di parità**.
+**1. Con gli operatori logici un vettore è UN valore booleano** ([[Lez007_Verilog01.pdf#page=50]]): è **falso** se **tutti** i bit sono 0, e **vero** se **almeno un** bit è 1, cioè se è diverso da zero. Per un vettore di 4 bit l'unico «falso» è `4'b0000`.
+```verilog
+!4'b0000              // 1: 0000 è falso, la negazione è vero
+!4'b0100              // 0: 0100 è vero (c'è un 1)
+4'b0100 && 4'b0010    // 1: vero AND vero
+4'b0100 && 4'b0000    // 0: vero AND falso
+!4'b00x0              // x: 📚 nessun 1 ma un bit sconosciuto, potrebbe essere 0000 o 0010
+```
+
+**2. Gli operatori di riduzione** prendono **un solo vettore** e ne combinano **tutti i bit** in **un bit** ([[Lez007_Verilog01.pdf#page=51]]):
+```verilog
+&A    // = A[3] & A[2] & A[1] & A[0] = 1&0&1&1 = 0     tutti 1?        no
+|A    // = A[3] | A[2] | A[1] | A[0] = 1|0|1|1 = 1     almeno un 1?    sì
+^A    // = A[3] ^ A[2] ^ A[1] ^ A[0] = 1^0^1^1 = 1     numero di 1 dispari? sì (tre)
+~|A   // = NOT di |A = 0                               A è zero?       no
+```
+
+| Operatore | Vale 1 quando… | Domanda a cui risponde |
+|---|---|---|
+| `&A` | **tutti** i bit sono 1 | «A è tutto a uno?» |
+| <code>&#124;A</code> | **almeno un** bit è 1 | «A è diverso da zero?» |
+| `~&A` | non tutti sono 1 | NOT di `&A` |
+| <code>~&#124;A</code> | **nessun** bit è 1 | «A è zero?» |
+| `^A` | il numero di 1 è **dispari** | la parità di A |
+
+Usi tipici:
+- **flag di zero:** `assign z = ~|risultato;` vale 1 quando il risultato dell'ALU è zero, come il flag **zero** del microcontrollore della Lez002 ([[Lez002-TecnicheDiProgetto.pdf#page=7]]);
+- **contatore al massimo:** `assign fine = &conteggio;` vale 1 quando un contatore a 4 bit arriva a `1111`;
+- **parità:** `assign p = ^dato;`. Su tre bit è la somma del full-adder, $s = a \oplus b \oplus c$ ([[full-adder]]).
+
+**3. Riduzione e bitwise: stesso simbolo, numero di operandi diverso** ([[Lez007_Verilog01.pdf#page=51]], [[Lez007_Verilog01.pdf#page=52]]).
+```verilog
+|A      // riduzione: 1|0|1|1 = 1                          → 1 bit
+A | B   // bitwise:   {1|0, 0|1, 1|1, 1|0} = 4'b1111        → 4 bit
+```
+
+| | <code>&#124;A</code> (riduzione) | <code>A &#124; B</code> (bitwise) |
+|---|---|---|
+| Operandi | 1 vettore | 2 vettori |
+| L'operazione si fa fra… | i bit **dentro** A | i bit **corrispondenti** di A e B |
+| Risultato | **1 bit** | vettore di **N bit** |
+| Hardware | **1 porta** OR a N ingressi | **N porte** OR a 2 ingressi, una per bit |
+| Domanda | «A ha almeno un 1?» | «in ogni posizione, A o B vale 1?» |
+
+```
+riduzione |A                      bitwise A | B
+A[3] ─┐                           A[3] ─┐
+A[2] ─┤                           B[3] ─┴─ OR ── Y[3]
+A[1] ─┼─ OR ── |A  (1 bit)        A[2] ─┐
+A[0] ─┘                           B[2] ─┴─ OR ── Y[2]
+                                  ... una porta per ogni bit
+```
+La riduzione lavora **in orizzontale**, dentro un vettore; il bitwise lavora **in verticale**, accoppiando due vettori bit per bit. Lo stesso vale per `&` e `^`. Le negate `~&` e `~|` esistono solo come riduzione.
+
+**4. Logico contro bitwise: il caso che inganna**
+```verilog
+4'b0100 &  4'b0010    // 4'b0000: nessuna posizione con due 1
+4'b0100 && 4'b0010    // 1'b1:    i due vettori sono entrambi "veri"
+```
+Stessi operandi, risultati opposti. In hardware «A è vero» è `|A`, quindi `A && B` si realizza come `(|A) & (|B)`.
+
+**5. Si possono combinare.** `assign y = |(A & B);` vale 1 se A e B hanno un 1 in almeno una stessa posizione: `A & B` = 0010, poi `|0010` = 1.
+📚 Gli unari hanno precedenza più alta dei binari: `|A | B` vuol dire `(|A) | B`. Meglio mettere sempre le parentesi.
 
 ### L'operatore condizionale è un multiplexer
 🧩 `assign Z = m ? T : S;` è il multiplexer del blocco aritmetico ([[module-items-verilog]]): se m = 1 esce T, altrimenti S. Nella demo di [[Lez007_Verilog01.pdf#page=59]] lo stesso operatore azzera l'uscita: `assign Y = sel ? mulY : {(16){1'b0}};` ([[verilog-modulo-e-testbench]]). Qui la replica `{(16){1'b0}}` produce 16 bit a zero.
@@ -253,3 +314,4 @@ Gli operatori sono il modo in cui si scrive la logica combinatoria negli `assign
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — corretto il carattere | nel codice delle tabelle_
+_Aggiornato: 2026-10-07 — tabella degli operatori con colonna di esempi; spiegazione di vettori booleani, riduzione e bitwise_
