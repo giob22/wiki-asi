@@ -116,3 +116,12 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-07] chiarimento | descrizione procedurale (Lez007 p.40)
 - [[module-items-verilog]]: il ❓ sull'appunto «viola il funzionamento combinatorio» diventa un riquadro ⚠️. Il modello di scrittura è sequenziale, ma la descrizione procedurale serve anche per la logica combinatoria (p.43), non solo per i registri
 - 4 esempi 🧩/📚: mux con `always @(*)`, flip-flop con `always @(posedge clk)`, latch non voluto (manca l'else), testbench non sintetizzabile (`initial`, `#ritardi`, `$display`, `forever`)
+
+## [2026-10-07] esempi | codice Verilog per ogni definizione (Lez007)
+- [[numeri-e-operatori-verilog]]: esempi di numeri in tutte le basi, operatori aritmetici e relazionali, righe aggiunte alla tabella (bit-select, +:, ~&, ~|, ~^, XNOR, ||, !=, !==, replica + concatenazione), moduli di bit-select/part-select delle slide
+- [[struttura-progetto-verilog]]: i tre container, direttive (`timescale, `define, `include), gerarchia su tre file con testbench, inclusioni annidate (sbagliato / corretto)
+- [[modulo-verilog]]: parametri (dichiarazione, override con #(), stile 2001, propagazione nella gerarchia), task nel testbench, commenti e formato libero, case sensitivity, dichiarazione implicita con `default_nettype none
+- [[tipi-di-dato-verilog]]: i 4 valori, variabile vs net (con gli errori tipici), tipi della tabella, campi della dichiarazione (signed vs unsigned: 1111 = 15 o -1), nomi validi/non validi, array (memoria)
+- [[module-items-verilog]]: un esempio per ognuno dei 5 item, collegamento per posizione e per nome, ripple-carry a 4 bit con 4 istanze di full-adder
+- [[verilog]]: lo stesso mux in Verilog + estensioni SystemVerilog (class, typedef enum)
+- tutti marcati 🧩 (esempi miei) e 📚 (sintassi IEEE 1364/1800, che le slide non mostrano)

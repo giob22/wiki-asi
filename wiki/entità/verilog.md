@@ -50,6 +50,24 @@ categoria: linguaggio
 
 🧩 **«Sintetizzabile»** vuol dire che un programma di sintesi sa trasformare quella descrizione in porte e registri, cioè in hardware ([[Lez002-TecnicheDiProgetto.pdf#page=9]]). Il codice che serve solo a simulare, come i testbench, non deve esserlo per forza ([[struttura-progetto-verilog]]).
 
+**Esempio** (🧩; 📚 IEEE 1364 e 1800). Lo stesso multiplexer in Verilog, e due estensioni tipiche di SystemVerilog:
+```verilog
+// file mux.v — Verilog: descrive il circuito, sintetizzabile
+module mux (a, b, sel, y);
+  input  a, b, sel;
+  output y;
+  assign y = sel ? b : a;
+endmodule
+
+// file tb_mux.sv — SystemVerilog: estensioni per la verifica
+class Stimolo;                     // classe (non esiste in Verilog)
+  rand bit a, b, sel;              // valori generati a caso dal simulatore
+endclass
+
+// SystemVerilog: definizioni comuni a tutto il sistema
+typedef enum {IDLE, RUN, STOP} stato_t;   // un tipo definito una volta per tutti i file
+```
+
 > 🎯 Esame: cos'è Verilog e a quale livello di astrazione si usa; differenza fra Verilog e SystemVerilog; cosa significa sintetizzabile.
 
 ## Come si usa nel corso
@@ -68,3 +86,4 @@ categoria: linguaggio
 - [[Lez007_Verilog01.pdf#page=2]] (appunti), [[Lez007_Verilog01.pdf#page=3]], [[Lez007_Verilog01.pdf#page=4]]
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_

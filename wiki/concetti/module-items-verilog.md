@@ -23,6 +23,78 @@ I **module item** sono le istruzioni che descrivono la **funzionalità** del cir
 
 I tipi di item mostrati nel corso sono quindi **5**. ✍️ È probabilmente questo il «5 tipi» annotato per errore come «5 tipi di container» a [[Lez007_Verilog01.pdf#page=8]] ([[struttura-progetto-verilog]]).
 
+### Un esempio per ogni tipo di item
+> 🧩 Esempi miei, tutti su una AND fra `a` e `b`; 📚 sintassi IEEE 1364 (le slide danno solo `assign T = A * B;`)
+
+**1. Continuous assign:**
+```verilog
+assign y = a & b;              // il filo y è pilotato da una AND
+```
+
+**2. Module instance:**
+```verilog
+module and2 (x1, x2, z);       // modulo definito altrove, anche in un altro file
+  input x1, x2;  output z;
+  assign z = x1 & x2;
+endmodule
+
+wire y, y2;
+and2 u_and (a, b, y);                    // tipo "and2", istanza "u_and", per posizione
+and2 u_and2 (.x1(a), .x2(b), .z(y2));   // stessa cosa, collegamento per nome
+```
+Il collegamento **per nome** (`.porta(segnale)`) non dipende dall'ordine delle porte ed è più sicuro. Esempio più ampio, un ripple-carry a 4 bit fatto di 4 istanze di full-adder ([[addizionatore-ripple-carry]], [[full-adder]]):
+```verilog
+module full_adder (a, b, cin, s, cout);
+  input a, b, cin;  output s, cout;
+  assign s    = a ^ b ^ cin;                       // somma
+  assign cout = (a & b) | (a & cin) | (b & cin);   // riporto (maggioranza)
+endmodule
+
+module rca4 (A, B, cin, S, cout);
+  input  [3:0] A, B;  input cin;
+  output [3:0] S;     output cout;
+  wire c1, c2, c3;                                  // riporti interni
+  full_adder fa0 (A[0], B[0], cin, S[0], c1);
+  full_adder fa1 (A[1], B[1], c1,  S[1], c2);
+  full_adder fa2 (A[2], B[2], c2,  S[2], c3);
+  full_adder fa3 (A[3], B[3], c3,  S[3], cout);
+endmodule
+```
+
+**3. Procedural description:**
+```verilog
+reg q;
+always @(posedge clk)
+  q <= a & b;                  // un flip-flop che memorizza a AND b
+```
+Gli altri casi (combinatoria, latch non voluto, testbench) sono nella sezione «La descrizione procedurale: quattro casi».
+
+**4. Gate e UDP instance:**
+```verilog
+and g1 (y, a, b);              // porta AND predefinita: prima l'uscita, poi gli ingressi
+
+primitive mia_and (z, x1, x2); // UDP: una porta definita con la sua tabella di verità
+  output z;  input x1, x2;
+  table
+  // x1 x2 : z
+     0  ?  : 0;
+     ?  0  : 0;
+     1  1  : 1;
+  endtable
+endprimitive
+```
+
+**5. Generate:**
+```verilog
+parameter N = 4;
+genvar i;
+generate
+  for (i = 0; i < N; i = i + 1) begin : and_bit
+    assign y[i] = a[i] & b[i];  // N porte AND, una per bit
+  end
+endgenerate
+```
+
 ![[lez007-verilog-p40-module-items.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=40]]: la tabella dei module item. ✍️ Annotazione sulla «Procedural description»: «viola(?) il funzionamento combinatorio di un circuito».*
 
@@ -189,3 +261,4 @@ Ogni blocco dello schema di [[Lez007_Verilog01.pdf#page=12]] diventa un item; l'
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
 _Aggiornato: 2026-10-07 — chiarito il dubbio sulla descrizione procedurale (p.40) con 4 esempi_
+_Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_

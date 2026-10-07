@@ -24,8 +24,40 @@ Un progetto Verilog/SystemVerilog è formato da:
 | **`program`** | SystemVerilog | **no** |
 | **`interface`** | SystemVerilog | **di solito sì** |
 
+**Esempio dei tre container** (🧩; 📚 la sintassi di `program` e `interface` è SystemVerilog, che nel corso non si usa):
+```verilog
+module somma (a, b, s);        // module: descrive un blocco di circuito
+  input  [7:0] a, b;
+  output [7:0] s;
+  assign s = a + b;
+endmodule
+
+program test_somma;            // program (SV): solo verifica, non sintetizzabile
+  initial $display("inizio del test");
+endprogram
+
+interface bus_dati;            // interface (SV): un gruppo di segnali riusabile
+  logic [7:0] dato;
+  logic       valido;
+endinterface
+```
+
 Le **direttive di compilazione** si scrivono con l'**apice inverso** `` ` `` davanti, il carattere di codice **ASCII 96** ([[Lez007_Verilog01.pdf#page=7]]).
 > 📚 Fonte esterna (standard IEEE 1364): esempi di direttive sono `` `include `` (inserisce un altro file), `` `define `` (definisce una macro), `` `timescale `` (unità di tempo della simulazione).
+
+**Esempio di direttive** (🧩; 📚 IEEE 1364):
+```verilog
+`timescale 1ns/1ps      // nei ritardi #N l'unità è 1 ns, la precisione 1 ps
+`define LARGHEZZA 16    // macro: ogni `LARGHEZZA nel codice diventa 16
+`include "b_op.v"       // copia qui il contenuto del file b_op.v
+
+module myModule (A, Z);
+  input  [`LARGHEZZA-1:0] A;   // diventa [15:0]
+  output [`LARGHEZZA-1:0] Z;
+  assign Z = A;
+endmodule
+```
+Il carattere `` ` `` è l'apice inverso (ASCII 96), da non confondere con l'apostrofo `'` dei numeri come `8'hFF`.
 
 ![[lez007-verilog-p5-struttura-progetto.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=5]]: quattro file (tre `.v` e un `.sv`) collegati da frecce. Sotto, ✍️ gli appunti: «i file vanno collegati: direttive (pragma) / script di configurazione di simulazione o sintesi»; in verde «meglio evitarle» vicino alle direttive e «ho un'organizzazione migliore» sotto gli script; «2 tipi di file: sintesi / simulazione, verifica, testing».*
@@ -50,6 +82,35 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 - **La gerarchia è indipendente dall'organizzazione in file:** si realizza con **istruzioni dentro i container**. Un modulo ne contiene un altro **istanziandolo** ([[module-items-verilog]]), non perché sta nello stesso file.
 - **Top-level del circuito:** il container più esterno del circuito. **Tutto ciò che contiene dev'essere sintetizzabile.**
 - **Top-level della simulazione:** il **testbench**, che contiene il circuito e lo pilota.
+
+**Esempio di gerarchia, con i file** (🧩):
+```verilog
+// file alu.v — TOP-LEVEL DEL CIRCUITO: solo codice sintetizzabile
+module alu (A, B, Z);
+  input  [15:0] A, B;
+  output [15:0] Z;
+  aritm u_aritm (A, B, Z);      // sotto-modulo: la gerarchia nasce dall'istanza
+endmodule
+
+// file aritm.v — sotto-modulo, sintetizzabile
+module aritm (A, B, Z);
+  input  [15:0] A, B;
+  output [15:0] Z;
+  assign Z = A + B;
+endmodule
+
+// file tb_alu.sv — TOP-LEVEL DELLA SIMULAZIONE (testbench): non sintetizzabile
+module tb_alu;
+  reg  [15:0] A, B;
+  wire [15:0] Z;
+  alu dut (A, B, Z);            // il circuito da provare
+  initial begin
+    A = 16'd3;  B = 16'd4;
+    #10 $display("Z = %d", Z);  // dopo 10 unità di tempo stampa 7
+  end
+endmodule
+```
+La gerarchia è tb_alu → alu → aritm. Per la sintesi si danno solo `alu.v` e `aritm.v`, per la simulazione tutti e tre i file.
 
 ![[lez007-verilog-p8-progettazione-gerarchica.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=8]]:*
@@ -80,6 +141,31 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 - **Definire sempre il container top-level** del circuito.
 - **Creare un testbench per ogni modulo o sotto-modulo** che deve essere verificato.
 
+**Esempio: perché evitare le inclusioni annidate** (🧩, con i moduli della lezione).
+
+Da evitare:
+```verilog
+// file myModule.v
+`include "b_op.v"            // myModule include il suo sotto-modulo
+module myModule (...);  ...  b_op u_bop (...);  ...  endmodule
+
+// file tb_myModule.sv
+`include "b_op.v"            // il testbench include b_op per provarlo da solo...
+`include "myModule.v"        // ...e myModule, che include di nuovo b_op.v
+module tb_myModule;  ...  endmodule
+```
+Il compilatore vede `module b_op` **due volte** e si ferma con un errore di definizione doppia. In più, guardando il testbench non si capisce che `b_op.v` entra due volte, e se un file del circuito includesse un file di sola simulazione la sintesi fallirebbe.
+
+Corretto:
+```verilog
+// b_op.v e myModule.v: nessun `include
+// tb_myModule.sv: l'unico punto che include i file
+`include "b_op.v"
+`include "myModule.v"
+module tb_myModule;  ...  endmodule
+```
+Istanziare non vuol dire includere: per scrivere `b_op u_bop (...)` dentro `myModule` basta che `b_op` venga compilato da qualche parte. In alternativa, nessun file contiene `` `include `` e lo **script** passa al tool la lista dei file. Per la sintesi la lista non comprende il testbench.
+
 🧩 **Esempio** (la demo di [[Lez007_Verilog01.pdf#page=59]], [[verilog-modulo-e-testbench]]): il file `design.sv` contiene il modulo `LU`, cioè il circuito; il file `testbench.sv` contiene il modulo `tb_LU`, che istanzia `LU` e ne pilota gli ingressi.
 
 > 🎯 Esame: come si organizza un progetto in file e container; perché la gerarchia non dipende dai file; differenza fra top-level del circuito e testbench; perché separare sintetizzabile e non sintetizzabile.
@@ -104,3 +190,4 @@ _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — verificato il numero di container (standard IEEE 1800)_
 _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
+_Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_

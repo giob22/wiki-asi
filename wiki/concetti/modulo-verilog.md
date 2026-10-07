@@ -68,6 +68,69 @@ Tutte le slide sul modulo usano lo stesso schema, che è il **blocco aritmetico 
 ![[lez007-verilog-p19-module-parametri.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=19]]: la freccia dai parametri al riquadro: «Can be used to change: the number of bits of signals, number of pipeline levels, selective use of a module item, etc. Can be changed when the module is used within the project hierarchy».*
 
+### Esempi: parametri
+> 🧩 Esempi miei; 📚 sintassi IEEE 1364-2001 (le slide non mostrano il codice dei parametri)
+
+**Dichiarare un parametro.** Un sommatore scritto una volta per un numero di bit qualsiasi:
+```verilog
+module sommatore (A, B, S);
+  parameter N = 16;              // valore di default: 16 bit
+  input  [N-1:0] A, B;           // la larghezza dipende da N
+  output [N-1:0] S;
+  assign S = A + B;
+endmodule
+```
+
+**Cambiarlo quando si istanzia il modulo** («can be changed when the module is used within the project hierarchy»):
+```verilog
+sommatore              u1 (a16, b16, s16);   // N di default: 16 bit
+sommatore #(.N(8))     u2 (a8,  b8,  s8);    // stesso modulo, 8 bit
+sommatore #(.N(32))    u3 (a32, b32, s32);   // stesso modulo, 32 bit
+```
+Il codice di `sommatore` è uno solo, ma la sintesi produce tre circuiti diversi. È il senso dell'appunto di p.18: il parametro non cambia il **codice**, ma cambia il **circuito**.
+
+**Stile Verilog-2001**, con il parametro nell'intestazione (equivalente):
+```verilog
+module sommatore #(parameter N = 16) (input [N-1:0] A, B, output [N-1:0] S);
+  assign S = A + B;
+endmodule
+```
+
+**Il parametro scende nella gerarchia:**
+```verilog
+module myModule (A, B, c, zero, invert, m, Z);
+  parameter W = 16;
+  input  signed [W-1:0] A, B;
+  ...
+  b_op #(.W(W)) u_bop (B, zero, invert, B1);   // anche b_op prende la larghezza W
+endmodule
+```
+
+### Esempio: task e funzioni
+> 🧩 Esempio mio; 📚 sintassi IEEE 1364. La slide: «usually non-synthesizable, used for simulation purposes» ([[Lez007_Verilog01.pdf#page=20]])
+
+```verilog
+module tb_sommatore;
+  reg  [7:0] A, B;
+  wire [7:0] S;
+  sommatore #(.N(8)) dut (A, B, S);
+
+  task prova (input [7:0] x, input [7:0] y);   // task: una sequenza di passi
+    begin
+      A = x;  B = y;
+      #10;                                      // aspetta 10 unità di tempo
+      if (S !== x + y) $display("ERRORE: %d + %d = %d", x, y, S);
+    end
+  endtask
+
+  initial begin
+    prova(8'd3, 8'd4);       // ogni chiamata applica un vettore di test e controlla
+    prova(8'd200, 8'd50);
+  end
+endmodule
+```
+Il task usa ritardi (`#10`) e stampe (`$display`): serve a scrivere il testbench in modo compatto, non a descrivere hardware. È il «non utilizzare per descrivere il circuito» degli appunti di p.20.
+
 ### I module item sono istruzioni concorrenti
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=18]]
 
@@ -112,6 +175,46 @@ Le regole della dichiarazione sono in [[tipi-di-dato-verilog]].
 
 🧩 **Perché la dichiarazione implicita è pericolosa:** un errore di battitura in un nome può creare un segnale nuovo invece di dare un errore. 📚 Lo standard crea implicitamente net a 1 bit solo in certi contesti, per esempio nelle connessioni delle porte. In altri casi un nome non dichiarato è un errore, come nella demo di [[Lez007_Verilog01.pdf#page=59]], dove `s` era scritto al posto di `sel` ([[verilog-modulo-e-testbench]]).
 
+**Esempi** (🧩; 📚 IEEE 1364):
+
+*Commenti e formato libero.* Le due versioni sono identiche per il compilatore:
+```verilog
+// commento su una riga
+/* commento
+   su più righe */
+assign y = a & b;              // versione leggibile
+assign    y=a
+     &b ;                      // stessa istruzione: spazi e a capo ignorati
+```
+
+*Case-sensitive.* Tre segnali diversi:
+```verilog
+wire dato, Dato, DATO;         // per Verilog sono tre fili distinti
+```
+
+*Dichiarazione implicita con i parametri di default* (net `wire`, 1 bit, unsigned). Succede nei collegamenti di un'istanza e nel lato sinistro di un `assign`:
+```verilog
+module esempio (A, B, Y);
+  input  [7:0] A, B;             // tipo omesso → wire (default): caso innocuo
+  output [7:0] Y;
+  wire   [7:0] somma;
+
+  assign soma = A + B;           // ERRORE DI BATTITURA: "soma" non esiste
+  assign Y = somma;
+endmodule
+```
+Nessun errore di compilazione, al più un avviso:
+1. Verilog crea `wire soma` a **1 bit**, e `A + B` viene troncato a 1 bit;
+2. `somma`, quella vera, resta senza driver e vale **Z**;
+3. quindi anche `Y` vale `zzzzzzzz`.
+
+*Come proteggersi:*
+```verilog
+`default_nettype none          // da qui in poi niente dichiarazioni implicite:
+                               // "soma" diventa un errore di compilazione
+```
+Con questa direttiva bisogna scrivere `wire` anche sulle porte.
+
 > 🎯 Esame: struttura di un modulo; differenza fra porte e segnali interni; a cosa servono i parametri; perché task e funzioni non si usano per descrivere il circuito; perché l'ordine dei module item non conta.
 
 ## Perché importa
@@ -132,3 +235,4 @@ Il modulo è l'unità della gerarchia: ogni blocco dello schema RTL diventa un m
 - [[Lez007_Verilog01.pdf#page=10]] – [[Lez007_Verilog01.pdf#page=22]], [[Lez007_Verilog01.pdf#page=37]]
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_

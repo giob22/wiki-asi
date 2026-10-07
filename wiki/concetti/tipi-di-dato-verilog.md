@@ -20,6 +20,14 @@ I **tipi di dato** si usano per le **porte I/O** e per i **segnali interni** ([[
   - **Z**: stato di **alta impedenza**.
 - I segnali di un circuito sono di solito **vettori**; per i vettori l'insieme dei valori vale **per ogni bit**.
 
+**Esempio dei 4 valori** (🧩; 📚 IEEE 1364):
+```verilog
+wire [3:0] v = 4'b10xz;            // un vettore: ogni bit ha il suo valore (1, 0, x, z)
+reg  q;                            // mai assegnato: in simulazione vale x
+wire [7:0] bus;
+assign bus = en ? dato : 8'bz;     // con en = 0 il filo è scollegato: tutti i bit a z
+```
+
 ✍️ Appunti di [[Lez007_Verilog01.pdf#page=24]] (da verificare): «il set di valori è quaternario ← non binario (come nel caso nominale) → per caratterizzare situazioni eccezionali».
 
 **Due famiglie di tipi** ([[Lez007_Verilog01.pdf#page=25]]):
@@ -40,6 +48,19 @@ I **tipi di dato** si usano per le **porte I/O** e per i **segnali interni** ([[
 - *A destra la differenza fra variabile e net. Alla variabile si assegna un valore, che resta memorizzato. La net è un filo: il suo valore è sempre quello del driver che la pilota.*
 
 🧩 **Driver:** è la «sorgente» che impone il valore su un filo, per esempio l'uscita di una porta logica. Scrivere `assign w = a & b;` vuol dire collegare il filo `w` all'uscita di una AND: non si sta scrivendo un valore in `w`, si sta dicendo **chi lo pilota** ([[module-items-verilog]]).
+
+**Esempio: variabile e net** (🧩):
+```verilog
+wire w;                       // net
+reg  r;                       // variabile
+
+assign w = a & b;             // OK: alla net si assegna un DRIVER (una AND)
+always @(posedge clk)
+  r <= a & b;                 // OK: alla variabile si assegna un VALORE, che resta memorizzato
+
+// assign r = a & b;          // ERRORE: un reg non si pilota con assign
+// always @(posedge clk) w <= a;  // ERRORE: a un wire non si assegna un valore
+```
 
 ## Spiegazione
 
@@ -72,6 +93,27 @@ Se in simulazione compare X o Z su un segnale, di solito è un registro non iniz
 
 🧩 **Perché i tipi a driver multipli non si usano in RTL:** `tri`, `wand`, `wor` descrivono fili pilotati da più sorgenti, come i bus a tre stati. Sono dettagli del livello elettrico; nel livello RTL ogni segnale ha un solo driver ([[livelli-di-astrazione]]).
 
+**Esempi dei tipi della tabella** (🧩; 📚 IEEE 1364):
+```verilog
+// solo simulazione (testbench)
+integer i;                     // intero con segno, per contatori e cicli
+real    t_ritardo = 2.5;       // numero reale
+time    t;                     // istante della simulazione
+initial begin
+  for (i = 0; i < 4; i = i + 1) #10;   // ciclo nel testbench
+  t = $time;                           // legge il tempo attuale (40)
+end
+
+// per i segnali RTL
+reg  [7:0] conteggio;          // variabile: registro o logica in un blocco procedurale
+wire [7:0] somma;              // net: filo pilotato da un assign o da un'istanza
+
+// MAI in RTL: livello elettrico
+supply0 gnd;                   // net fissa a 0 (massa)
+supply1 vdd;                   // net fissa a 1 (alimentazione)
+tri     linea_bus;             // net con più driver (bus a tre stati)
+```
+
 ### La dichiarazione di un segnale
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=30]] – [[Lez007_Verilog01.pdf#page=36]]
 
@@ -92,12 +134,49 @@ Se in simulazione compare X o Z su un segnale, di solito è un registro non iniz
 
 > 📚 Fonte esterna (standard IEEE 1364): nello standard la lettura di una porta `output` dentro il modulo è ammessa. 🧩 La regola della slide «reading forbidden» va presa come **buona pratica**: per riusare il valore di un'uscita conviene usare un segnale interno e assegnarlo all'uscita.
 
+**Esempi dei campi della dichiarazione** (🧩):
+```verilog
+// direction
+input  [7:0] dato_in;          // si legge, non si assegna
+output [7:0] dato_out;         // si assegna (buona pratica: non si legge)
+inout  [7:0] bus;              // si legge e si assegna: per pin bidirezionali
+
+// type: omesso = wire
+input  a;                      // equivale a: input wire a;
+output reg q;                  // uscita di tipo variabile (stile Verilog-2001)
+
+// arithmetic: stessi bit, significato diverso
+wire        [3:0] u = 4'b1111; // unsigned: vale 15
+wire signed [3:0] s = 4'b1111; // signed (complemento a 2): vale -1
+wire c1, c2;
+assign c1 = (u < 0);           // 0: 15 non è minore di 0
+assign c2 = (s < 0);           // 1: -1 è minore di 0
+```
+Calcolo: 1111 in complemento a 2 vale $-2^3 + 2^2 + 2^1 + 2^0 = -8 + 4 + 2 + 1 = -1$.
+
 **Il vettore** ([[Lez007_Verilog01.pdf#page=34]]):
 - MSB può essere **minore o maggiore** di LSB.
 - **Buona pratica:** LSB = 0 e MSB > 0, cioè `[N-1:0]`.
 - **Nota:** il bit con indice MSB è **sempre** il più significativo, qualunque siano i valori di MSB e LSB.
 
 🧩 **Esempio:** `wire [15:0] B1;` è un vettore di 16 bit, B1[15] il più significativo e B1[0] il meno significativo. Con `wire [0:15] X;` il più significativo sarebbe X[0]: è lecito ma va evitato, per non confondersi.
+
+**Esempi di nomi** (🧩, regole di [[Lez007_Verilog01.pdf#page=35]]):
+```verilog
+wire segnale_1, _interno, A1;  // validi
+// wire 1segnale;              // NON valido: inizia con un numero
+// wire $x;                    // NON valido: inizia con $
+// wire mio segnale;           // NON valido: contiene uno spazio
+wire Clk, clk;                 // validi ma DIVERSI (case-sensitive)
+```
+
+**Esempio di array** (🧩; le slide rimandano alle prossime lezioni):
+```verilog
+reg [7:0] mem [0:255];         // memoria: 256 parole (array range [0:255]) da 8 bit (vector range [7:0])
+wire [7:0] parola;
+assign parola = mem[3];        // legge la parola di indirizzo 3
+```
+Il **vector range** dice quanti bit ha un elemento, l'**array range** quanti elementi ci sono.
 
 ![[lez007-verilog-p34-vector-range.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=34]]: lo schema dei campi della dichiarazione, con le note sul vector range.*
@@ -165,3 +244,4 @@ Una dichiarazione Verilog fissa tre proprietà dell'hardware: quanti fili sono (
 - [[Lez007_Verilog01.pdf#page=23]] – [[Lez007_Verilog01.pdf#page=38]]
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_

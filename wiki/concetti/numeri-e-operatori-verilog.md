@@ -26,6 +26,20 @@ fonti_pdf: ["Lez007_Verilog01.pdf#page=48", "Lez007_Verilog01.pdf#page=49", "Lez
 
 ❓ 🧩 La seconda nota significa probabilmente che il numero di bit lo decide **size**, non il numero di cifre scritte: `8'h1` occupa 8 bit anche se ha una sola cifra.
 
+**Esempi di numeri** (🧩; i risultati sono i bit memorizzati):
+```verilog
+4'b1010        // 4 bit, binario:      1010         (= 10)
+8'd200         // 8 bit, decimale:     1100_1000    (= 200)
+8'hFF          // 8 bit, esadecimale:  1111_1111    (= 255)
+6'o17          // 6 bit, ottale:       001_111      (= 15: ogni cifra ottale vale 3 bit)
+8'h1           // 8 bit anche se c'è una sola cifra: 0000_0001
+-4'd3          // 4 bit, negativo:     1101         (complemento a 2 di 0011)
+16'b0000_1111_0000_1111   // l'underscore separa le cifre, non cambia il valore
+'hFF           // senza size: almeno 32 bit (📚), cioè 0000_00FF in esadecimale
+4'b10xz        // un bit può valere anche x (sconosciuto) o z (alta impedenza)
+```
+Calcoli: 200 = 128 + 64 + 8 → 1100_1000; 17 in ottale = 1·8 + 7 = 15 → 001_111; −3 su 4 bit: 0011 → 1100 (inverto) → 1101 (+1).
+
 **Operatori** ([[Lez007_Verilog01.pdf#page=50]]): unari (1 operando), binari (2) o ternari (3). Categorie:
 - **aritmetici:** `+ - * / ** %`;
 - **relazionali:** `> >= < <=`;
@@ -37,6 +51,25 @@ fonti_pdf: ["Lez007_Verilog01.pdf#page=48", "Lez007_Verilog01.pdf#page=49", "Lez
 - **concatenazione e replica:** creano un vettore;
 - **bit-select e part-select:** estraggono bit da un vettore;
 - **shift**.
+
+**Esempi di operatori aritmetici e relazionali** (🧩, con a = 8'd13 e b = 8'd4; gli altri operatori sono negli esempi delle Derivazioni):
+```verilog
+wire [7:0] a = 8'd13, b = 8'd4;
+wire [7:0] s1, s2, s3, s4, s5, s6;   // dichiarati: niente nomi impliciti
+wire       r1, r2, r3;
+
+assign s1 = a + b;    // 17
+assign s2 = a - b;    // 9
+assign s3 = a * b;    // 52
+assign s4 = a / b;    // 3   divisione intera: 13 / 4 = 3 con resto 1
+assign s5 = a % b;    // 1   resto della divisione
+assign s6 = b ** 2;   // 16  potenza: 4 alla seconda
+
+assign r1 = (a > b);  // 1'b1   13 > 4 è vero
+assign r2 = (a <= b); // 1'b0
+assign r3 = (a < 8'bx); // 1'bx  un operando con bit x rende il confronto sconosciuto
+```
+📚 In hardware `*`, `/`, `%` e `**` sono circuiti grandi. Molti programmi di sintesi accettano `/`, `%` e `**` solo con operandi costanti, per esempio la divisione per una potenza di 2, che è uno shift.
 
 ## Formule
 
@@ -135,6 +168,17 @@ $$
 | `{A, B}` | 1011 seguito da 0110 | `8'b1011_0110` |
 | `{2{A}}` | A due volte | `8'b1011_1011` |
 | `A[3:2]` | bit 3 = 1, bit 2 = 0 | `2'b10` |
+| `A[3]` | bit-select: il bit 3 | `1'b1` |
+| `A[1 +: 2]` | 2 bit a salire da 1 = A[2:1] | `2'b01` |
+| `~&A` | NAND di riduzione = NOT di `&A` | `1'b1` |
+| `~\|A` | NOR di riduzione = NOT di `\|A` | `1'b0` |
+| `~^A` | XNOR di riduzione = NOT di `^A` | `1'b0` |
+| `A ~^ B` | XNOR bit per bit = NOT di `A ^ B` = ~1101 | `4'b0010` |
+| `A \|\| 4'b0000` | A è vero, quindi l'OR logico è vero | `1'b1` |
+| `A != B` | 1011 diverso da 0110 | `1'b1` |
+| `4'b10x1 != 4'b10x1` | contiene X | `x` |
+| `4'b10x1 !== 4'b10x0` | differiscono nell'ultimo bit, anche contando X | `1` |
+| `{2{2'b10}, 1'b1}` | replica + concatenazione: 10, 10, 1 | `5'b10101` |
 | `4'b10x1 == 4'b10x1` | contiene X | `x` (sconosciuto) |
 | `4'b10x1 === 4'b10x1` | confronta anche X | `1` |
 
@@ -165,6 +209,25 @@ In hardware: `|A` è un OR di tutti i bit, cioè un **rivelatore di «diverso da
 ### L'operatore condizionale è un multiplexer
 🧩 `assign Z = m ? T : S;` è il multiplexer del blocco aritmetico ([[module-items-verilog]]): se m = 1 esce T, altrimenti S. Nella demo di [[Lez007_Verilog01.pdf#page=59]] lo stesso operatore azzera l'uscita: `assign Y = sel ? mulY : {(16){1'b0}};` ([[verilog-modulo-e-testbench]]). Qui la replica `{(16){1'b0}}` produce 16 bit a zero.
 
+### Bit-select e part-select in un modulo
+> 📄 Fonte: [[Lez007_Verilog01.pdf#page=56]], [[Lez007_Verilog01.pdf#page=57]] (codice delle slide, con la porta corretta in Z)
+
+```verilog
+module myModule (A, Z);
+  input  [15:0] A;
+  output Z;
+  assign Z = A[3];          // bit-select: il bit 3 di A
+endmodule
+
+module myModule2 (A, Z);
+  input  [15:0] A;
+  output [3:0] Z;
+  assign Z = A[15:12];      // part-select: i 4 bit più significativi
+  // assign Z = A[12 +: 4]; // stessa cosa: 4 bit a salire da 12
+  // assign Z = A[15 -: 4]; // stessa cosa: 4 bit a scendere da 15
+endmodule
+```
+
 ### Demo in aula
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=59]]
 
@@ -188,3 +251,4 @@ Gli operatori sono il modo in cui si scrive la logica combinatoria negli `assign
 - [[Lez007_Verilog01.pdf#page=48]] – [[Lez007_Verilog01.pdf#page=59]]
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
