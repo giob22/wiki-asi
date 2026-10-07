@@ -18,11 +18,11 @@ Un progetto Verilog/SystemVerilog è formato da:
 
 **Ogni file è una lista di blocchi** (***container***), ciascuno preceduto da eventuali direttive di compilazione e formato da un'interfaccia e da una descrizione.
 
-| Container | Linguaggio | Sintetizzabile? |
-|---|---|---|
-| **`module`** | Verilog | **può** esserlo |
-| **`program`** | SystemVerilog | **no** |
-| **`interface`** | SystemVerilog | **di solito sì** |
+| Container | Linguaggio | Sintetizzabile? | Esempio (🧩) |
+|---|---|---|---|
+| **`module`** [[Lez007_Verilog01.pdf#page=7]] | Verilog | **può** esserlo | `module somma (a, b, s); ... assign s = a + b; endmodule` → con a = 3, b = 4 l'hardware dà s = 7 |
+| **`program`** [[Lez007_Verilog01.pdf#page=7]] | SystemVerilog | **no** | `program test; initial $display("inizio"); endprogram` → stampa un messaggio in simulazione, non diventa hardware |
+| **`interface`** [[Lez007_Verilog01.pdf#page=7]] | SystemVerilog | **di solito sì** | `interface bus_dati; logic [7:0] dato; logic valido; endinterface` → 9 fili raggruppati sotto un solo nome |
 
 **Esempio dei tre container** (🧩; 📚 la sintassi di `program` e `interface` è SystemVerilog, che nel corso non si usa):
 ```verilog
@@ -191,3 +191,4 @@ _Aggiornato: 2026-10-07 — verificato il numero di container (standard IEEE 180
 _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
+_Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_

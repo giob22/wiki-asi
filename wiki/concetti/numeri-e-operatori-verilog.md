@@ -220,13 +220,13 @@ $$
 ~|A   // = NOT di |A = 0                               A è zero?       no
 ```
 
-| Operatore | Vale 1 quando… | Domanda a cui risponde |
-|---|---|---|
-| `&A` | **tutti** i bit sono 1 | «A è tutto a uno?» |
-| <code>&#124;A</code> | **almeno un** bit è 1 | «A è diverso da zero?» |
-| `~&A` | non tutti sono 1 | NOT di `&A` |
-| <code>~&#124;A</code> | **nessun** bit è 1 | «A è zero?» |
-| `^A` | il numero di 1 è **dispari** | la parità di A |
+| Operatore | Vale 1 quando… | Domanda a cui risponde | Esempio (🧩) |
+|---|---|---|---|
+| `&A` | **tutti** i bit sono 1 | «A è tutto a uno?» | `&4'b1111` = 1 · `&4'b1011` = 0 |
+| <code>&#124;A</code> | **almeno un** bit è 1 | «A è diverso da zero?» | <code>&#124;4'b0100</code> = 1 · <code>&#124;4'b0000</code> = 0 |
+| `~&A` | non tutti sono 1 | NOT di `&A` | `~&4'b1011` = 1 · `~&4'b1111` = 0 |
+| <code>~&#124;A</code> | **nessun** bit è 1 | «A è zero?» | <code>~&#124;4'b0000</code> = 1 · <code>~&#124;4'b0010</code> = 0 |
+| `^A` | il numero di 1 è **dispari** | la parità di A | `^4'b1011` = 1 (tre 1) · `^4'b1001` = 0 (due 1) |
 
 Usi tipici:
 - **flag di zero:** `assign z = ~|risultato;` vale 1 quando il risultato dell'ALU è zero, come il flag **zero** del microcontrollore della Lez002 ([[Lez002-TecnicheDiProgetto.pdf#page=7]]);
@@ -315,3 +315,4 @@ _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — corretto il carattere | nel codice delle tabelle_
 _Aggiornato: 2026-10-07 — tabella degli operatori con colonna di esempi; spiegazione di vettori booleani, riduzione e bitwise_
+_Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_

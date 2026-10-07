@@ -50,13 +50,13 @@ Tutte le slide sul modulo usano lo stesso schema, che è il **blocco aritmetico 
 
 ### Le parti del modulo, una per una
 
-| Parte | Cosa contiene | Nell'esempio | Fonte |
+| Parte | Cosa contiene | Nell'esempio | Esempio di codice |
 |---|---|---|---|
-| **lista delle porte** e **dichiarazione delle porte I/O** | i **segnali che collegano il modulo agli altri moduli**. La dichiarazione aggiunge i dettagli: **direzione**, **numero di bit**, **informazione aritmetica** (per esempio `signed`) | A, B, Z, zero, invert, c, m | [[Lez007_Verilog01.pdf#page=12]], [[Lez007_Verilog01.pdf#page=14]] |
-| **dichiarazione dei segnali interni** | i segnali **calcolati dentro il modulo**. **Nessuna direzione**; numero di bit e informazione aritmetica sì | B1, T, S | [[Lez007_Verilog01.pdf#page=15]] |
-| **module item** | la **circuiteria interna**: descrive la funzionalità dei blocchi interni e come sono collegati ai segnali | moltiplicatore, `b_op`, sommatore, MUX | [[Lez007_Verilog01.pdf#page=16]] – [[Lez007_Verilog01.pdf#page=17]] |
-| **parametri** | permettono di cambiare il **numero di bit** dei segnali, il **numero di livelli di pipeline**, l'**uso selettivo** di un module item, ecc. Si possono **cambiare quando il modulo viene usato** in un livello superiore della gerarchia | — | [[Lez007_Verilog01.pdf#page=19]] |
-| **task / funzioni / variabili** | **di solito non sintetizzabili**, si usano per la **simulazione** | — | [[Lez007_Verilog01.pdf#page=20]] |
+| **lista delle porte** e **dichiarazione delle porte I/O** [[Lez007_Verilog01.pdf#page=12]], [[Lez007_Verilog01.pdf#page=14]] | i **segnali che collegano il modulo agli altri moduli**. La dichiarazione aggiunge i dettagli: **direzione**, **numero di bit**, **informazione aritmetica** (per esempio `signed`) | A, B, Z, zero, invert, c, m | `module myModule (A,B,c,zero,invert,m,Z);` poi `input signed [15:0] A, B;` e `output [15:0] Z;` |
+| **dichiarazione dei segnali interni** [[Lez007_Verilog01.pdf#page=15]] | i segnali **calcolati dentro il modulo**. **Nessuna direzione**; numero di bit e informazione aritmetica sì | B1, T, S | `wire [15:0] B1;` · `wire signed [15:0] S, T;` |
+| **module item** [[Lez007_Verilog01.pdf#page=16]] – [[Lez007_Verilog01.pdf#page=17]] | la **circuiteria interna**: descrive la funzionalità dei blocchi interni e come sono collegati ai segnali | moltiplicatore, `b_op`, sommatore, MUX | `assign T = A * B;` (moltiplicatore) · `assign Z = m ? T : S;` (mux) |
+| **parametri** [[Lez007_Verilog01.pdf#page=19]] | permettono di cambiare il **numero di bit** dei segnali, il **numero di livelli di pipeline**, l'**uso selettivo** di un module item, ecc. Si possono **cambiare quando il modulo viene usato** in un livello superiore della gerarchia | — | `parameter N = 16;` e, nell'istanza, `sommatore #(.N(8)) u2 (a, b, s);` → 8 bit invece di 16 |
+| **task / funzioni / variabili** [[Lez007_Verilog01.pdf#page=20]] | **di solito non sintetizzabili**, si usano per la **simulazione** | — | `task prova(...); ... #10; $display(...); endtask` nel testbench (esempio completo più sotto) |
 
 ✍️ Appunti (da verificare):
 - [[Lez007_Verilog01.pdf#page=14]]: la dichiarazione delle porte è «ciò che si dichiara dei segnali in ingresso e uscita». Su `b_op`: «altro modulo visto come scatola».
@@ -236,3 +236,4 @@ Il modulo è l'unità della gerarchia: ogni blocco dello schema RTL diventa un m
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
+_Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_

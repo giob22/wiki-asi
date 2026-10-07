@@ -133,3 +133,6 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-07] esempi | tabella degli operatori Verilog con colonna di esempi
 - [[numeri-e-operatori-verilog]]: nella tabella degli operatori la colonna «Fonte» diventa «Esempio» (esempi numerici con A = 4'b1011, B = 4'b0110); il link alla slide è accanto a ogni categoria
 - sezione «Logici, di riduzione, bitwise» riscritta: vettori come booleani (falso = 0000), operatori di riduzione con usi (flag zero, contatore, parità), riduzione vs bitwise (1 porta a N ingressi vs N porte a 2), logico vs bitwise, precedenza
+
+## [2026-10-07] esempi | colonna di esempi nelle tabelle delle pagine Verilog
+- [[modulo-verilog]] (parti del modulo), [[tipi-di-dato-verilog]] (variabili/net, tabella dei tipi, campi della dichiarazione), [[module-items-verilog]] (5 item), [[struttura-progetto-verilog]] (container), [[numeri-e-operatori-verilog]] (riduzione): la colonna «Fonte» diventa «Esempio» con valori numerici; il link alla slide resta nella prima colonna

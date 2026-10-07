@@ -37,6 +37,7 @@ assign bus = en ? dato : 8'bz;     // con en = 0 il filo è scollegato: tutti i 
 | Cosa sono | **memorizzano valori**, come in un linguaggio di programmazione | **connessioni fisiche** fra nodi del circuito |
 | Memoria | sì: possono rappresentare **memorie**; la variabile **tiene lo stato** del registro/flip-flop | **non memorizzano** valori |
 | Cosa si assegna | **solo un valore** | **solo un driver**: un valore è vietato, serve un driver |
+| Esempio (🧩) | `reg q;` e `always @(posedge clk) q <= d;`: a ogni fronte q prende il valore di d e lo tiene (con d = 1 al fronte, q resta 1 anche se poi d torna a 0) | `wire w;` e `assign w = a & b;`: con a = 1, b = 1 w vale 1; appena b va a 0 anche w va a 0, perché segue sempre la sua AND |
 
 ✍️ Appunti di [[Lez007_Verilog01.pdf#page=25]] (da verificare):
 - le variabili «sono oggetti che caratterizzano memorie → non descrivono bene i nodi interni», «motivo per cui esistono le net»;
@@ -67,18 +68,18 @@ always @(posedge clk)
 ### La tabella dei tipi
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=26]] – [[Lez007_Verilog01.pdf#page=29]]
 
-| Tipo | Gruppo | Nota | Valore di default | Uso ([[Lez007_Verilog01.pdf#page=27]] – [[Lez007_Verilog01.pdf#page=29]]) |
-|---|---|---|---|---|
-| `integer` | variabile | simulazione | X | solo codice **non sintetizzabile** |
-| `real` | variabile | simulazione | 0 | solo codice non sintetizzabile |
-| `time` | variabile | simulazione | X | solo codice non sintetizzabile |
-| `realtime` | variabile | simulazione | 0 | solo codice non sintetizzabile |
-| **`reg`** | variabile | per i segnali; usabile **sia per memorie sia per logica combinatoria** | X | **usare solo questi per i segnali** |
-| **`wire`** | net | per i segnali, **driver singolo**; per **logica combinatoria** | Z | **usare solo questi per i segnali** |
-| `tri` | net | driver multipli | Z | **mai per l'RTL** |
-| `supply0`, `supply1` | net | net di alimentazione | Z | mai per l'RTL |
-| `tri0`, `tri1` | net | driver multipli con pull-down / pull-up | Z | mai per l'RTL |
-| `wand`, `wor`, `trior`, `triand` | net | driver multipli con priorità fra valori logici | Z | mai per l'RTL |
+| Tipo | Gruppo | Nota | Valore di default | Uso ([[Lez007_Verilog01.pdf#page=27]] – [[Lez007_Verilog01.pdf#page=29]]) | Esempio (🧩) |
+|---|---|---|---|---|---|
+| `integer` | variabile | simulazione | X | solo codice **non sintetizzabile** | `integer i;` contatore di un ciclo nel testbench: `for (i = 0; i < 4; i = i + 1)` |
+| `real` | variabile | simulazione | 0 | solo codice non sintetizzabile | `real r = 2.5;` un numero con la virgola |
+| `time` | variabile | simulazione | X | solo codice non sintetizzabile | `time t;` e `t = $time;` dopo `#40` → t = 40 |
+| `realtime` | variabile | simulazione | 0 | solo codice non sintetizzabile | `realtime rt = $realtime;` come time, ma con la virgola |
+| **`reg`** | variabile | per i segnali; usabile **sia per memorie sia per logica combinatoria** | X | **usare solo questi per i segnali** | `reg [7:0] conteggio;` un registro a 8 bit (vale x finché non viene assegnato) |
+| **`wire`** | net | per i segnali, **driver singolo**; per **logica combinatoria** | Z | **usare solo questi per i segnali** | `wire [7:0] somma;` e `assign somma = a + b;` (vale z se nessuno la pilota) |
+| `tri` | net | driver multipli | Z | **mai per l'RTL** | `tri bus;` una linea con più sorgenti, come un bus a tre stati |
+| `supply0`, `supply1` | net | net di alimentazione | Z | mai per l'RTL | `supply0 gnd;` vale sempre 0 · `supply1 vdd;` vale sempre 1 |
+| `tri0`, `tri1` | net | driver multipli con pull-down / pull-up | Z | mai per l'RTL | `tri1 linea;` se nessuno la pilota vale 1 invece di z |
+| `wand`, `wor`, `trior`, `triand` | net | driver multipli con priorità fra valori logici | Z | mai per l'RTL | `wand w;` con due driver a 1 e 0 → w = 1 AND 0 = 0 |
 
 ✍️ Appunti di [[Lez007_Verilog01.pdf#page=28]] (da verificare), sui tipi «mai per l'RTL»: «servono più a basso livello; noi ci fermiamo ad un livello di astrazione più alto».
 
@@ -121,14 +122,14 @@ tri     linea_bus;             // net con più driver (bus a tre stati)
 <direction> <type> <arithmetic> <vector range> <name> <array range>
 ```
 
-| Campo | Valori | Significato | Fonte |
+| Campo | Valori | Significato | Esempio (🧩) |
 |---|---|---|---|
-| **direction** | `input` / `output` / `inout` | `input`: **assegnamento vietato**. `output`: **lettura vietata**. `inout`: lettura e assegnamento permessi. **Solo per le porte I/O** | [[Lez007_Verilog01.pdf#page=31]] |
-| **type** | `reg` / `wire` / omesso | se omesso **equivale a `wire`** | [[Lez007_Verilog01.pdf#page=32]] |
-| **arithmetic** | `signed` / omesso | `signed`: **complemento a 2**; omesso: **unsigned** | [[Lez007_Verilog01.pdf#page=33]] |
-| **vector range** | `[MSB:LSB]` / omesso | omesso: **un solo bit**. Altrimenti un vettore, i cui bit sono indicizzati con interi da MSB a LSB | [[Lez007_Verilog01.pdf#page=34]] |
-| **name** | stringa | non può iniziare con `$` né con un numero; niente spazi; case-sensitive | [[Lez007_Verilog01.pdf#page=35]] |
-| **array range** | `[MSB:LSB]` / omesso | per le **memorie**; da evitare per i segnali semplici; «more in future lessons» | [[Lez007_Verilog01.pdf#page=36]] |
+| **direction** [[Lez007_Verilog01.pdf#page=31]] | `input` / `output` / `inout` | `input`: **assegnamento vietato**. `output`: **lettura vietata**. `inout`: lettura e assegnamento permessi. **Solo per le porte I/O** | `input [7:0] a;` si legge e basta · `output [7:0] y;` si assegna · `inout [7:0] bus;` pin bidirezionale |
+| **type** [[Lez007_Verilog01.pdf#page=32]] | `reg` / `wire` / omesso | se omesso **equivale a `wire`** | `input a;` = `input wire a;` · `output reg q;` uscita di tipo variabile |
+| **arithmetic** [[Lez007_Verilog01.pdf#page=33]] | `signed` / omesso | `signed`: **complemento a 2**; omesso: **unsigned** | gli stessi bit `4'b1111`: `wire [3:0] u` vale 15, `wire signed [3:0] s` vale −1 (= −8+4+2+1) |
+| **vector range** [[Lez007_Verilog01.pdf#page=34]] | `[MSB:LSB]` / omesso | omesso: **un solo bit**. Altrimenti un vettore, i cui bit sono indicizzati con interi da MSB a LSB | `wire c;` 1 bit · `wire [7:0] d;` 8 bit, d[7] il più significativo · con d = 8'b1000_0001, d[7] = 1 e d[0] = 1 |
+| **name** [[Lez007_Verilog01.pdf#page=35]] | stringa | non può iniziare con `$` né con un numero; niente spazi; case-sensitive | validi: `segnale_1`, `_x`, `A1` · non validi: `1segnale`, `$x`, `mio segnale` · `clk` e `Clk` sono due segnali diversi |
+| **array range** [[Lez007_Verilog01.pdf#page=36]] | `[MSB:LSB]` / omesso | per le **memorie**; da evitare per i segnali semplici; «more in future lessons» | `reg [7:0] mem [0:255];` 256 parole da 8 bit = 2048 bit · `mem[3]` è la parola di indirizzo 3 |
 
 ✍️ Appunti di [[Lez007_Verilog01.pdf#page=36]] (da verificare): `signed` → «complemento a 2»; omesso → «numero naturale».
 
@@ -245,3 +246,4 @@ Una dichiarazione Verilog fissa tre proprietà dell'hardware: quanti fili sono (
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
+_Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_

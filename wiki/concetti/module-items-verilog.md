@@ -13,13 +13,13 @@ fonti_pdf: ["Lez007_Verilog01.pdf#page=39", "Lez007_Verilog01.pdf#page=40", "Lez
 
 I **module item** sono le istruzioni che descrivono la **funzionalità** del circuito dentro un modulo ([[modulo-verilog]]). Ne esistono vari tipi. **Alcuni non si usano mai per la sintesi** e non vengono mostrati nel corso.
 
-| Tipo di item | Nota ([[Lez007_Verilog01.pdf#page=40]]) | Dettaglio | Fonte |
+| Tipo di item | Nota ([[Lez007_Verilog01.pdf#page=40]]) | Dettaglio | Esempio (🧩, con a = 1, b = 0) |
 |---|---|---|---|
-| **Continuous assign** | assegna un **driver** a una **net** | **va sempre preferito**. Descrive la funzionalità del circuito che pilota un nodo. **Solo per logica combinatoria** | [[Lez007_Verilog01.pdf#page=41]] |
-| **Module instance** | aggiunge un **sotto-modulo** alla gerarchia | il sotto-circuito `b_op` si può definire in un altro file come modulo e usare nel modulo corrente come **istanza** | [[Lez007_Verilog01.pdf#page=42]] |
-| **Procedural description** | l'**unico item usabile per i registri**; permette l'**assegnamento di valori alle variabili** | descrive una **sequenza di eventi**. A volte semplifica la descrizione della logica combinatoria. Si usa anche nel **testbench** per pilotare la simulazione | [[Lez007_Verilog01.pdf#page=43]] |
-| **Gate and UDP instance** | **raramente** usato per la sintesi | come un'istanza di modulo, ma con **oggetti definiti dal linguaggio** | [[Lez007_Verilog01.pdf#page=44]] |
-| **Generate constructs** | generazione di codice **parametrica** | progetto di architetture flessibili; «more in future lessons» | [[Lez007_Verilog01.pdf#page=45]] |
+| **Continuous assign** [[Lez007_Verilog01.pdf#page=41]] | assegna un **driver** a una **net** | **va sempre preferito**. Descrive la funzionalità del circuito che pilota un nodo. **Solo per logica combinatoria** | `assign y = a & b;` → y = 1 & 0 = 0; se b passa a 1, y diventa subito 1 |
+| **Module instance** [[Lez007_Verilog01.pdf#page=42]] | aggiunge un **sotto-modulo** alla gerarchia | il sotto-circuito `b_op` si può definire in un altro file come modulo e usare nel modulo corrente come **istanza** | `and2 u_and (a, b, y);` → una copia del modulo and2, y = 0 |
+| **Procedural description** [[Lez007_Verilog01.pdf#page=43]] | l'**unico item usabile per i registri**; permette l'**assegnamento di valori alle variabili** | descrive una **sequenza di eventi**. A volte semplifica la descrizione della logica combinatoria. Si usa anche nel **testbench** per pilotare la simulazione | `always @(posedge clk) q <= a & b;` → al fronte q prende 0 e lo tiene fino al fronte successivo |
+| **Gate and UDP instance** [[Lez007_Verilog01.pdf#page=44]] | **raramente** usato per la sintesi | come un'istanza di modulo, ma con **oggetti definiti dal linguaggio** | `and g1 (y, a, b);` → porta AND predefinita, y = 0 |
+| **Generate constructs** [[Lez007_Verilog01.pdf#page=45]] | generazione di codice **parametrica** | progetto di architetture flessibili; «more in future lessons» | con N = 4, un `for` dentro `generate` crea 4 AND: A = 1011 e B = 0110 danno y = 0010 |
 
 I tipi di item mostrati nel corso sono quindi **5**. ✍️ È probabilmente questo il «5 tipi» annotato per errore come «5 tipi di container» a [[Lez007_Verilog01.pdf#page=8]] ([[struttura-progetto-verilog]]).
 
@@ -262,3 +262,4 @@ _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
 _Aggiornato: 2026-10-07 — chiarito il dubbio sulla descrizione procedurale (p.40) con 4 esempi_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
+_Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
