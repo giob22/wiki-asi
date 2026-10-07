@@ -17,7 +17,7 @@ Corso della LM in Ingegneria Informatica, UNINA.
 4. porte logiche CMOS: ritardo e dimensionamento ([[Lez004-Richiami CMOS.pdf#page=4]]);
 5. cammini di porte: electrical & logical effort ([[Lez005-effort.pdf#page=2]]);
 6. elementi di memoria: latch e registri ([[Lez006-latch-registri.pdf#page=7]]).
-7. linguaggio di descrizione dell'hardware: Verilog ([[Lez007_Verilog01.pdf#page=3]]).
+7. linguaggio di descrizione dell'hardware: Verilog ([[Lez007_Verilog01.pdf#page=3]]), con descrizione procedurale e modello di esecuzione ([[Lez007_Verilog02.pdf#page=11]]).
 
 Elenco lezioni e percorso di lettura → [[lezioni]]
 
@@ -40,7 +40,7 @@ Elenco lezioni e percorso di lettura → [[lezioni]]
 | Porte complesse e aritmetica               | [[porte-cmos-complesse]], [[full-adder]], [[sintesi-dimensionamento-porte-cmos]]                                            | completo per la fonte          |
 | Electrical & logical effort                | [[electrical-effort]], [[logical-effort]], [[ritardo-su-un-cammino]], [[effort-complessivo]], [[dimensionamento-ottimo]], [[cammini-con-diramazioni]], [[addizionatore-ripple-carry]], [[logical-effort-cammini]] | completo per la fonte (slide + appunti) |
 | Latch e registri                           | [[latch-e-flip-flop]], [[bistabile-e-metastabilita]], [[latch-statico]], [[flip-flop-master-slave]], [[parametri-di-timing-flip-flop]], [[reset-sincrono-e-asincrono]], [[caricamento-condizionale]], [[clock-overlap]], [[latch-sram]], [[latch-sris]], [[registro-sense-amplifier]], [[latch-impulsati]] | completo per la fonte (slide + appunti) |
-| Verilog                                    | [[verilog]], [[struttura-progetto-verilog]], [[modulo-verilog]], [[tipi-di-dato-verilog]], [[module-items-verilog]], [[numeri-e-operatori-verilog]], [[eda-playground]], [[verilog-modulo-e-testbench]] | parte 1: sintassi di base; descrizione procedurale e generate nelle prossime lezioni |
+| Verilog                                    | [[verilog]], [[struttura-progetto-verilog]], [[modulo-verilog]], [[tipi-di-dato-verilog]], [[module-items-verilog]], [[numeri-e-operatori-verilog]], [[eda-playground]], [[verilog-modulo-e-testbench]], [[direttive-di-compilazione-verilog]], [[descrizione-procedurale-verilog]], [[assegnamento-bloccante-e-non-bloccante]], [[modello-di-esecuzione-verilog]], [[system-task-verilog]], [[verilog-simulazione-e-assegnamenti]] | parti 1–2: sintassi, procedure, assegnamenti, modello di esecuzione; generate e array nelle prossime lezioni |
 
 Filo logico:
 - **Lez001 e Lez002, il contesto.** Un chip VLSI contiene milioni o miliardi di transistori grazie alla riduzione dei nodi tecnologici ([[storia-e-legge-di-moore]]). Il suo costo è $C_F/N + C_V$, con il costo di processo che cresce rapidamente con l'area per effetto della resa ([[costi-dei-circuiti-integrati]], [[resa-di-fabbricazione]]); per questo la tecnica di implementazione si sceglie in base al volume ([[tecniche-di-implementazione]]). Un ASIC a celle standard si progetta scendendo per livelli di astrazione, dall'RTL in HDL alla netlist e al layout ([[livelli-di-astrazione]], [[flusso-di-progetto-semicustom]]), con floorplanning, piazzamento e routing ([[floorplanning]], [[piazzamento-celle-standard]], [[channel-routing-left-edge]], [[maze-routing]]). I parassiti dei fili impongono iterazioni fino alla chiusura del timing.
@@ -49,12 +49,13 @@ Filo logico:
 - **Lez005, i cammini.** Fattorizza il ritardo come $t_p = t_{p0}\,g\,h$: $t_{p0} = FO4/4$ dipende dalla tecnologia ([[electrical-effort]]), il logical effort $g$ dalla funzione logica ([[logical-effort]]), $h$ dal carico e dal dimensionamento. Su un cammino i prodotti $G$, $H$, $F$ non dipendono dal sizing ([[effort-complessivo]]), e il ritardo minimo si ottiene con stadi di effort uguale $F^{1/N}$ ([[dimensionamento-ottimo]]). Applicazione: la cella di riporto dell'[[addizionatore-ripple-carry]].
 - **Lez006, la memoria.** Latch (livello) e flip-flop (fronte) costruiti su un bistabile ([[bistabile-e-metastabilita]]); il master-slave con i parametri $t_s$, $t_h$, $t_q$ che si sommano al ritardo della logica ($T_{clk} \ge t_q + t_{logica} + t_s$, [[parametri-di-timing-flip-flop]]); le architetture avanzate (SRAM, SRIS, sense-amplifier, latch impulsati) che riducono setup, carico sul clock e overlap.
 - **Lez007, il linguaggio.** L'RTL si scrive in [[verilog]]: un progetto è fatto di file con container `module` ([[struttura-progetto-verilog]]). Un modulo dichiara porte e segnali interni ([[tipi-di-dato-verilog]]: `wire` per le connessioni, `reg` per ciò che memorizza) e descrive la circuiteria con item concorrenti ([[module-items-verilog]]). L'esempio è il blocco aritmetico della Lez002.
+- **Verilog parte 2, la simulazione.** I registri si descrivono con `always @(posedge clk)` e l'assegnamento **non bloccante** ([[assegnamento-bloccante-e-non-bloccante]]): il [[modello-di-esecuzione-verilog]] a code fa campionare tutti i registri sullo stesso fronte, come i flip-flop reali della Lez006. I testbench usano `initial`, ritardi `#` con `` `timescale `` e le stampe `$display`/`$strobe`/`$monitor` ([[system-task-verilog]]).
 
 ## Argomenti mancanti / da ingerire
 
 - Programma ufficiale del corso — TODO (le slide non lo riportano)
 - Materiale delle esercitazioni al calcolatore (CAD, HDL) — TODO; fa parte dell'esame ([[Lez001-introduzione.pdf#page=4]]). La Lez007 introduce Verilog e la simulazione su [[eda-playground]]
-- Verilog: descrizione procedurale (registri), generate, array/memorie — annunciati ([[Lez007_Verilog01.pdf#page=36]], [[Lez007_Verilog01.pdf#page=45]])
+- Verilog: generate, array/memorie, istruzioni di controllo di flusso (if, case, cicli), fork/join — annunciati ([[Lez007_Verilog01.pdf#page=36]], [[Lez007_Verilog01.pdf#page=45]], [[Lez007_Verilog02.pdf#page=16]]); la descrizione procedurale è trattata nella parte 2
 - Potenza dinamica delle porte CMOS — TODO (non ancora trattata)
 - Architetture di addizionatori più veloci del ripple-carry — annunciate ([[Lez005-effort.pdf#page=27]])
 - Clock skew nei sistemi sequenziali e clock gating per la potenza — annunciati ([[Lez006-latch-registri.pdf#page=25]])
@@ -63,10 +64,11 @@ La modellazione dei ritardi nei tool di timing, con la pendenza dell'ingresso ([
 
 ## Fonti ingerite
 
-8 — [[introduzione-al-corso]], [[tecniche-di-progetto-vlsi]], [[caratteristiche-modelli-mos]], [[richiami-logiche-cmos]], [[electrical-logical-effort]], [[appunti-lezione-5]] (appunti a mano), [[latch-e-registri]], [[verilog-parte-1]]
+9 — [[introduzione-al-corso]], [[tecniche-di-progetto-vlsi]], [[caratteristiche-modelli-mos]], [[richiami-logiche-cmos]], [[electrical-logical-effort]], [[appunti-lezione-5]] (appunti a mano), [[latch-e-registri]], [[verilog-parte-1]], [[verilog-parte-2]]
 
 _Aggiornato: 2026-09-24 — ingest Lez004-Richiami CMOS.pdf_
 _Aggiornato: 2026-09-28 — ingest Lez005-effort.pdf + appunti a mano lezione 5_
 _Aggiornato: 2026-10-01 — ingest Lez006-latch-registri.pdf_
 _Aggiornato: 2026-10-02 — ingest Lez001-introduzione.pdf e Lez002-TecnicheDiProgetto.pdf: informazioni sul corso, temi principali_
 _Aggiornato: 2026-10-06 — ingest Lez007_Verilog01.pdf: tema 7 (Verilog), area, filo logico_
+_Aggiornato: 2026-10-07 — ingest Lez007_Verilog02.pdf_

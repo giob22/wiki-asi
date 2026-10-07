@@ -136,3 +136,16 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 
 ## [2026-10-07] esempi | colonna di esempi nelle tabelle delle pagine Verilog
 - [[modulo-verilog]] (parti del modulo), [[tipi-di-dato-verilog]] (variabili/net, tabella dei tipi, campi della dichiarazione), [[module-items-verilog]] (5 item), [[struttura-progetto-verilog]] (container), [[numeri-e-operatori-verilog]] (riduzione): la colonna «Fonte» diventa «Esempio» con valori numerici; il link alla slide resta nella prima colonna
+
+## [2026-10-07] ingest | Verilog — parte 2 (Lez007_Verilog02.pdf) | pagine coperte: 1-40
+- fonte: [[verilog-parte-2]] (in lezioni.md è la Lezione 8)
+- concetti creati (5): [[direttive-di-compilazione-verilog]], [[descrizione-procedurale-verilog]], [[assegnamento-bloccante-e-non-bloccante]], [[modello-di-esecuzione-verilog]], [[system-task-verilog]]
+- aggiornati: [[module-items-verilog]] (regole dell'istanza, posizionale vs per nome; esempi procedurali con <= come da p.40), [[struttura-progetto-verilog]], [[modulo-verilog]], [[tipi-di-dato-verilog]], [[verilog]], [[eda-playground]] (simulatore Xcelium)
+- esercizi (1): [[verilog-simulazione-e-assegnamenti]] (7 casi)
+- tabelle con colonna di esempi e link alla slide nella prima colonna, come nelle pagine della parte 1
+- derivazioni: arrotondamento di #10.1234 con `timescale 1ns/1ps (10.123 ns, fine a 40123 ps), regola dei fronti, registro a scorrimento con = e <= (tabella dei fronti), traccia delle code per <=, output di p.39 passo per passo, race di p.40, conversioni dei formati %h/%o/%b
+- incongruenza segnalata: p.19 usa = per un circuito combinatorio, p.40 chiede <= per ogni circuito
+- refusi: «treaded» (p.17), «mantains» (p.29), Z assente dalla lista delle porte (pp. 4–5)
+- figure: 28 asset `lez007b-verilog-pN-*`, 3 figure 🧩 (`genera_figure_verilog2.py`)
+- lezioni.md: Lezione 8 (7 passi) + 40 argomenti; overview: tema 7 ampliato, area Verilog, filo logico
+- revisione di copertura totale: tutte le 40 pagine citate

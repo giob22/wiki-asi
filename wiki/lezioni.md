@@ -586,6 +586,66 @@ Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Arit
 58. Operatori di shift → [[numeri-e-operatori-verilog]] ([[Lez007_Verilog01.pdf#page=58]])
 59. Shift + foto della demo su EDA Playground (modulo LU e testbench) → [[numeri-e-operatori-verilog]], [[verilog-modulo-e-testbench]], [[eda-playground]] ([[Lez007_Verilog01.pdf#page=59]])
 
+## Lezione 8 — Verilog (parte 2)
+**PDF:** [[Lez007_Verilog02.pdf]] (pp. 1–40) · **Fonte:** [[verilog-parte-2]]
+
+> Le slide non sono numerate: si usa il numero di pagina del PDF. Non ci sono appunti a mano; la p.39 contiene l'output di una simulazione.
+
+### Percorso di lettura (file in ordine)
+
+1. [[module-items-verilog]] § regole dell'istanza — pp. 2–5
+2. [[direttive-di-compilazione-verilog]] — pp. 6–10
+3. [[descrizione-procedurale-verilog]] — pp. 11–18
+4. [[assegnamento-bloccante-e-non-bloccante]] — pp. 19–25, 40
+5. [[modello-di-esecuzione-verilog]] — pp. 26–33, 40
+6. [[system-task-verilog]] — pp. 34–39
+7. [[verilog-simulazione-e-assegnamenti]] — esercizi: istanze, timescale, fronti, registro a scorrimento, output dei system task, race
+
+Prerequisito: Lezione 7 (Verilog parte 1). Collegamento con la Lez006: i registri descritti con `always @(posedge clk)` e `<=` sono i flip-flop di [[latch-e-flip-flop]].
+
+### Argomenti in ordine di PDF
+
+1. Titolo: Verilog (parte 2) → [[verilog-parte-2]] ([[Lez007_Verilog02.pdf#page=1]])
+2. Module items; l'istanza crea la gerarchia → [[module-items-verilog]] ([[Lez007_Verilog02.pdf#page=2]])
+3. Istanza: sintassi, nome del modulo e dell'istanza, posizionale vs per nome → [[module-items-verilog]] ([[Lez007_Verilog02.pdf#page=3]])
+4. Connessione posizionale: l'ordine della dichiarazione (b_op) → [[module-items-verilog]], [[verilog-simulazione-e-assegnamenti]] ([[Lez007_Verilog02.pdf#page=4]])
+5. Connessione per nome, più affidabile → [[module-items-verilog]] ([[Lez007_Verilog02.pdf#page=5]])
+6. Direttive di compilazione: accento grave, portata, elenco → [[direttive-di-compilazione-verilog]] ([[Lez007_Verilog02.pdf#page=6]])
+7. `include e `timescale per le simulazioni → [[direttive-di-compilazione-verilog]] ([[Lez007_Verilog02.pdf#page=7]])
+8. `include → [[direttive-di-compilazione-verilog]] ([[Lez007_Verilog02.pdf#page=8]])
+9. `timescale: unità e precisione → [[direttive-di-compilazione-verilog]] ([[Lez007_Verilog02.pdf#page=9]])
+10. `timescale: valori ammessi → [[direttive-di-compilazione-verilog]] ([[Lez007_Verilog02.pdf#page=10]])
+11. Descrizione procedurale: simile e diversa dalle procedure dei linguaggi → [[descrizione-procedurale-verilog]] ([[Lez007_Verilog02.pdf#page=11]])
+12. Tipi di procedura: initial, always, always @ → [[descrizione-procedurale-verilog]] ([[Lez007_Verilog02.pdf#page=12]])
+13. Lista degli eventi: or, virgola, posedge, negedge → [[descrizione-procedurale-verilog]] ([[Lez007_Verilog02.pdf#page=13]])
+14. Quando scatta un evento; tabella dei fronti 0/1/x/z → [[descrizione-procedurale-verilog]], [[verilog-simulazione-e-assegnamenti]] ([[Lez007_Verilog02.pdf#page=14]])
+15. always @ per logica combinatoria e sequenziale → [[descrizione-procedurale-verilog]] ([[Lez007_Verilog02.pdf#page=15]])
+16. Tipi di istruzioni → [[descrizione-procedurale-verilog]], [[system-task-verilog]] ([[Lez007_Verilog02.pdf#page=16]])
+17. Controllo del tempo: ritardo # → [[descrizione-procedurale-verilog]] ([[Lez007_Verilog02.pdf#page=17]])
+18. Controllo del tempo: evento @ → [[descrizione-procedurale-verilog]] ([[Lez007_Verilog02.pdf#page=18]])
+19. Assegnamento di valore: bloccante e non bloccante → [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=19]])
+20. Bloccante: aggiornamento immediato, non adatto ai circuiti → [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=20]])
+21. Bloccante: registro a scorrimento → [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=21]])
+22. Bloccante: forme d'onda → [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=22]])
+23. Bloccante in procedure diverse: ordine sconosciuto → [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=23]])
+24. Bloccante: serve programmare la valutazione degli eventi → [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=24]])
+25. Non bloccante → [[assegnamento-bloccante-e-non-bloccante]], [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=25]])
+26. Modello di esecuzione: update event, evaluation event, processi → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=26]])
+27. Code di eventi e tempo di simulazione → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=27]])
+28. Coda attiva e coda inattiva → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=28]])
+29. Coda degli eventi non bloccanti → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=29]])
+30. Coda degli eventi monitor → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=30]])
+31. Il controllo del tempo crea nuove code → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=31]])
+32. La coda inattiva riempie quella attiva → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=32]])
+33. Non bloccanti, poi monitor, poi tempo successivo → [[modello-di-esecuzione-verilog]] ([[Lez007_Verilog02.pdf#page=33]])
+34. System task di stampa → [[system-task-verilog]] ([[Lez007_Verilog02.pdf#page=34]])
+35. Specifiche di formato; esempio → [[system-task-verilog]] ([[Lez007_Verilog02.pdf#page=35]])
+36. Tabella dei formati → [[system-task-verilog]] ([[Lez007_Verilog02.pdf#page=36]])
+37. Caratteri speciali → [[system-task-verilog]] ([[Lez007_Verilog02.pdf#page=37]])
+38. $display, $write, $strobe, $monitor a confronto → [[system-task-verilog]] ([[Lez007_Verilog02.pdf#page=38]])
+39. Esempio con output del simulatore → [[system-task-verilog]], [[verilog-simulazione-e-assegnamenti]] ([[Lez007_Verilog02.pdf#page=39]])
+40. Race condition e buone pratiche → [[modello-di-esecuzione-verilog]], [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=40]])
+
 _Aggiornato: 2026-09-24 — aggiunta Lezione 3 (Lez003-MOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-24 — aggiunta Lezione 4 (Lez004-Richiami CMOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-28 — aggiunta Lezione 5 (Lez005-effort.pdf + appunti a mano) con percorso di lettura_
@@ -595,3 +655,4 @@ _Aggiornato: 2026-10-03 — Lezione 2: aggiunto il passo 14 (esempio guidato)_
 _Aggiornato: 2026-10-06 — aggiunta Lezione 7 (Lez007_Verilog01.pdf) con percorso di lettura_
 _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
+_Aggiornato: 2026-10-07 — aggiunta Lezione 8 (Lez007_Verilog02.pdf) con percorso di lettura_

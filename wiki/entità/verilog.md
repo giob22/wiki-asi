@@ -75,6 +75,7 @@ typedef enum {IDLE, RUN, STOP} stato_t;   // un tipo definito una volta per tutt
 - È il linguaggio per scrivere il livello RTL e i testbench delle esercitazioni ([[Lez001-introduzione.pdf#page=4]]).
 - Le prime pagine: [[struttura-progetto-verilog]] → [[modulo-verilog]] → [[tipi-di-dato-verilog]] → [[module-items-verilog]] → [[numeri-e-operatori-verilog]].
 - Simulazione online: [[eda-playground]].
+- Parte 2 ([[verilog-parte-2]]): [[direttive-di-compilazione-verilog]] → [[descrizione-procedurale-verilog]] → [[assegnamento-bloccante-e-non-bloccante]] → [[modello-di-esecuzione-verilog]] → [[system-task-verilog]].
 
 ## Link ai concetti correlati
 
@@ -87,3 +88,4 @@ typedef enum {IDLE, RUN, STOP} stato_t;   // un tipo definito una volta per tutt
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
+_Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_

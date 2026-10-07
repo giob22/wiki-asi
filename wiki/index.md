@@ -88,6 +88,13 @@
 - [[module-items-verilog]] — continuous assign, istanze, descrizione procedurale, generate (alta)
 - [[numeri-e-operatori-verilog]] — `-8'h1a`, operatori logici/riduzione/bitwise, ==/===, part-select, shift (alta)
 
+**Verilog, parte 2** (Lez007_Verilog02)
+- [[direttive-di-compilazione-verilog]] — `include, `timescale (unità/precisione), elenco delle direttive (media)
+- [[descrizione-procedurale-verilog]] — initial, always, always @, lista eventi, fronti 0/1/x/z, ritardo # ed evento @ (alta)
+- [[assegnamento-bloccante-e-non-bloccante]] — = contro <=, registro a scorrimento, buone pratiche (alta)
+- [[modello-di-esecuzione-verilog]] — eventi, processi, 4 code, race condition (alta)
+- [[system-task-verilog]] — $display, $write, $strobe, $monitor, formati (media)
+
 ## Entità
 - [[fpga]] — dispositivo: logica programmabile; costi fissi bassi, prestazioni ridotte
 - [[asic-full-custom]] — architettura: ASIC, ASSP, progetto full-custom
@@ -112,6 +119,7 @@
 - [[appunti-lezione-5]] — lezione5_appunti_a_mano.pdf, pp. 1–2 (appunti a mano)
 - [[latch-e-registri]] — Lez006-latch-registri.pdf, pp. 1–44 (slide + appunti a mano pp. 2–6)
 - [[verilog-parte-1]] — Lez007_Verilog01.pdf, pp. 1–59 (slide + appunti a mano pp. 2, 13 e annotazioni; foto della demo p.59)
+- [[verilog-parte-2]] — Lez007_Verilog02.pdf, pp. 1–40 (slide; output di simulazione p.39)
 
 ## Esercizi
 - [[rapporto-id0-ioff]] — $S$, $I_{D0}/I_{OFF}$, $I_{OFF}$ (bassa)
@@ -119,6 +127,7 @@
 - [[ritardo-switch-level]] — $R_N$, $C_{go}$, $t_p$, FO4, catena a due stadi (bassa)
 - [[sintesi-dimensionamento-porte-cmos]] — sintesi AOI/OAI, dimensionamento sul cammino peggiore, celle del full-adder (media)
 - [[verilog-modulo-e-testbench]] — dichiarazioni da uno schema, demo LU + testbench con errori, -8'h1a, stringhe (bassa)
+- [[verilog-simulazione-e-assegnamenti]] — istanze, timescale, fronti, = vs <=, output dei system task, race (media)
 - [[logical-effort-cammini]] — ritardo di cammini, $G/H/F$, dimensionamento ottimo, ripple-carry, fili (media)
 
 ## Esame
@@ -135,7 +144,9 @@ Figure Lez001/Lez002: 24 slide (`lez001-intro-pN-*.png`) e 40 slide (`lez002-pro
 Grafici Lez001 — script `genera_grafici_intro.py`: resa e costo di processo in funzione dell'area, costo per chip in funzione del volume. Schema `genera_fabbricazione_cmos.py`: le fasi del processo CMOS in sezione.
 Figure Lez002 (🧩) — script `genera_figure_progetto.py`: il riporto registrato a ogni livello di astrazione, porte logiche (simboli e funzioni), layout schematico della cella NAND2 1x e 2x, una cella e tre istanze, RTL con forme d'onda, schema a porte con netlist, floorplan, placement e routing, chiusura del timing (ritardo di U4), le quattro tecniche (`figura-progetto-*.svg`).
 Figure Lez007: 15 slide e la foto della demo (`lez007-verilog-pN-*.png`). Figure 🧩 — script `genera_figure_verilog.py`: modulo e schema, valori e tipi, numeri, operatori (`figura-verilog-*.svg`).
+Figure Lez007_Verilog02: 28 slide (`lez007b-verilog-pN-*.png`). Figure 🧩 — script `genera_figure_verilog2.py`: registro a scorrimento bloccante vs non bloccante, code del modello di esecuzione, display/strobe/monitor (`figura-verilog2-*.svg`).
 Animazioni interattive (🧩) in `output/`: `animazione-fabbricazione-cmos.html` (dal wafer all'invertitore) e `animazione-dal-codice-al-chip.html` (flusso cell-based fase per fase e confronto delle quattro tecniche); online come artifact, link nelle pagine [[fabbricazione-cmos]] e [[esempio-guidato-dal-codice-al-chip]].
 _Aggiornato: 2026-10-03 — esempio guidato della Lez002 e animazione «Dal codice al chip»_
 _Aggiornato: 2026-10-03 — figure della Lez002 (genera_figure_progetto.py)_
 _Aggiornato: 2026-10-06 — ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — ingest Lez007_Verilog02.pdf_

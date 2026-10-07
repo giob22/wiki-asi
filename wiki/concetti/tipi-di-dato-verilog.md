@@ -50,6 +50,8 @@ assign bus = en ? dato : 8'bz;     // con en = 0 il filo è scollegato: tutti i 
 
 🧩 **Driver:** è la «sorgente» che impone il valore su un filo, per esempio l'uscita di una porta logica. Scrivere `assign w = a & b;` vuol dire collegare il filo `w` all'uscita di una AND: non si sta scrivendo un valore in `w`, si sta dicendo **chi lo pilota** ([[module-items-verilog]]).
 
+Nelle procedure a una variabile si assegna un valore con `=` (bloccante) o `<=` (non bloccante): [[assegnamento-bloccante-e-non-bloccante]].
+
 **Esempio: variabile e net** (🧩):
 ```verilog
 wire w;                       // net
@@ -247,3 +249,4 @@ Una dichiarazione Verilog fissa tre proprietà dell'hardware: quanti fili sono (
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
+_Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_

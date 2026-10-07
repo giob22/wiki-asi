@@ -129,7 +129,7 @@ module tb_sommatore;
   end
 endmodule
 ```
-Il task usa ritardi (`#10`) e stampe (`$display`): serve a scrivere il testbench in modo compatto, non a descrivere hardware. È il «non utilizzare per descrivere il circuito» degli appunti di p.20.
+Ritardi e system task sono spiegati in [[descrizione-procedurale-verilog]] e [[system-task-verilog]]. Il task usa ritardi (`#10`) e stampe (`$display`): serve a scrivere il testbench in modo compatto, non a descrivere hardware. È il «non utilizzare per descrivere il circuito» degli appunti di p.20.
 
 ### I module item sono istruzioni concorrenti
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=18]]
@@ -237,3 +237,4 @@ Il modulo è l'unità della gerarchia: ogni blocco dello schema RTL diventa un m
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
+_Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_

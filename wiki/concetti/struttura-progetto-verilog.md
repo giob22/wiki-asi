@@ -58,6 +58,7 @@ module myModule (A, Z);
 endmodule
 ```
 Il carattere `` ` `` è l'apice inverso (ASCII 96), da non confondere con l'apostrofo `'` dei numeri come `8'hFF`.
+Dettagli su portata delle direttive, `` `include `` e `` `timescale `` (unità e precisione): [[direttive-di-compilazione-verilog]] (Lez007_Verilog02).
 
 ![[lez007-verilog-p5-struttura-progetto.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=5]]: quattro file (tre `.v` e un `.sv`) collegati da frecce. Sotto, ✍️ gli appunti: «i file vanno collegati: direttive (pragma) / script di configurazione di simulazione o sintesi»; in verde «meglio evitarle» vicino alle direttive e «ho un'organizzazione migliore» sotto gli script; «2 tipi di file: sintesi / simulazione, verifica, testing».*
@@ -192,3 +193,4 @@ _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di contai
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
+_Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_

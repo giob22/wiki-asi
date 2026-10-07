@@ -61,6 +61,30 @@ module rca4 (A, B, cin, S, cout);
 endmodule
 ```
 
+**Le regole dell'istanza** ([[Lez007_Verilog02.pdf#page=2]] – [[Lez007_Verilog02.pdf#page=5]]):
+- l'istanza di modulo **crea la gerarchia** del progetto;
+- sintassi: `<module name> <instance name> (<port connections>);`
+  - **module name:** il nome di un modulo **già dichiarato** in uno dei file del progetto;
+  - **instance name:** **unico nel modulo corrente**. Un modulo si può istanziare **più volte** in un altro modulo, ma ogni istanza deve avere un **nome diverso**;
+- connessione delle porte:
+  - **posizionale:** veloce ma **inaffidabile**. L'ordine è quello della **dichiarazione del modulo** istanziato;
+  - **per nome:** **più affidabile**. Si scrive `.porta_del_modulo_istanziato(segnale_del_modulo_corrente)`.
+
+```verilog
+module b_op (myB, myZ, myI, Y);              // la dichiarazione fissa l'ordine delle porte
+  /* module signals and items */
+endmodule
+
+// dentro myModule:
+b_op inst1 (B, zero, invert, B1);                              // posizionale (p.4)
+b_op inst1 (.myB(B), .myZ(zero), .myI(invert), .Y(B1));         // per nome (p.5)
+//           ↑ nome nel modulo istanziato  ↑ nome nel modulo corrente
+```
+🧩 Perché la posizionale è inaffidabile: se la dichiarazione di `b_op` cambia ordine, per esempio `(myZ, myB, myI, Y)`, la riga posizionale collega B a myZ **senza dare errori**. Esercizio in [[verilog-simulazione-e-assegnamenti]].
+
+![[lez007b-verilog-p5-connessione-per-nome.png]]
+*Figura di [[Lez007_Verilog02.pdf#page=5]]: la connessione per nome. Le frecce indicano che `.Y(B1)` collega la porta Y di `b_op` («name in the instance module») al segnale B1 di `myModule` («name in the current module»).*
+
 **3. Procedural description:**
 ```verilog
 reg q;
@@ -110,9 +134,11 @@ endgenerate
 ```verilog
 reg y;
 always @(*)            // si rivaluta quando cambia un qualsiasi ingresso
-  if (sel) y = a;
-  else     y = b;      // diventa un mux, nessun registro
+  if (sel) y <= a;
+  else     y <= b;     // diventa un mux, nessun registro
 ```
+
+> ℹ️ Gli esempi usano `<=` anche per la logica combinatoria, come chiede la regola del docente: «always use non-blocking value assignment for circuit description» ([[Lez007_Verilog02.pdf#page=40]], [[assegnamento-bloccante-e-non-bloccante]]). Il dettaglio di procedure, eventi e assegnamenti è in [[descrizione-procedurale-verilog]].
 
 **2. Registro, sintetizzabile.** Un flip-flop D ([[latch-e-flip-flop]]):
 ```verilog
@@ -125,7 +151,7 @@ always @(posedge clk)  // solo sul fronte di salita del clock
 ```verilog
 reg y;
 always @(*)
-  if (en) y = d;       // manca l'else: con en = 0, y deve "ricordare" il valore
+  if (en) y <= d;      // manca l'else: con en = 0, y deve "ricordare" il valore
                        // → la sintesi inserisce un LATCH
 ```
 🧩 Un'uscita che non viene assegnata in tutti i casi deve conservare il valore precedente, quindi serve un elemento di memoria. Per avere logica combinatoria pura ogni uscita va assegnata in **tutti** i rami.
@@ -263,3 +289,4 @@ _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p
 _Aggiornato: 2026-10-07 — chiarito il dubbio sulla descrizione procedurale (p.40) con 4 esempi_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
+_Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_
