@@ -64,9 +64,9 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 > - Nel solo Verilog (IEEE 1364) sono di meno: `module`, `primitive` (le UDP, [[module-items-verilog]]) e, da Verilog-2001, `config`.
 >
 > 🧩 **Da dove può venire il 5.** Nell'appunto il numero è chiaramente un 5, quindi l'eventuale errore è avvenuto mentre si prendeva l'appunto. Ipotesi, dalla più probabile:
-> 1. **i blocchi della figura:** lo schema di questa slide contiene esattamente **5 container che non sono interfacce** (module 1, program 1, module 2, module 3, module 4). Il 5 potrebbe essere il conteggio dei container **della figura**, non dei **tipi**, che sono 3;
-> 2. un numero sentito male a lezione;
-> 3. un elenco a voce del docente con 5 dei 7 tipi dello standard.
+> 1. **i 5 tipi di module item:** la tabella di [[Lez007_Verilog01.pdf#page=40]] elenca esattamente **5 tipi di item** (continuous assign, module instance, procedural description, gate e UDP instance, generate; [[module-items-verilog]]). L'appunto mette insieme probabilmente due frasi del docente: «ci sono 5 tipi di item» e «useremo solo il module» come container. Il secondo concetto è di questa slide, il primo di p.40;
+> 2. **i blocchi della figura:** lo schema di questa slide contiene 5 container che non sono interfacce (module 1, program 1, module 2, module 3, module 4);
+> 3. un numero sentito male a lezione.
 >
 > **Versione da usare all'esame:** i tipi di container delle slide sono **3** (`module`, `program`, `interface`). Nel corso si usa **solo il `module`**.
 
@@ -103,3 +103,4 @@ I file servono a due scopi: **simulazione** e **sintesi**. La regola: **tenere s
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — verificato il numero di container (standard IEEE 1800)_
 _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_
+_Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_

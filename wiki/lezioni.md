@@ -533,7 +533,7 @@ Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Arit
 5. Struttura del progetto: più file, direttive o script (✍️ annotazioni) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=5]])
 6. Simulazione e sintesi: separare sintetizzabile e non → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=6]])
 7. Container: module, program, interface; direttive (ASCII 96) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=7]])
-8. Progettazione gerarchica: top-level del circuito e testbench (✍️ «5 tipi di container»: i tipi nelle slide sono 3, il 5 è probabilmente il numero di container della figura) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=8]])
+8. Progettazione gerarchica: top-level del circuito e testbench (✍️ «5 tipi di container»: i tipi nelle slide sono 3, il 5 sono probabilmente i 5 tipi di module item di p.40) → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=8]])
 9. Regole per la gerarchia e i testbench → [[struttura-progetto-verilog]] ([[Lez007_Verilog01.pdf#page=9]])
 10. Module: struttura di riferimento → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=10]])
 11. Parole riservate; niente ; dopo endmodule → [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=11]])
@@ -565,7 +565,7 @@ Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Arit
 37. Esempio: dichiarazioni di myModule → [[tipi-di-dato-verilog]], [[modulo-verilog]] ([[Lez007_Verilog01.pdf#page=37]])
 38. Stringhe in un reg → [[tipi-di-dato-verilog]] ([[Lez007_Verilog01.pdf#page=38]])
 39. Module item: alcuni non sintetizzabili → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=39]])
-40. Tabella dei module item (✍️ descrizione procedurale) → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=40]])
+40. Tabella dei 5 tipi di module item (✍️ descrizione procedurale; probabile origine del «5 tipi» di p.8) → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=40]])
 41. Continuous assign: da preferire, solo combinatorio → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=41]])
 42. Module instance: b_op → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=42]])
 43. Descrizione procedurale: sequenza di eventi, registri, testbench → [[module-items-verilog]] ([[Lez007_Verilog01.pdf#page=43]])
@@ -594,3 +594,4 @@ _Aggiornato: 2026-10-02 — aggiunte Lezione 1 (Lez001-introduzione.pdf) e Lezio
 _Aggiornato: 2026-10-03 — Lezione 2: aggiunto il passo 14 (esempio guidato)_
 _Aggiornato: 2026-10-06 — aggiunta Lezione 7 (Lez007_Verilog01.pdf) con percorso di lettura_
 _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_
+_Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_

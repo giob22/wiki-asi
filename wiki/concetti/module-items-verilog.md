@@ -21,6 +21,8 @@ I **module item** sono le istruzioni che descrivono la **funzionalità** del cir
 | **Gate and UDP instance** | **raramente** usato per la sintesi | come un'istanza di modulo, ma con **oggetti definiti dal linguaggio** | [[Lez007_Verilog01.pdf#page=44]] |
 | **Generate constructs** | generazione di codice **parametrica** | progetto di architetture flessibili; «more in future lessons» | [[Lez007_Verilog01.pdf#page=45]] |
 
+I tipi di item mostrati nel corso sono quindi **5**. ✍️ È probabilmente questo il «5 tipi» annotato per errore come «5 tipi di container» a [[Lez007_Verilog01.pdf#page=8]] ([[struttura-progetto-verilog]]).
+
 ![[lez007-verilog-p40-module-items.png]]
 *Figura di [[Lez007_Verilog01.pdf#page=40]]: la tabella dei module item. ✍️ Annotazione sulla «Procedural description»: «viola(?) il funzionamento combinatorio di un circuito».*
 
@@ -121,3 +123,4 @@ Ogni blocco dello schema di [[Lez007_Verilog01.pdf#page=12]] diventa un item; l'
 - [[Lez007_Verilog01.pdf#page=39]] – [[Lez007_Verilog01.pdf#page=47]]
 
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
+_Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
