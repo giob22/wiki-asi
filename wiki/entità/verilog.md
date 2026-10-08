@@ -76,6 +76,7 @@ typedef enum {IDLE, RUN, STOP} stato_t;   // un tipo definito una volta per tutt
 - Le prime pagine: [[struttura-progetto-verilog]] → [[modulo-verilog]] → [[tipi-di-dato-verilog]] → [[module-items-verilog]] → [[numeri-e-operatori-verilog]].
 - Simulazione online: [[eda-playground]].
 - Parte 2 ([[verilog-parte-2]]): [[direttive-di-compilazione-verilog]] → [[descrizione-procedurale-verilog]] → [[assegnamento-bloccante-e-non-bloccante]] → [[modello-di-esecuzione-verilog]] → [[system-task-verilog]].
+- Parte 3 ([[verilog-parte-3]]): [[controllo-di-flusso-verilog]] → [[task-e-funzioni-verilog]] → [[fork-join-e-blocchi-verilog]] → [[funzioni-di-sistema-verilog]] → [[file-in-verilog]] → [[array-e-memorie-verilog]].
 
 ## Link ai concetti correlati
 
@@ -89,3 +90,4 @@ typedef enum {IDLE, RUN, STOP} stato_t;   // un tipo definito una volta per tutt
 _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_
+_Aggiornato: 2026-10-08 — collegamenti alla Lez007_Verilog03 (parte 3)_

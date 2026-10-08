@@ -234,6 +234,8 @@ $$
 
 Una dichiarazione Verilog fissa tre proprietà dell'hardware: quanti fili sono (`[15:0]`), come si interpretano i numeri (`signed`) e se un segnale è un collegamento (`wire`) o un elemento che tiene un valore (`reg`). Sbagliarle cambia il circuito sintetizzato.
 
+Gli array e le memorie, annunciati a p.36, sono trattati nella parte 3: [[array-e-memorie-verilog]].
+
 ## Connessioni
 
 - [[modulo-verilog]]: dove stanno le dichiarazioni.
@@ -250,3 +252,4 @@ _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
 _Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_
+_Aggiornato: 2026-10-08 — collegamenti alla Lez007_Verilog03 (parte 3)_

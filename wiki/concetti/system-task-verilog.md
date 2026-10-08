@@ -155,6 +155,8 @@ Le due osservazioni della slide:
 
 I testbench controllano i risultati con queste stampe. Usare `$display` nel momento sbagliato produce letture «a metà istante», le race di [[modello-di-esecuzione-verilog]]. `$strobe`, o un `#` prima della `$display`, legge il circuito quando è stabile, come chiede la buona pratica di [[Lez007_Verilog02.pdf#page=40]].
 
+Le versioni su file (`$fdisplay`, `$fwrite`, `$fstrobe`, `$fmonitor`) sono in [[file-in-verilog]]. Tempo, `$finish`/`$stop`, numeri casuali e funzioni matematiche sono in [[funzioni-di-sistema-verilog]] (Lez007_Verilog03).
+
 ## Connessioni
 
 - [[modello-di-esecuzione-verilog]]: coda monitor; `$display` contro `$strobe`.
@@ -168,3 +170,4 @@ I testbench controllano i risultati con queste stampe. Usare `$display` nel mome
 - [[Lez007_Verilog02.pdf#page=16]], [[Lez007_Verilog02.pdf#page=34]] – [[Lez007_Verilog02.pdf#page=39]]
 
 _Aggiornato: 2026-10-07 — creazione da ingest Lez007_Verilog02.pdf_
+_Aggiornato: 2026-10-08 — collegamenti alla Lez007_Verilog03 (parte 3)_

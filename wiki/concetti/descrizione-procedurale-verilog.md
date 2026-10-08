@@ -104,13 +104,13 @@ Verilog ha molti tipi di istruzioni; la tabella mostra le più usate, e il corso
 |---|---|---|
 | **Time control** | può essere **controllo di ritardo** o **di evento** | `#10;` aspetta 10 unità · `@(posedge clk);` aspetta il fronte |
 | **Value assignment** | **bloccante** o **non bloccante** | `a = b;` · `q <= d;` ([[assegnamento-bloccante-e-non-bloccante]]) |
-| **Flow control** | if-else, ciclo for, ciclo while, forever, repeat, case | `if (sel) y <= a; else y <= b;` → un mux |
-| **Task/functions execution** | definiti dall'utente | `prova(8'd3, 8'd4);` chiama un task del testbench ([[modulo-verilog]]) |
+| **Flow control** | if-else, ciclo for, ciclo while, forever, repeat, case | `if (sel) y <= a; else y <= b;` → un mux ([[controllo-di-flusso-verilog]]) |
+| **Task/functions execution** | definiti dall'utente | `prova(8'd3, 8'd4);` chiama un task del testbench ([[task-e-funzioni-verilog]]) |
 | **System tasks: display** | `$display`, `$write`, `$strobe`, `$monitor` | `$display("A = %b", A);` stampa `A = 1` ([[system-task-verilog]]) |
-| **System tasks: simulation control** | `$stop`, `$finish` | `$finish;` termina la simulazione |
-| **System tasks: file access** | `$fopen`, `$fclose`, `$dumpfile`, ecc. | `$dumpfile("onde.vcd");` salva le forme d'onda su file |
-| **System tasks: math** | `$sin`, `$cos`, `$random`, ecc. | `a = $random;` valore casuale per i vettori di test |
-| **Thread control** | `fork`, `join` | `fork #5 a = 1; #10 b = 1; join` → i due rami partono insieme |
+| **System tasks: simulation control** | `$stop`, `$finish` | `$finish;` termina la simulazione ([[funzioni-di-sistema-verilog]]) |
+| **System tasks: file access** | `$fopen`, `$fclose`, `$dumpfile`, ecc. | `$dumpfile("onde.vcd");` salva le forme d'onda su file ([[file-in-verilog]]) |
+| **System tasks: math** | `$sin`, `$cos`, `$random`, ecc. | `a = $random;` valore casuale per i vettori di test ([[funzioni-di-sistema-verilog]]) |
+| **Thread control** | `fork`, `join` | `fork #5 a = 1; #10 b = 1; join` → i due rami partono insieme ([[fork-join-e-blocchi-verilog]]) |
 
 ### Controllo del tempo: il ritardo
 > 📄 Fonte: [[Lez007_Verilog02.pdf#page=17]]
@@ -165,3 +165,4 @@ end
 - [[Lez007_Verilog02.pdf#page=11]] – [[Lez007_Verilog02.pdf#page=18]]
 
 _Aggiornato: 2026-10-07 — creazione da ingest Lez007_Verilog02.pdf_
+_Aggiornato: 2026-10-08 — collegamenti alla Lez007_Verilog03 (parte 3)_

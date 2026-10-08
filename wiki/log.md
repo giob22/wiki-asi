@@ -154,3 +154,15 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuova pagina [[verilog-datapath-larghezza-dei-bit]]: codice del docente trascritto (con i refusi ck/clk, arts/arst, C1/C2 senza driver), spiegazione riga per riga, crescita dei bit 8 → 16 → 17 → 10 con le derivazioni, lettura in virgola fissa Q1.7 → Q2.14 → Q3.14 → Q3.7, esempio numerico bit per bit e caso peggiore (+2.0 = 256 non sta in 8 bit), versione corretta
 - schermata salvata in `raw/assets/lez007b-verilog-neurone-codice-prof.png`; figura 🧩 `figura-verilog2-neurone-bit.svg` (fig_neurone in genera_figure_verilog2.py)
 - collegamenti: lezioni.md (Lezione 8, passo 8), index, [[verilog-parte-2]], [[numeri-e-operatori-verilog]]
+
+## [2026-10-08] ingest | Verilog — parte 3 (Lez007_Verilog03.pdf) | pagine coperte: 1-66
+- fonte: [[verilog-parte-3]] (in lezioni.md è la Lezione 9)
+- concetti creati (6): [[controllo-di-flusso-verilog]], [[task-e-funzioni-verilog]], [[fork-join-e-blocchi-verilog]], [[funzioni-di-sistema-verilog]], [[file-in-verilog]], [[array-e-memorie-verilog]]
+- esercizi (2): [[verilog-case-e-circuiti-combinatori]] (5 casi), [[verilog-testbench-task-e-file]] (7 casi)
+- aggiornati: [[reset-sincrono-e-asincrono]] (modello Verilog del registro), [[descrizione-procedurale-verilog]], [[system-task-verilog]], [[tipi-di-dato-verilog]], [[modulo-verilog]], [[verilog]]
+- appunti a mano pp. 7 e 10 (default che evita le memorie; la ROM in stile decoder «non è una memoria»)
+- derivazioni e verifiche: tabella del decoder (default 7…15), case con memoria passo per passo, priority encoder con case(1'b1) e casez, output del task (input letti all'inizio), factorial(4) = 24, fork-join (1 ns, 2 ns, uscita a 2 ns), intervalli di $random e {$random}, $clog2, bit dei descrittori multicanale, $fscanf, mappa della memoria dopo $readmemh (@10 = 16, finish_addr)
+- incongruenze: p.43 «MSB dell'fd sempre 0» contro gli fd predefiniti con MSB = 1 (📚 IEEE 1364: bit 31 = 1); p.11 «output [1:0] reg Y»; p.56 «$sscanf» → $fscanf; default del priority encoder che non assegna ctrl
+- tabelle con colonna di esempi e link alla slide nella prima colonna
+- figure: 43 asset `lez007c-verilog-pN-*`, 4 figure 🧩 (`genera_figure_verilog3.py`)
+- revisione di copertura totale: tutte le 66 pagine citate

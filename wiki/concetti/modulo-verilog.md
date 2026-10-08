@@ -107,6 +107,8 @@ endmodule
 ```
 
 ### Esempio: task e funzioni
+> 💡 Regole complete di task e funzioni (differenze, argomenti, `automatic`) in [[task-e-funzioni-verilog]] (Lez007_Verilog03).
+
 > 🧩 Esempio mio; 📚 sintassi IEEE 1364. La slide: «usually non-synthesizable, used for simulation purposes» ([[Lez007_Verilog01.pdf#page=20]])
 
 ```verilog
@@ -238,3 +240,4 @@ _Aggiornato: 2026-10-06 — creazione da ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
 _Aggiornato: 2026-10-07 — collegamenti e integrazioni dalla Lez007_Verilog02 (parte 2)_
+_Aggiornato: 2026-10-08 — collegamenti alla Lez007_Verilog03 (parte 3)_

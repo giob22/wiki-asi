@@ -52,6 +52,19 @@ La NOR sta **dentro** l'anello di ciascun latch. Con Reset = 1 forza a 0 il nodo
 
 > 🎯 Esame: differenza fra reset sincrono (mux esterno, attivo al fronte) e asincrono (modifica interna, NOR negli anelli); perché l'asincrono non si può fare fuori dal flip-flop.
 
+### In Verilog: il modello del registro
+> 📄 Fonte: [[Lez007_Verilog03.pdf#page=5]]
+
+```verilog
+always @ (posedge clk or posedge arst)   // arst nella lista: asincrono; rst no: sincrono
+begin
+  if (arst)        Q <= 8'd0;            // priorità massima, anche su un fronte di clk
+  else if (rst)    Q <= 8'd0;            // qui si arriva solo per un fronte di clk
+  else             Q <= D;
+end
+```
+Il reset **sincrono** è il multiplexer davanti a D: agisce solo al fronte. Quello **asincrono** agisce subito, perché è un evento della procedura. Spiegazione completa in [[controllo-di-flusso-verilog]].
+
 ## Perché importa
 
 All'accensione lo stato dei bistabili è casuale: serve un modo per inizializzare il sistema.
@@ -68,3 +81,4 @@ All'accensione lo stato dei bistabili è casuale: serve un modo per inizializzar
 - [[Lez006-latch-registri.pdf#page=22]], [[Lez006-latch-registri.pdf#page=23]], [[Lez006-latch-registri.pdf#page=24]] (slide 17–19, con annotazioni a mano)
 
 _Aggiornato: 2026-10-01 — creazione da ingest Lez006-latch-registri.pdf_
+_Aggiornato: 2026-10-08 — collegamenti alla Lez007_Verilog03 (parte 3)_

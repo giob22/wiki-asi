@@ -647,6 +647,93 @@ Prerequisito: Lezione 7 (Verilog parte 1). Collegamento con la Lez006: i registr
 39. Esempio con output del simulatore → [[system-task-verilog]], [[verilog-simulazione-e-assegnamenti]] ([[Lez007_Verilog02.pdf#page=39]])
 40. Race condition e buone pratiche → [[modello-di-esecuzione-verilog]], [[assegnamento-bloccante-e-non-bloccante]] ([[Lez007_Verilog02.pdf#page=40]])
 
+## Lezione 9 — Verilog (parte 3)
+**PDF:** [[Lez007_Verilog03.pdf]] (pp. 1–66) · **Fonte:** [[verilog-parte-3]]
+
+> Le slide non sono numerate: si usa il numero di pagina del PDF. Appunti a mano (✍️) a pp. 7 e 10; schermate di file e simulazioni a pp. 54–55, 58–59, 66.
+
+### Percorso di lettura (file in ordine)
+
+1. [[controllo-di-flusso-verilog]] — pp. 2–17 (if, registro con reset, case, casez/casex, cicli)
+2. [[verilog-case-e-circuiti-combinatori]] — esercizi su if/case: decoder, memoria non voluta, priority encoder, registro
+3. [[task-e-funzioni-verilog]] — pp. 18–28
+4. [[fork-join-e-blocchi-verilog]] — pp. 29–34
+5. [[funzioni-di-sistema-verilog]] — pp. 35–41
+6. [[file-in-verilog]] — pp. 42–61
+7. [[array-e-memorie-verilog]] — pp. 62–66
+8. [[verilog-testbench-task-e-file]] — esercizi: task, fork-join, $random, $fscanf, $readmemh, multicanale
+
+Collegamenti: il registro di p.5 è il reset della Lez006 ([[reset-sincrono-e-asincrono]]); la RAM è un macroblocco del floorplan ([[floorplanning]]).
+
+### Argomenti in ordine di PDF
+
+1. Titolo: Verilog (parte 3) → [[verilog-parte-3]] ([[Lez007_Verilog03.pdf#page=1]])
+2. Controllo di flusso: solo nelle procedure → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=2]])
+3. if-else: sintassi, verità, blocco sequenziale → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=3]])
+4. if-else: logica combinatoria o memoria; else → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=4]])
+5. Il modello del registro: reset asincrono e sincrono → [[controllo-di-flusso-verilog]], [[reset-sincrono-e-asincrono]] ([[Lez007_Verilog03.pdf#page=5]])
+6. case: sintassi, rami esclusivi → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=6]])
+7. case: value list in OR (✍️ default) → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=7]])
+8. case: ordine dei confronti, costanti → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=8]])
+9. case: x, z, default → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=9]])
+10. Decoder 4→8 (✍️ ROM) → [[controllo-di-flusso-verilog]], [[verilog-case-e-circuiti-combinatori]] ([[Lez007_Verilog03.pdf#page=10]])
+11. case che descrive memoria → [[controllo-di-flusso-verilog]], [[verilog-case-e-circuiti-combinatori]] ([[Lez007_Verilog03.pdf#page=11]])
+12. Le 4 condizioni per un case combinatorio → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=12]])
+13. case nel testbench: x e z → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=13]])
+14. case con espressione costante: priority encoder → [[controllo-di-flusso-verilog]], [[verilog-case-e-circuiti-combinatori]] ([[Lez007_Verilog03.pdf#page=14]])
+15. Do-not-care: casez e casex → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=15]])
+16. Priority encoder con casez → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=16]])
+17. I 4 cicli → [[controllo-di-flusso-verilog]] ([[Lez007_Verilog03.pdf#page=17]])
+18. Task e funzioni: le differenze → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=18]])
+19. Task: sintassi → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=19]])
+20. Task: esempi e regole sugli argomenti → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=20]])
+21. Task: testbench d'esempio → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=21]])
+22. Task: dichiarato nel modulo, attivato in una procedura → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=22]])
+23. Task: ordine degli argomenti → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=23]])
+24. Task: risultato della simulazione → [[task-e-funzioni-verilog]], [[verilog-testbench-task-e-file]] ([[Lez007_Verilog03.pdf#page=24]])
+25. Task statici e automatic → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=25]])
+26. Funzioni: sintassi → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=26]])
+27. Funzioni: il valore di ritorno → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=27]])
+28. Funzioni: getbyte, factorial → [[task-e-funzioni-verilog]] ([[Lez007_Verilog03.pdf#page=28]])
+29. fork-join → [[fork-join-e-blocchi-verilog]] ([[Lez007_Verilog03.pdf#page=29]])
+30. fork-join: esempio → [[fork-join-e-blocchi-verilog]] ([[Lez007_Verilog03.pdf#page=30]])
+31. fork-join: risultato → [[fork-join-e-blocchi-verilog]], [[verilog-testbench-task-e-file]] ([[Lez007_Verilog03.pdf#page=31]])
+32. Blocchi con nome → [[fork-join-e-blocchi-verilog]] ([[Lez007_Verilog03.pdf#page=32]])
+33. disable → [[fork-join-e-blocchi-verilog]] ([[Lez007_Verilog03.pdf#page=33]])
+34. Blocchi annidati → [[fork-join-e-blocchi-verilog]] ([[Lez007_Verilog03.pdf#page=34]])
+35. $time, $stime, $realtime → [[funzioni-di-sistema-verilog]] ([[Lez007_Verilog03.pdf#page=35]])
+36. Funzioni di conversione → [[funzioni-di-sistema-verilog]] ([[Lez007_Verilog03.pdf#page=36]])
+37. $finish, $stop → [[funzioni-di-sistema-verilog]] ([[Lez007_Verilog03.pdf#page=37]])
+38. $random → [[funzioni-di-sistema-verilog]] ([[Lez007_Verilog03.pdf#page=38]])
+39. Intervalli di $random → [[funzioni-di-sistema-verilog]], [[verilog-testbench-task-e-file]] ([[Lez007_Verilog03.pdf#page=39]])
+40. Distribuzioni di probabilità → [[funzioni-di-sistema-verilog]] ([[Lez007_Verilog03.pdf#page=40]])
+41. Funzioni matematiche, $clog2 → [[funzioni-di-sistema-verilog]] ([[Lez007_Verilog03.pdf#page=41]])
+42. File: fopen, fd, tabella multicanale → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=42]])
+43. fd e mcd → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=43]])
+44. $fopen: tipi di apertura → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=44]])
+45. $fopen: fallimento e mcd → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=45]])
+46. $fclose, $feof → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=46]])
+47. $fdisplay, $fwrite, $fstrobe, $fmonitor → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=47]])
+48. Scrivere in più file e sul terminale → [[file-in-verilog]], [[verilog-testbench-task-e-file]] ([[Lez007_Verilog03.pdf#page=48]])
+49. $swrite, $sformat → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=49]])
+50. $fscanf → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=50]])
+51. $fscanf: regole del formato → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=51]])
+52. $fscanf: esempio searched value → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=52]])
+53. Specificatori di conversione → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=53]])
+54. $fscanf: esempio → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=54]])
+55. $fscanf: risultato → [[file-in-verilog]], [[verilog-testbench-task-e-file]] ([[Lez007_Verilog03.pdf#page=55]])
+56. $sscanf → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=56]])
+57. $fgetc, $fgets, $fread → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=57]])
+58. Esempio con commenti: $fgets + $sscanf → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=58]])
+59. Esempio con commenti: risultato → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=59]])
+60. $ftell, $fseek, $rewind → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=60]])
+61. $fflush, $ferror → [[file-in-verilog]] ([[Lez007_Verilog03.pdf#page=61]])
+62. Array: dichiarazione → [[array-e-memorie-verilog]] ([[Lez007_Verilog03.pdf#page=62]])
+63. Array: assegnamento di un elemento → [[array-e-memorie-verilog]] ([[Lez007_Verilog03.pdf#page=63]])
+64. Memorie; ROM sintetizzabile, RAM no → [[array-e-memorie-verilog]] ([[Lez007_Verilog03.pdf#page=64]])
+65. $readmemb, $readmemh → [[array-e-memorie-verilog]] ([[Lez007_Verilog03.pdf#page=65]])
+66. $readmemh: esempio e risultato → [[array-e-memorie-verilog]], [[verilog-testbench-task-e-file]] ([[Lez007_Verilog03.pdf#page=66]])
+
 _Aggiornato: 2026-09-24 — aggiunta Lezione 3 (Lez003-MOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-24 — aggiunta Lezione 4 (Lez004-Richiami CMOS.pdf) con percorso di lettura_
 _Aggiornato: 2026-09-28 — aggiunta Lezione 5 (Lez005-effort.pdf + appunti a mano) con percorso di lettura_
@@ -658,3 +745,4 @@ _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di contai
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
 _Aggiornato: 2026-10-07 — aggiunta Lezione 8 (Lez007_Verilog02.pdf) con percorso di lettura_
 _Aggiornato: 2026-10-08 — collegato l'esercizio sul neurone (codice di fine lezione)_
+_Aggiornato: 2026-10-08 — aggiunta Lezione 9 (Lez007_Verilog03.pdf) con percorso di lettura_
