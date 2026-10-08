@@ -166,3 +166,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - tabelle con colonna di esempi e link alla slide nella prima colonna
 - figure: 43 asset `lez007c-verilog-pN-*`, 4 figure 🧩 (`genera_figure_verilog3.py`)
 - revisione di copertura totale: tutte le 66 pagine citate
+
+## [2026-10-08] revisione | pagine Verilog (Lezioni 7–9) in forma compatta; lezioni.md solo percorsi di lettura
+- riscritte 26 pagine (concetti, entità, esercizi, fonti) delle Lezioni 7, 8, 9: solo il contenuto del PDF, niente ripetizioni, un riferimento 📄 per sezione; codice delle slide, figure chiave e incongruenze mantenuti
+- parole: Lezione 7 ≈ 14,8k → 3,9k; Lezione 8 ≈ 9,8k → 3,4k; Lezione 9 ≈ 11,8k → 4,1k (lettura ≈ 1 h a lezione)
+- [[lezioni]]: tolte tutte le sezioni «Argomenti in ordine di PDF», restano i percorsi di lettura
