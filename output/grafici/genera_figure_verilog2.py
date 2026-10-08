@@ -161,7 +161,52 @@ def fig_display_strobe_monitor():
     save("figura-verilog2-display-strobe-monitor.svg", 1000, y + 160, b, "$display, $strobe e $monitor nell'esempio di p.39")
 
 
+def fig_neurone():
+    """Datapath del neurone mostrato a fine lezione: larghezze dei bit e selezione outs[16 -: 10]."""
+    b = ""
+    def box(x, y, w, h, t, col=INK):
+        return R(x, y, w, h, "#ffffff", col, 1.8, 1, 6) + T(x + w / 2, y + h / 2 + 5, t, 13, col, weight="bold")
+    def bus(x1, y1, x2, y2, n, col=INK):
+        return Ln(x1, y1, x2, y2, col, 2) + Ln((x1 + x2) / 2 - 5, y1 + 6, (x1 + x2) / 2 + 5, y1 - 6, col, 1.4) + T((x1 + x2) / 2, y1 - 9, str(n), 11, col)
+    # ingressi e moltiplicatori
+    for k, (y, i, c) in enumerate([(80, "I1", "C1"), (200, "I2", "C2")]):
+        b += T(40, y - 12, i, 13, INK, "end", "bold") + bus(46, y - 16, 150, y - 16, 8) + T(40, y + 26, c, 13, INK, "end", "bold") + bus(46, y + 22, 150, y + 22, 8)
+        b += f'<circle cx="172" cy="{y + 3}" r="22" fill="#ffffff" stroke="{ACC}" stroke-width="2"/>' + T(172, y + 9, "×", 20, ACC)
+        b += bus(194, y + 3, 300, y + 3, 16, ACC) + T(247, y + 24, f"outM{k + 1}", 11, ACC)
+    # sommatore
+    b += f'<circle cx="330" cy="143" r="22" fill="#ffffff" stroke="{ACC}" stroke-width="2"/>' + T(330, 149, "+", 20, ACC)
+    b += PL([(300, 83), (318, 83), (318, 125)], ACC, 2) + PL([(300, 203), (318, 203), (318, 161)], ACC, 2)
+    b += bus(352, 143, 470, 143, 17, "#9a4fc4") + T(411, 164, "outs", 11, "#9a4fc4")
+    # selezione
+    b += box(470, 118, 110, 50, "[16 -: 10]", "#9a4fc4") + bus(580, 143, 660, 143, 10, GOOD) + T(620, 164, "inReg", 11, GOOD)
+    # registro
+    b += R(660, 103, 90, 80, "#ffffff", INK, 1.8, 1, 4) + PL([(660, 165), (672, 172), (660, 179)], INK, 1.6) + T(705, 140, "REG", 12, INK, weight="bold")
+    b += T(705, 158, "10 bit", 10, INK2) + Ln(705, 103, 705, 80, INK, 1.6) + T(705, 72, "arst (reset asincrono)", 10.5, INK2)
+    b += Ln(620, 176, 660, 176, INK, 1.6) + T(616, 180, "clk", 11, INK2, "end")
+    b += bus(750, 143, 840, 143, 10, GOOD) + T(850, 148, "Y", 14, GOOD, "start", "bold")
+    # barra dei 17 bit
+    y0 = 270
+    b += T(30, y0, "outs a 17 bit: si tengono i bit 16…7, si buttano i bit 6…0", 13, INK, "start", "bold")
+    for i in range(17):
+        bit = 16 - i
+        keep = bit >= 7
+        x = 30 + i * 46
+        b += R(x, y0 + 14, 42, 34, ACC2 if keep else "#eeeeea", ACC if keep else "#b5b2a8", 1.2, 1, 3)
+        b += T(x + 21, y0 + 36, str(bit), 11, ACC if keep else INK2)
+    b += T(30 + 5 * 46, y0 + 70, "inReg = 10 bit (Q3.7): 3 bit interi + 7 bit frazionari", 12, ACC, "middle", "bold")
+    b += T(30 + 13.5 * 46, y0 + 70, "7 bit scartati = ÷ 128", 12, INK2, "middle")
+    rows = [("ingressi I, C", "8 bit", "Q1.7", "−1 … +0.99"), ("prodotti outM", "16 bit", "Q2.14", "8 + 8 bit; max (−1)·(−1) = +1"),
+            ("somma outs", "17 bit", "Q3.14", "+1 bit; max 1 + 1 = +2"), ("uscita Y", "10 bit", "Q3.7", "÷128: torna a 7 bit frazionari")]
+    yt = y0 + 100
+    b += T(30, yt, "formato", 12, INK2, "start", "bold") + T(220, yt, "bit", 12, INK2, "start", "bold") + T(320, yt, "virgola fissa", 12, INK2, "start", "bold") + T(470, yt, "perché", 12, INK2, "start", "bold")
+    for k, (a, bb, c, d) in enumerate(rows):
+        yy = yt + 22 + k * 22
+        b += T(30, yy, a, 12, INK, "start") + T(220, yy, bb, 12, INK, "start", "bold") + T(320, yy, c, 12, ACC, "start", "bold") + T(470, yy, d, 12, INK2, "start")
+    save("figura-verilog2-neurone-bit.svg", 880, yt + 120, b, "Il neurone: come crescono i bit e perché l'uscita ha 10 bit")
+
+
 if __name__ == "__main__":
     fig_shiftreg()
     fig_code_eventi()
     fig_display_strobe_monitor()
+    fig_neurone()

@@ -600,6 +600,7 @@ Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Arit
 5. [[modello-di-esecuzione-verilog]] — pp. 26–33, 40
 6. [[system-task-verilog]] — pp. 34–39
 7. [[verilog-simulazione-e-assegnamenti]] — esercizi: istanze, timescale, fronti, registro a scorrimento, output dei system task, race
+8. [[verilog-datapath-larghezza-dei-bit]] — il codice del neurone mostrato a fine lezione: crescita dei bit (8 → 16 → 17 → 10), virgola fissa, esempio numerico
 
 Prerequisito: Lezione 7 (Verilog parte 1). Collegamento con la Lez006: i registri descritti con `always @(posedge clk)` e `<=` sono i flip-flop di [[latch-e-flip-flop]].
 
@@ -656,3 +657,4 @@ _Aggiornato: 2026-10-06 — aggiunta Lezione 7 (Lez007_Verilog01.pdf) con percor
 _Aggiornato: 2026-10-07 — ipotesi sull'origine dell'appunto «5 tipi di container»_
 _Aggiornato: 2026-10-07 — «5 tipi»: probabilmente i 5 tipi di module item (p.40)_
 _Aggiornato: 2026-10-07 — aggiunta Lezione 8 (Lez007_Verilog02.pdf) con percorso di lettura_
+_Aggiornato: 2026-10-08 — collegato l'esercizio sul neurone (codice di fine lezione)_

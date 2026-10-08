@@ -149,3 +149,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - figure: 28 asset `lez007b-verilog-pN-*`, 3 figure 🧩 (`genera_figure_verilog2.py`)
 - lezioni.md: Lezione 8 (7 passi) + 40 argomenti; overview: tema 7 ampliato, area Verilog, filo logico
 - revisione di copertura totale: tutte le 40 pagine citate
+
+## [2026-10-08] esercizio | il neurone mostrato a fine lezione (Lezione 8)
+- nuova pagina [[verilog-datapath-larghezza-dei-bit]]: codice del docente trascritto (con i refusi ck/clk, arts/arst, C1/C2 senza driver), spiegazione riga per riga, crescita dei bit 8 → 16 → 17 → 10 con le derivazioni, lettura in virgola fissa Q1.7 → Q2.14 → Q3.14 → Q3.7, esempio numerico bit per bit e caso peggiore (+2.0 = 256 non sta in 8 bit), versione corretta
+- schermata salvata in `raw/assets/lez007b-verilog-neurone-codice-prof.png`; figura 🧩 `figura-verilog2-neurone-bit.svg` (fig_neurone in genera_figure_verilog2.py)
+- collegamenti: lezioni.md (Lezione 8, passo 8), index, [[verilog-parte-2]], [[numeri-e-operatori-verilog]]

@@ -128,6 +128,7 @@
 - [[sintesi-dimensionamento-porte-cmos]] — sintesi AOI/OAI, dimensionamento sul cammino peggiore, celle del full-adder (media)
 - [[verilog-modulo-e-testbench]] — dichiarazioni da uno schema, demo LU + testbench con errori, -8'h1a, stringhe (bassa)
 - [[verilog-simulazione-e-assegnamenti]] — istanze, timescale, fronti, = vs <=, output dei system task, race (media)
+- [[verilog-datapath-larghezza-dei-bit]] — il neurone di fine lezione: bit di prodotti e somme, virgola fissa Q1.7 → Q3.7, troncamento (media)
 - [[logical-effort-cammini]] — ritardo di cammini, $G/H/F$, dimensionamento ottimo, ripple-carry, fili (media)
 
 ## Esame
@@ -150,3 +151,4 @@ _Aggiornato: 2026-10-03 — esempio guidato della Lez002 e animazione «Dal codi
 _Aggiornato: 2026-10-03 — figure della Lez002 (genera_figure_progetto.py)_
 _Aggiornato: 2026-10-06 — ingest Lez007_Verilog01.pdf_
 _Aggiornato: 2026-10-07 — ingest Lez007_Verilog02.pdf_
+_Aggiornato: 2026-10-08 — collegato l'esercizio sul neurone (codice di fine lezione)_

@@ -55,6 +55,8 @@ Seconda lezione su [[verilog]] ([[Lez007_Verilog02.pdf#page=1]]). Riprende la ta
 - Aggiornati: [[module-items-verilog]] (istanze), [[struttura-progetto-verilog]], [[verilog]], [[eda-playground]]
 - Esercizi: [[verilog-simulazione-e-assegnamenti]]
 
+**Codice di fine lezione** (non nel PDF): il docente ha mostrato su EDA Playground un **neurone** in Verilog, cioè due moltiplicatori, un sommatore e un registro con reset asincrono. Codice, spiegazione ed esempio numerico in [[verilog-datapath-larghezza-dei-bit]]; schermata in `raw/assets/lez007b-verilog-neurone-codice-prof.png`.
+
 ## Numerazione delle pagine
 
 - Le slide non sono numerate: nel wiki si usa il numero di pagina del PDF.
@@ -97,3 +99,4 @@ Figure mie (🧩), generate con `output/grafici/genera_figure_verilog2.py`:
 - Che cos'è una race condition e come evitarla.
 
 _Aggiornato: 2026-10-07 — ingest iniziale; revisione di copertura totale vs PDF (testo e figure)_
+_Aggiornato: 2026-10-08 — collegato l'esercizio sul neurone (codice di fine lezione)_

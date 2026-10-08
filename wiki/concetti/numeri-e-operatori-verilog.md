@@ -289,6 +289,8 @@ module myModule2 (A, Z);
 endmodule
 ```
 
+> 💡 Un uso reale di `[MSB -: N]`: nel neurone mostrato a fine lezione `outs[16 -: 10]` tiene i 10 bit alti di una somma a 17 bit, cioè divide per 128 ([[verilog-datapath-larghezza-dei-bit]]).
+
 ### Demo in aula
 > 📄 Fonte: [[Lez007_Verilog01.pdf#page=59]]
 
@@ -316,3 +318,4 @@ _Aggiornato: 2026-10-07 — esempi di codice per ogni definizione_
 _Aggiornato: 2026-10-07 — corretto il carattere | nel codice delle tabelle_
 _Aggiornato: 2026-10-07 — tabella degli operatori con colonna di esempi; spiegazione di vettori booleani, riduzione e bitwise_
 _Aggiornato: 2026-10-07 — colonna di esempi nelle tabelle_
+_Aggiornato: 2026-10-08 — collegato l'esercizio sul neurone (codice di fine lezione)_
