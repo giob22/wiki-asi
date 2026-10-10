@@ -2,62 +2,46 @@
 tipo: concetto
 importanza_esame: media
 prerequisiti: ["channel-routing-left-edge"]
-fonti_pdf: ["Lez002-TecnicheDiProgetto.pdf#page=60", "Lez002-TecnicheDiProgetto.pdf#page=61", "Lez002-TecnicheDiProgetto.pdf#page=62", "Lez002-TecnicheDiProgetto.pdf#page=63"]
+fonti_pdf: ["Lez002-TecnicheDiProgetto.pdf#page=60", "Lez002-TecnicheDiProgetto.pdf#page=63"]
 ---
 
-# Routing multi-layer, area routing e maze routing (algoritmo di Lee)
+# Routing multi-layer e maze routing (algoritmo di Lee)
 
 ## Definizione
 
 > 📄 Fonte: [[Lez002-TecnicheDiProgetto.pdf#page=60]], [[Lez002-TecnicheDiProgetto.pdf#page=61]]
 
-**Routing multi-layer.** Il caso più comune è quello in cui **si riserva una direzione a ogni layer**: per esempio **metal2 e metal4** per i collegamenti **orizzontali**, **metal3 e metal5** per quelli **verticali**. In alcuni casi si può **rimuovere questo vincolo** per ottimizzare ancora di più il routing.
-
-**Area routing.** Esistono molti algoritmi per il routing di **regioni che non hanno la semplice forma di un canale rettangolare**. L'**algoritmo di Lee** (***maze routing***) trova il **cammino più breve fra due pin anche in presenza di ostacoli**.
-
-![[lez002-progetto-p60-routing-multilayer.png]]
-*Figura di [[Lez002-TecnicheDiProgetto.pdf#page=60]]: un canale con tratti verticali (grigi) e orizzontali (neri) su layer diversi, collegati da vie; un tratto tratteggiato indica un layer aggiuntivo.*
-
-![[lez002-progetto-p61-area-routing.png]]
-*Figura di [[Lez002-TecnicheDiProgetto.pdf#page=61]]: una griglia con ostacoli (rettangoli bianchi = blocchi, quadratini grigi = pin), il punto di partenza S e quello di arrivo T.*
+- **Routing multi-layer:** di solito si riserva **una direzione per ogni layer**, per esempio metal2 e metal4 orizzontali, metal3 e metal5 verticali. A volte si toglie questo vincolo per ottimizzare di più.
+- **Area routing:** esistono algoritmi per regioni che **non sono un semplice canale rettangolare**. L'**algoritmo di Lee** (*maze routing*) trova il **cammino più breve fra due pin anche con ostacoli**.
 
 ## Spiegazione
 
-### L'algoritmo di Lee: propagazione e ri-tracciamento
+### Propagazione e ri-tracciamento
 > 📄 Fonte: [[Lez002-TecnicheDiProgetto.pdf#page=62]]
 
-Si vuole un cammino da **S** a **T**. L'algoritmo ha **due fasi**:
-1. **Propagazione (*filling*, *wave propagation*).** Si parte da S e si scrive **1** nelle celle libere adiacenti (sopra, sotto, a destra, a sinistra), poi **2** nelle celle libere adiacenti a quelle con 1, e così via: un'**onda** che si espande attorno agli ostacoli. Ogni cella riceve la sua **distanza minima da S**. Ci si ferma quando l'onda raggiunge T.
-2. **Ri-tracciamento (*retrace*).** Da T si torna indietro passando ogni volta a una cella adiacente con numero **inferiore di 1**, fino a S. Il percorso trovato è un **cammino minimo**.
+Per andare da S a T l'algoritmo ha due passi:
+1. **Propagazione:** da S si scrive 1 nelle celle libere vicine, 2 in quelle vicine alle celle con 1, e così via. È un'onda che aggira gli ostacoli; ci si ferma quando raggiunge T.
+2. **Ri-tracciamento:** da T si torna a S passando ogni volta a una cella con numero **inferiore di 1**.
 
 ![[lez002-progetto-p62-maze-routing.png]]
-*Figura di [[Lez002-TecnicheDiProgetto.pdf#page=62]]. Sinistra «Filling (Wave propagation)»: le celle numerate da 1 (accanto a S) fino a 8, che aggirano i blocchi; T è raggiunto con il valore 8 (la cella numerata accanto a T vale 7). Destra «Retrace»: il cammino da T a S evidenziato in rosso (7, 6, 5, 4, 3, 2, 1) e in verde un altro cammino della stessa lunghezza.*
-
-🧩 **Perché trova il cammino più breve:** l'onda visita le celle in ordine di distanza crescente da S (📚 è una ricerca in ampiezza, *breadth-first search*). La prima volta che raggiunge T lo fa con la distanza minima. Nel ri-tracciamento ogni passo scende di 1, quindi la lunghezza del cammino è proprio quel minimo. Se ci sono più vicini con il valore giusto, i cammini minimi sono più d'uno (rosso e verde nella figura).
-
-🧩 **Costo:** la propagazione può visitare tutta la griglia, quindi tempo e memoria crescono con l'area della regione. È il prezzo della garanzia di ottimalità.
+*Figura di p.62: a sinistra la propagazione, a destra il ri-tracciamento (due cammini minimi, rosso e verde).*
 
 ### L'ordine delle net
 > 📄 Fonte: [[Lez002-TecnicheDiProgetto.pdf#page=63]]
 
-Nel maze routing **l'ordine con cui si scelgono le net da collegare influenza il risultato**. **Le net collegate per prime sono privilegiate**; le altre vedono i collegamenti già fatti come **ostacoli aggiuntivi**. Nell'esempio si è collegata prima la net **a**: il collegamento della net **b** è risultato **molto più lungo**.
+L'**ordine** in cui si collegano le net **influenza il risultato**. Le net collegate per prime sono **privilegiate**; le altre trovano i fili già fatti come **ostacoli aggiuntivi**. Nell'esempio si collega prima la net *a*, e il collegamento della net *b* diventa molto più lungo.
 
 ![[lez002-progetto-p63-ordine-net.png]]
-*Figura di [[Lez002-TecnicheDiProgetto.pdf#page=63]]. Sinistra: i pin a, a′ (blu) e b, b′ (neri) sulla griglia. Destra: a-a′ collegata per prima con un cammino a L; il collegamento b-b′ deve aggirarla con un lungo percorso a U.*
+*Figura di p.63: collegando prima a-a′, la net b-b′ deve fare un lungo giro.*
 
-🧩 Il maze routing trova il cammino minimo **per una net alla volta**, non il miglior insieme di cammini per tutte le net. Per questo i router reali usano euristiche sull'ordine (per esempio prima le net critiche per il timing) e ripercorrono le net che danno fastidio (*rip-up and reroute*, 📚).
-
-> 🎯 Esame: cosa significa riservare una direzione per layer; le due fasi dell'algoritmo di Lee e perché trova il cammino minimo; l'effetto dell'ordine delle net.
+> 🎯 Esame: una direzione per layer; propagazione e ri-tracciamento; effetto dell'ordine delle net.
 
 ## Connessioni
 
-- [[channel-routing-left-edge]]: routing dentro canali rettangolari.
-- [[piazzamento-celle-standard]]: routing sopra le celle con molti livelli di metal.
-- [[flusso-di-progetto-semicustom]]: il routing nel back-end.
+- [[channel-routing-left-edge]], [[routing-left-edge-e-maze]]
 
 ## Fonti
 
 - [[tecniche-di-progetto-vlsi]]
-- [[Lez002-TecnicheDiProgetto.pdf#page=60]] – [[Lez002-TecnicheDiProgetto.pdf#page=63]]
 
-_Aggiornato: 2026-10-02 — creazione da ingest Lez002-TecnicheDiProgetto.pdf_
+_Aggiornato: 2026-10-10 — riscritta in forma compatta_
