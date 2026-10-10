@@ -196,7 +196,7 @@ Collegamenti con le lezioni precedenti: lo schema dell'esempio è il blocco Arit
 2. [[direttive-di-compilazione-verilog]] — pp. 6–10
 3. [[descrizione-procedurale-verilog]] — pp. 11–18
 4. [[assegnamento-bloccante-e-non-bloccante]] — pp. 19–25, 40
-5. [[modello-di-esecuzione-verilog]] — pp. 26–33, 40
+5. [[modello-di-esecuzione-verilog]] — ==🟢pp. 26–33, 40==
 6. [[system-task-verilog]] — pp. 34–39
 7. [[verilog-simulazione-e-assegnamenti]] — esercizi: istanze, timescale, fronti, registro a scorrimento, output dei system task, race
 8. [[verilog-datapath-larghezza-dei-bit]] — il codice del neurone mostrato a fine lezione: crescita dei bit (8 → 16 → 17 → 10), virgola fissa, esempio numerico

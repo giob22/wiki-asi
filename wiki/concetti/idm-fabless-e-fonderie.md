@@ -1,7 +1,7 @@
 ---
 tipo: concetto
 importanza_esame: bassa
-prerequisiti: ["costi-dei-circuiti-integrati"]
+prerequisiti: []
 fonti_pdf: ["Lez001-introduzione.pdf#page=46", "Lez001-introduzione.pdf#page=47"]
 ---
 
@@ -11,32 +11,23 @@ fonti_pdf: ["Lez001-introduzione.pdf#page=46", "Lez001-introduzione.pdf#page=47"
 
 > 📄 Fonte: [[Lez001-introduzione.pdf#page=46]], [[Lez001-introduzione.pdf#page=47]]
 
-Non tutte le aziende di microelettronica hanno strutture di produzione. Esistono tre modelli:
+Non tutte le aziende di microelettronica hanno impianti di produzione.
 
-| Modello | Chi è | Esempi (slide) |
+| Modello | Chi è | Esempi |
 |---|---|---|
-| **IDM** (*Integrated Device Manufacturer*) | progetta e vende i propri chip, **realizzandoli in linee di fabbricazione interne** | Intel, Samsung, STMicroelectronics, Infineon, NXP (ex Philips) |
-| **Fabless** («prive di fabbriche») | non ha impianti di produzione; si dedica **solo a progettazione, marketing e vendita**. I chip sono realizzati da aziende terze | Qualcomm, Broadcom, NVIDIA, MediaTek, AMD, Xilinx |
-| **Fonderia di silicio** (*silicon foundry*) | ha proprie linee di *wafer processing* e **offre il servizio alle aziende fabless** | TSMC, UMC, GlobalFoundries |
+| **IDM** (*Integrated Device Manufacturer*) | progetta e vende i propri chip, **fabbricandoli in linee interne** | Intel, Samsung, STMicroelectronics, Infineon, NXP |
+| **Fabless** | **senza fabbriche**: solo progettazione, marketing e vendita; i chip li fabbricano terzi | Qualcomm, Broadcom, NVIDIA, MediaTek, AMD, Xilinx |
+| **Fonderia di silicio** | ha linee di *wafer processing* e **le offre alle aziende fabless** | TSMC, UMC, GlobalFoundries |
 
 ## Spiegazione
 
-- **Oggi solo poche compagnie** offrono la possibilità di realizzare dispositivi nelle tecnologie più spinte, a causa degli **enormi costi delle linee di produzione**.
-- Esiste un **modello ibrido**: aziende IDM che si affidano anche a fonderie quando serve **più capacità produttiva** o quando **non hanno una specifica tecnologia in casa**. Questo approccio sta guadagnando popolarità per gli elevati costi degli impianti nelle tecnologie più spinte.
+- Oggi **poche aziende** offrono le tecnologie più spinte, per gli **enormi costi** delle linee di produzione.
+- **Modello ibrido:** alcune IDM usano anche le fonderie, quando serve più capacità o una tecnologia che non hanno in casa. Questo approccio è sempre più diffuso, proprio per i costi degli impianti.
 
-🧩 Collegamento: è la stessa logica dei costi fissi ([[costi-dei-circuiti-integrati]]) applicata alle fabbriche. Un impianto per i nodi più avanzati ha costi fissi così alti che solo chi produce volumi enormi, servendo molti clienti, riesce ad ammortizzarlo. Le fonderie concentrano la domanda di tante aziende fabless. È anche il motivo per cui le librerie di celle standard sono spesso fornite dalla fonderia ([[celle-standard]], [[Lez001-introduzione.pdf#page=56]]).
-
-> 🎯 Esame: differenza fra IDM, fabless e fonderia; perché il modello fabless e ibrido è diffuso.
-
-## Connessioni
-
-- [[tecniche-di-implementazione]]: le aziende fabless progettano ASIC che le fonderie fabbricano.
-- [[celle-standard]]: le librerie pre-caratterizzate dalla fonderia.
-- [[storia-e-legge-di-moore]]: immagine dei nodi presa dal sito di TSMC, una fonderia.
+> 🎯 Esame: differenza fra IDM, fabless e fonderia.
 
 ## Fonti
 
 - [[introduzione-al-corso]]
-- [[Lez001-introduzione.pdf#page=46]], [[Lez001-introduzione.pdf#page=47]]
 
-_Aggiornato: 2026-10-02 — creazione da ingest Lez001-introduzione.pdf_
+_Aggiornato: 2026-10-10 — riscritta in forma compatta_
