@@ -171,3 +171,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - riscritte 26 pagine (concetti, entità, esercizi, fonti) delle Lezioni 7, 8, 9: solo il contenuto del PDF, niente ripetizioni, un riferimento 📄 per sezione; codice delle slide, figure chiave e incongruenze mantenuti
 - parole: Lezione 7 ≈ 14,8k → 3,9k; Lezione 8 ≈ 9,8k → 3,4k; Lezione 9 ≈ 11,8k → 4,1k (lettura ≈ 1 h a lezione)
 - [[lezioni]]: tolte tutte le sezioni «Argomenti in ordine di PDF», restano i percorsi di lettura
+
+## [2026-10-10] ristrutturazione | un file per PDF in wiki/lezioni/
+- su richiesta: ogni PDF di `raw/` ha un unico file in `wiki/lezioni/` (10 file); concetti spiegati in dettaglio, senza digressioni esterne; riferimenti alle pagine solo nei titoli di sezione
+- eliminate le cartelle `concetti/`, `entità/`, `esercizi/`, `fonti/`; riscritti `index.md`, `lezioni.md`, `overview.md`
