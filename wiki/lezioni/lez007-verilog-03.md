@@ -491,6 +491,12 @@ join
 
 Per confronto: in `begin #5 a = 1; #10 b = 1; end` b cambia a 15; in `fork #5 a = 1; #10 b = 1; join` b cambia a 10, perché i due ritardi partono insieme.
 
+![[animazione-fork-join-vs-begin-end.svg]]
+*🧩 Animazione: il cursore rosso è il tempo di simulazione.*
+- *In `begin…end` il `#10` parte solo quando finisce il `#5`, quindi b = 1 a 15 ns.*
+- *In `fork…join` i due ritardi partono entrambi a 0 ns: a = 1 a 5 ns, b = 1 a 10 ns.*
+- *Il `join` lascia proseguire solo a 10 ns, quando è finito il ramo più lento.*
+
 ### Esempio (pp. 30–31)
 ```verilog
 `timescale 1ns/1ps
