@@ -175,3 +175,6 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-10] ristrutturazione | un file per PDF in wiki/lezioni/
 - su richiesta: ogni PDF di `raw/` ha un unico file in `wiki/lezioni/` (10 file); concetti spiegati in dettaglio, senza digressioni esterne; riferimenti alle pagine solo nei titoli di sezione
 - eliminate le cartelle `concetti/`, `entità/`, `esercizi/`, `fonti/`; riscritti `index.md`, `lezioni.md`, `overview.md`
+
+## [2026-10-16] revisione | Lez007_Verilog03 confrontata pagina per pagina con il PDF
+- aggiunti i codici completi delle slide (registro, decoder, case con memoria, testbench con case, priority encoder, task my_task, funzioni, fork-join, blocchi annidati, disable di un task, file multicanale, $fscanf, esempio con commenti e $fgets/$sscanf, $readmemh) e i dettagli mancanti (dichiarazione di task e funzioni, tabella multicanale, formato di $fscanf, $fgets, $fseek, $ferror, indici degli array)
