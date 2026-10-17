@@ -19,13 +19,12 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 4. **Le porte** — [[lez004-richiami-cmos|Lezione 4]]. Con il modello switch-level ($t_p = 0.69\,RC$, $R \propto 1/W$) si stimano i ritardi e si dimensionano invertitori e porte complesse, fino al full-adder.
 5. **I cammini** — [[lez005-effort|Lezione 5]] e [[lez005-appunti-a-mano|appunti]]. Il ritardo si scrive $t_p = t_{p0}\,g\,h$. Su un cammino l'effort complessivo $F = GH$ non dipende dal sizing, e il ritardo minimo si ha con stadi di effort uguale.
 6. **La memoria** — [[lez006-latch-registri|Lezione 6]]. Latch e flip-flop, il master-slave con setup, hold e clock-to-q, e le architetture avanzate.
-7. **Il linguaggio** — [[lez007-verilog-01|Lezione 7]], [[lez007-verilog-02|Lezione 8]], [[lez007-verilog-03|Lezione 9]]. Verilog per scrivere l'RTL e i testbench: moduli e segnali, procedure e assegnamento non bloccante, modello di esecuzione, controllo di flusso, task, file e memorie.
+7. **Il linguaggio** — [[lez007-verilog-01|Lezione 7]], [[lez007-verilog-02|Lezione 8]], [[lez007-verilog-03|Lezione 9]], [[lez007-verilog-04|Lezione 10]]. Verilog per scrivere l'RTL e i testbench: moduli e segnali, procedure e assegnamento non bloccante, modello di esecuzione, controllo di flusso, task, file e memorie, ritardi, parametri e generate per le descrizioni riconfigurabili.
 
 ## Da completare
 
 - Programma ufficiale del corso: non presente nelle slide.
 - Materiale delle esercitazioni al calcolatore: fa parte dell'esame.
-- Verilog: `generate` (annunciato per le lezioni future).
 - Potenza dinamica delle porte CMOS: non ancora trattata.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_

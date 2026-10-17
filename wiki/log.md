@@ -180,3 +180,9 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - aggiunti i codici completi delle slide (registro, decoder, case con memoria, testbench con case, priority encoder, task my_task, funzioni, fork-join, blocchi annidati, disable di un task, file multicanale, $fscanf, esempio con commenti e $fgets/$sscanf, $readmemh) e i dettagli mancanti (dichiarazione di task e funzioni, tabella multicanale, formato di $fscanf, $fgets, $fseek, $ferror, indici degli array)
 
 ## [2026-10-16] figura | animazione fork-join contro begin-end (Lez007_Verilog03 p.29)
+
+## [2026-10-17] ingest | Lez007_Verilog04 (Verilog parte 4) | pagine coperte: 1-29
+- nuovo file [[lez007-verilog-04]] (Lezione 10): assign-deassign, force-release, ritardi (#delay, intra-assignment, net e assign), descrizioni riconfigurabili, `define/`ifdef, parametri e localparam, generate (loop con genvar: ripple-carry parametrico; if/case generate)
+- appunti a mano pp. 3, 5, 6, 16, 17 e p.29 (esercizio: AND di N bit ad albero con loop generate, soluzione 🧩)
+- segnalati: `reg m` con `assign` (p.11), `myNand` che calcola uno XOR (p.13)
+- 17 figure `raw/assets/lez007d-verilog-pN-*.png`
