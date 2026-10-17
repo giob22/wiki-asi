@@ -640,6 +640,74 @@ endgenerate                                end
 ```
 A differenza dell'if e del case nelle procedure, qui la condizione non sceglie **quale istruzione eseguire** durante la simulazione: sceglie **quale hardware esiste** nel circuito.
 
+### Esempio di if-generate: registro con reset sincrono o asincrono
+> 🧩 Esempio mio: le slide danno solo la sintassi.
+
+Un registro in cui un parametro, `ASYNC`, decide che tipo di reset costruire:
+```verilog
+module myReg (D, clk, rst, Q);
+  parameter nbit  = 8;
+  parameter ASYNC = 1;               // 1: reset asincrono, 0: reset sincrono
+  input  [nbit-1:0] D;
+  input  clk, rst;
+  output reg [nbit-1:0] Q;
+
+  generate
+    if (ASYNC)
+      begin : rst_asincrono          // rst nella lista degli eventi
+        always @ (posedge clk or posedge rst)
+          if (rst) Q <= {(nbit){1'b0}};
+          else     Q <= D;
+      end
+    else
+      begin : rst_sincrono           // rst controllato solo sul fronte
+        always @ (posedge clk)
+          if (rst) Q <= {(nbit){1'b0}};
+          else     Q <= D;
+      end
+  endgenerate
+endmodule
+```
+Come funziona:
+- `ASYNC` è un parametro, quindi una **costante**: il suo valore è noto durante l'elaborazione, come richiede il generate;
+- in ogni istanza **esiste uno solo** dei due `always`. L'altro non viene proprio creato: non è un `if` che si valuta a ogni fronte;
+- i nomi dei blocchi (`rst_asincrono`, `rst_sincrono`) entrano nel nome gerarchico, per esempio `r_async.rst_asincrono`.
+
+Lo stesso modulo dà due circuiti diversi, scelti nell'istanza:
+```verilog
+`timescale 1ns/1ps
+module myRegTB;
+  reg  [3:0] d;
+  reg  clk = 1'b0, rst;
+  wire [3:0] qa, qs;
+
+  myReg #(.nbit(4), .ASYNC(1)) r_async (.D(d), .clk(clk), .rst(rst), .Q(qa));
+  myReg #(.nbit(4), .ASYNC(0)) r_sync  (.D(d), .clk(clk), .rst(rst), .Q(qs));
+
+  always #5 clk = ~clk;               // fronti di salita a 5, 15, 25 ns
+
+  initial begin
+    $monitor("[%0dns] rst: %b, qa: %0d, qs: %0d", $time, rst, qa, qs);
+    d = 4'd9;  rst = 1'b0;
+    #12 rst = 1'b1;                   // 12 ns: fra due fronti
+    #6  rst = 1'b0;                   // 18 ns
+    #12 $finish;                      // 30 ns
+  end
+endmodule
+```
+Output atteso, ricavato seguendo il codice:
+```
+[0ns] rst: 0, qa: x, qs: x
+[5ns] rst: 0, qa: 9, qs: 9
+[12ns] rst: 1, qa: 0, qs: 9
+[15ns] rst: 1, qa: 0, qs: 0
+[18ns] rst: 0, qa: 0, qs: 0
+[25ns] rst: 0, qa: 9, qs: 9
+```
+- A **12 ns** rst sale fra due fronti: il registro **asincrono** (qa) va a 0 **subito**, quello **sincrono** (qs) resta a 9.
+- Al fronte di **15 ns** anche qs va a 0.
+- Al fronte di **25 ns** rst è tornato a 0, e entrambi riprendono d.
+
 ---
 
 ## 11. Esercizio dagli appunti: AND di N bit con un albero (p.29)

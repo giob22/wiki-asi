@@ -186,3 +186,5 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - appunti a mano pp. 3, 5, 6, 16, 17 e p.29 (esercizio: AND di N bit ad albero con loop generate, soluzione 🧩)
 - segnalati: `reg m` con `assign` (p.11), `myNand` che calcola uno XOR (p.13)
 - 17 figure `raw/assets/lez007d-verilog-pN-*.png`
+
+## [2026-10-17] esempio | if-generate (registro con reset sincrono o asincrono) in [[lez007-verilog-04]]
