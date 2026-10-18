@@ -637,24 +637,76 @@ Come ogni funzione, si possono usare come **operandi** in un'espressione.
 | `$stop(int_val)` | **sospende** la simulazione; l'argomento ha lo stesso significato. Nei simulatori interattivi permette di dare comandi propri del simulatore sullo stato corrente |
 
 ### Numeri casuali (pp. 38–40)
-- Verilog ha alcuni generatori di numeri **pseudo-casuali** che restituiscono interi. Il più usato è **`$random(seed)`**:
-  - restituisce un **intero con segno** a ogni chiamata;
-  - il **seed** è un parametro **inout opzionale**. Può essere un integer, un reg o una variabile time, **non una costante**. A ogni chiamata viene calcolato un nuovo valore del seed;
-  - i valori sono **uniformi** fra LONG_MIN e LONG_MAX, il minimo (negativo) e il massimo (positivo) di un intero a 32 bit. La slide scrive per refuso «LOG_MIN».
-- Con l'operatore modulo `%` e la concatenazione `{}` si cambia l'intervallo (p.39):
-  - **`$random % b`**, con b > 0, dà numeri in **[−b+1, b−1]**: il resto ha il segno del numero casuale;
-  - **`{$random} % b`** dà numeri in **[0, b−1]**: la concatenazione rende il numero unsigned, quindi il resto è sempre positivo.
-- Altre distribuzioni (p.40):
-  - `$dist_uniform(seed, start, end)`;
-  - `$dist_normal(seed, mean, standard_deviation)`;
-  - `$dist_exponential(seed, mean)`;
-  - `$dist_poisson(seed, mean)`;
-  - `$dist_chi_square(seed, degree_of_freedom)`;
-  - `$dist_t(seed, degree_of_freedom)`;
-  - `$dist_erlang(seed, k_stage, mean)`.
+Verilog ha dei generatori di numeri **pseudo-casuali**, che restituiscono **interi**. Nei testbench servono a generare ingressi di prova senza scriverli a mano. Sono «pseudo» perché la sequenza è calcolata da un algoritmo a partire da un valore iniziale, il **seed**: non è davvero casuale, ed è proprio questo che la rende ripetibile.
 
-  Tutti gli argomenti sono **interi**; mean, degree_of_freedom e k_stage devono essere **maggiori di 0**.
-- Queste funzioni restituiscono **sempre lo stesso valore a parità di seed**. Così la simulazione è **ripetibile**, e il debug è più facile.
+#### $random (p.38)
+```verilog
+integer seed, x;
+seed = 5;              // il seed deve essere una variabile
+x = $random(seed);     // un nuovo numero casuale; seed viene aggiornato
+x = $random;           // senza argomento: il simulatore usa un seed interno
+```
+- **Il risultato** è un intero **con segno a 32 bit**. I valori sono **uniformi** su tutto l'intervallo degli interi a 32 bit, da LONG_MIN (il minimo, negativo) a LONG_MAX (il massimo, positivo). La slide scrive per refuso «LOG_MIN».
+- **Il seed** è un argomento **inout** e **opzionale**:
+  - la funzione lo **legge** per calcolare il numero, e poi ci **scrive** il seed nuovo. Così la chiamata successiva dà un numero diverso;
+  - proprio perché ci deve scrivere, il seed deve essere una **variabile**: un `integer`, un `reg` o un `time`. **Non può essere una costante**: `$random(5)` dà errore.
+
+#### Quanti bit restano: la dimensione della variabile
+Il risultato di `$random` è a 32 bit, ma quando lo si assegna a una variabile **prende la dimensione di quella variabile**. Se la variabile è più stretta, si tengono solo i **bit meno significativi** e gli altri si perdono:
+
+```verilog
+reg        [3:0] r4;      // 4 bit senza segno
+reg signed [3:0] s4;      // 4 bit con segno
+reg              b1;      // 1 bit
+
+r4 = $random(seed);       // 4 bit bassi: un valore da 0 a 15
+s4 = $random(seed);       // 4 bit bassi letti in complemento a 2: da -8 a 7
+b1 = $random(seed);       // solo il bit 0: 0 oppure 1
+```
+
+È il modo più semplice per avere un numero casuale **su un numero di bit preciso**: per esempio un ingresso casuale per un circuito a 8 bit si genera con `reg [7:0] din; din = $random(seed);`. I bit bassi sono uniformi come il numero intero, quindi anche il valore troncato è uniforme.
+
+#### Cambiare l'intervallo con % e {} (p.39)
+Spesso serve un numero in un intervallo preciso, per esempio da 0 a 5. Si usano l'operatore **modulo** `%` e la **concatenazione** `{}`:
+
+| Espressione | Intervallo (b > 0) | Perché |
+|---|---|---|
+| `$random % b` | da **−(b−1)** a **b−1** | `$random` è con segno, e in Verilog il resto di `%` ha il **segno del primo operando**: se il numero casuale è negativo, anche il resto lo è |
+| `{$random} % b` | da **0** a **b−1** | il risultato di una concatenazione è sempre **unsigned**: le graffe trasformano il numero in un positivo a 32 bit, e il resto non può più essere negativo |
+
+Esempio con b = 6:
+```verilog
+x = $random(seed) % 6;      // un valore da -5 a 5
+x = {$random(seed)} % 6;    // un valore da 0 a 5, come un dado da 0 a 5
+```
+Per un intervallo che non parte da 0 basta sommare: `1 + {$random(seed)} % 6` dà un valore da 1 a 6.
+
+#### Le altre distribuzioni (p.40)
+`$random` dà valori **uniformi**. Per avere valori con altre distribuzioni di probabilità ci sono queste funzioni:
+
+| Funzione | Distribuzione |
+|---|---|
+| `$dist_uniform(seed, start, end)` | uniforme fra start ed end |
+| `$dist_normal(seed, mean, standard_deviation)` | normale (gaussiana) con media e deviazione standard date |
+| `$dist_exponential(seed, mean)` | esponenziale con la media data |
+| `$dist_poisson(seed, mean)` | di Poisson con la media data |
+| `$dist_chi_square(seed, degree_of_freedom)` | chi-quadro con i gradi di libertà dati |
+| `$dist_t(seed, degree_of_freedom)` | t di Student con i gradi di libertà dati |
+| `$dist_erlang(seed, k_stage, mean)` | di Erlang con k_stage stadi e la media data |
+
+- **Tutti gli argomenti sono interi**, e anche il risultato è un intero.
+- mean, degree_of_freedom e k_stage devono essere **maggiori di 0**.
+- Il seed funziona come in `$random`: è una variabile, e viene aggiornato a ogni chiamata.
+
+#### Ripetibilità (p.40)
+Queste funzioni restituiscono **sempre lo stesso valore a parità di seed**. Se si rilancia la simulazione con lo stesso seed iniziale, si ottiene **la stessa sequenza** di numeri.
+
+È una scelta voluta: se un test casuale trova un errore, rilanciando la simulazione l'errore si ripresenta identico, e lo si può cercare. Per provare sequenze diverse basta cambiare il seed iniziale.
+```verilog
+seed = 10;  a = $random(seed);  b = $random(seed);   // una certa coppia di valori
+seed = 10;  c = $random(seed);  d = $random(seed);   // c = a e d = b: stessa sequenza
+seed = 11;  e = $random(seed);                       // seed diverso: sequenza diversa
+```
 
 ### Funzioni matematiche (p.41)
 

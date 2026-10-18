@@ -188,3 +188,5 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - 17 figure `raw/assets/lez007d-verilog-pN-*.png`
 
 ## [2026-10-17] esempio | if-generate (registro con reset sincrono o asincrono) in [[lez007-verilog-04]]
+
+## [2026-10-18] revisione | numeri casuali in [[lez007-verilog-03]]: riscritta la sezione; aggiunta la troncatura alla dimensione della variabile
