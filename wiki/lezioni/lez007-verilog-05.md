@@ -130,7 +130,11 @@ La parte combinatoria realizza **due funzioni**:
 ![[lez007e-verilog-p12-implementazione.png]]
 *p.12: Mealy (in alto) e Moore (in basso). In entrambe la logica F calcola lo stato successivo, la memoria lo campiona sul clock, la logica G calcola le uscite. Nella Mealy l'ingresso arriva anche a G, attraverso il filo in alto.*
 
-✍️ Appunti di p.12: accanto alla Mealy «macchina combinatoria», accanto alla Moore «macchina sequenziale». Nella Mealy esiste un cammino **solo combinatorio** dall'ingresso all'uscita; nella Moore fra ingresso e uscita c'è sempre il registro di stato.
+**Entrambe sono macchine sequenziali**: tutte e due hanno il registro di stato, e lo stato cambia solo sul fronte di clock. La differenza sta in **cosa arriva alla logica G**:
+- **Mealy:** a G arrivano lo stato **e l'ingresso**, attraverso il filo in alto che salta F e la memoria. Esiste quindi un cammino **solo combinatorio** dall'ingresso all'uscita: se l'ingresso cambia, l'uscita cambia subito, senza aspettare il clock;
+- **Moore:** a G arriva **solo lo stato**. Fra ingresso e uscita c'è sempre il registro: l'uscita può cambiare solo dopo un fronte di clock.
+
+✍️ Gli appunti scrivono «macchina combinatoria» accanto alla Mealy e «macchina sequenziale» accanto alla Moore. Va letto in questo senso: nella Mealy l'**uscita** ha anche una dipendenza combinatoria dall'ingresso, mentre nella Moore è legata solo allo stato. La Mealy come macchina resta sequenziale.
 
 ### Il problema della Mealy (p.13)
 Se una macchina di Mealy ne alimenta un'altra, i segnali di ingresso e uscita possono formare un **anello asincrono**, detto anche **anello combinatorio**. Tutto il circuito diventa asincrono: i segnali **non raggiungono mai uno stato stazionario**.
