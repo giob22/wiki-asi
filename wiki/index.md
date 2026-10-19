@@ -19,6 +19,7 @@
 | [[lez007-verilog-02]] | Lez007_Verilog02.pdf | Verilog: direttive, procedure, bloccante e non bloccante, modello di esecuzione, stampe, il neurone |
 | [[lez007-verilog-03]] | Lez007_Verilog03.pdf | Verilog: if e case, task e funzioni, fork-join, funzioni di sistema, file, memorie |
 | [[lez007-verilog-04]] | Lez007_Verilog04.pdf | Verilog: assign-deassign, force-release, ritardi, `define e `ifdef, parametri, generate |
+| [[lez007-verilog-05]] | Lez007_Verilog05.pdf | macchine a stati finiti: Moore e Mealy, F e G, codifica degli stati, FSM in Verilog a 3 e 2 blocchi, tolleranza ai guasti |
 
 ## Altro
 

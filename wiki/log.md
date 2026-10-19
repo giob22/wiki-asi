@@ -190,3 +190,9 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-10-17] esempio | if-generate (registro con reset sincrono o asincrono) in [[lez007-verilog-04]]
 
 ## [2026-10-18] revisione | numeri casuali in [[lez007-verilog-03]]: riscritta la sezione; aggiunta la troncatura alla dimensione della variabile
+
+## [2026-10-19] ingest | Lez007_Verilog05 (FSM) | pagine coperte: 1-38
+- nuovo file [[lez007-verilog-05]] (Lezione 11): definizione di FSM, Moore e Mealy, grafo e tabella, F e G, problema della Mealy e uscite sincrone, codifiche (binaria, one-hot, zero-one-hot, Gray, output), FSM in Verilog a 3 e 2 blocchi, esempio Moore e Mealy del riconoscitore di sequenza (codice trascritto dalle immagini), ingressi vettoriali, tolleranza ai guasti
+- appunti a mano pp. 3, 9, 38 e annotazioni sulle slide; p.38: esercizio sulla FSM di controllo di una catena GAIN–AMP–NR («da fare per domani»)
+- segnalati: transizioni con 0 di S3 e S4 nella Mealy diverse dalle specifiche dell'esempio 1 (p.29); `case {…}` senza parentesi e nomi con spazi (pp. 35, 37)
+- 14 figure `raw/assets/lez007e-verilog-*`

@@ -20,6 +20,7 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 5. **I cammini** — [[lez005-effort|Lezione 5]] e [[lez005-appunti-a-mano|appunti]]. Il ritardo si scrive $t_p = t_{p0}\,g\,h$. Su un cammino l'effort complessivo $F = GH$ non dipende dal sizing, e il ritardo minimo si ha con stadi di effort uguale.
 6. **La memoria** — [[lez006-latch-registri|Lezione 6]]. Latch e flip-flop, il master-slave con setup, hold e clock-to-q, e le architetture avanzate.
 7. **Il linguaggio** — [[lez007-verilog-01|Lezione 7]], [[lez007-verilog-02|Lezione 8]], [[lez007-verilog-03|Lezione 9]], [[lez007-verilog-04|Lezione 10]]. Verilog per scrivere l'RTL e i testbench: moduli e segnali, procedure e assegnamento non bloccante, modello di esecuzione, controllo di flusso, task, file e memorie, ritardi, parametri e generate per le descrizioni riconfigurabili.
+8. **Le macchine a stati finiti** — [[lez007-verilog-05|Lezione 11]]. Moore e Mealy, registro di stato e funzioni F e G, codifica degli stati, descrizione in Verilog con due o tre blocchi procedurali.
 
 ## Da completare
 

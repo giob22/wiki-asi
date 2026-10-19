@@ -14,5 +14,6 @@ Ogni PDF del corso ha **un solo file** nella cartella `lezioni/`. Si leggono in 
 | 8 | Verilog (parte 2) | [[lez007-verilog-02]] |
 | 9 | Verilog (parte 3) | [[lez007-verilog-03]] |
 | 10 | Verilog (parte 4) | [[lez007-verilog-04]] |
+| 11 | Verilog (parte 5): macchine a stati finiti | [[lez007-verilog-05]] |
 
 _Aggiornato: 2026-10-10 — un file per PDF_
