@@ -1,783 +1,875 @@
 ---
-tipo: esame
-titolo: "Ripasso — porte logiche, ritardi, effort, latch e flip-flop, interconnessioni e disturbi"
-fonti_raw: ["Lez003-MOS.pdf", "Lez004-Richiami CMOS.pdf", "Lez005-effort.pdf", "lezione5_appunti_a_mano.pdf", "Lezione4.pdf", "Lez006-latch-registri.pdf", "Lez008-interconnessioni.pdf", "Lez002-TecnicheDiProgetto.pdf", "Appunti Architetture Digitali e Testabilita.pdf"]
+tipo: ripasso
+argomenti: [porta CMOS, ritardo di propagazione, modello switch-level, FO4, electrical effort, logical effort, dimensionamento ottimo, latch, flip-flop, interconnessioni, Elmore, ripetitori, crosstalk, scaling, potenza e glitch]
+fonti: ["Lez003-MOS.pdf", "Lez004-Richiami CMOS.pdf", "Lez005-effort.pdf", "lezione5_appunti_a_mano.pdf", "Lezione4.pdf", "Lez006-latch-registri.pdf", "Lez008-interconnessioni.pdf", "Lez002-TecnicheDiProgetto.pdf", "Appunti Architetture Digitali e Testabilita.pdf"]
 ---
 
-# Ripasso — porte logiche, ritardi, effort, latch e flip-flop, interconnessioni e disturbi
+# Ripasso — Porte logiche, ritardi, effort, latch e flip-flop, interconnessioni e disturbi
 
-> Tutto il contenuto viene dai PDF in `raw/`. Ogni sezione indica nel titolo da quale PDF e da quali pagine viene (numero di pagina del PDF: nella Lez008 è più alto del numero di slide, perché il PDF contiene pagine di appunti). Le parti tratte da **appunti a mano** sono segnate ✍️: possono contenere errori di trascrizione.
->
-> Il filo che lega gli argomenti è uno solo: **quanto tempo impiega un segnale ad andare da un registro al successivo**. Questo tempo dipende da:
-> - le porte attraversate (parti 1–3);
-> - i fili che le collegano (parte 5);
-> - i disturbi fra fili vicini (parte 6);
-> - i registri ai due estremi (parte 4).
+Questo ripasso raccoglie in un unico percorso tutto ciò che i PDF di `raw/` dicono su come si calcola e si riduce il **ritardo** di un circuito digitale CMOS: dalla singola porta, al cammino di porte, agli elementi di memoria che lo delimitano, fino ai fili che collegano le porte e ai disturbi che si scambiano.
 
-## Indice
+Le sezioni seguono l'ordine logico del ragionamento. Nel titolo di ogni sezione c'è il PDF da cui viene. Gli appunti a mano sono segnati con ✍️ (da verificare).
 
-1. [Porta CMOS e ritardo di propagazione](#1-porta-cmos-e-ritardo-di-propagazione)
-2. [Porte complesse e dimensionamento](#2-porte-complesse-e-dimensionamento)
-3. [Electrical e logical effort](#3-electrical-e-logical-effort)
-4. [Latch e flip-flop](#4-latch-e-flip-flop)
-5. [Interconnessioni e ritardo](#5-interconnessioni-e-ritardo)
-6. [Disturbi: crosstalk, glitch, problemi del clock](#6-disturbi-crosstalk-glitch-problemi-del-clock)
-7. [Formulario](#7-formulario)
-8. [Domande di ripasso](#8-domande-di-ripasso)
+| Blocco | PDF |
+|---|---|
+| Porta CMOS e ritardo | Lez004, Lez003 (α-power, temperatura, leakage), Lezione4.pdf ✍️ |
+| Electrical e logical effort | Lez005, lezione5_appunti_a_mano.pdf ✍️, Lezione4.pdf ✍️ |
+| Latch e flip-flop | Lez006 (slide e appunti a mano ✍️) |
+| Interconnessioni e disturbi | Lez008 (slide e annotazioni a mano ✍️), Lez002 |
+| Potenza e glitch | Lezione4.pdf ✍️, Appunti Architetture Digitali e Testabilità ✍️, Lez003 |
+
+**Argomenti aggiunti a contorno**, perché senza di loro i temi richiesti restano incompleti:
+- il **modello α-power** del MOS, da cui nasce la resistenza equivalente;
+- la **capacità di gate**, che è il carico di ogni porta;
+- **temperatura** e **corrente di OFF**;
+- il **full-adder** e il **ripple-carry**, l'esempio guida del logical effort;
+- la **metastabilità**;
+- il **clock skew** e la distribuzione del clock;
+- la stima dei fili in sintesi (**wireload model**, **sintesi fisica**);
+- la **potenza dinamica** e i **glitch**, che dipendono dagli stessi ritardi.
 
 ---
 
-## 1. Porta CMOS e ritardo di propagazione
-
-### 1.1 La porta CMOS e l'invertitore (Lez004 pp. 2–3)
+## 1. La porta logica CMOS (Lez004 pp. 2–3)
 
 Una porta CMOS ha due reti:
-- una **rete di pull-up** di **PMOS**, che porta l'uscita a 1;
-- una **rete di pull-down** di **NMOS**, che porta l'uscita a 0.
+- una **rete di pull-up** fatta di **PMOS**, che porta l'uscita a **1**;
+- una **rete di pull-down** fatta di **NMOS**, che porta l'uscita a **0**.
 
-**Per ogni combinazione degli ingressi conduce una sola delle due reti.** Questo garantisce:
-- uscita esattamente $V_{DD}$ oppure 0;
-- potenza statica minima.
+**Per ogni combinazione degli ingressi conduce una sola delle due reti**, e l'altra è interdetta. Questo garantisce due cose:
+- l'uscita vale esattamente $V_{DD}$ oppure 0;
+- la potenza statica è minima, perché non c'è mai un cammino diretto fra alimentazione e massa.
 
-Ogni ingresso pilota **entrambe** le reti.
-
-**Invertitore:** un PMOS di pull-up e un NMOS di pull-down. I livelli logici sono $V_{OH} = V_{DD}$ e $V_{OL} = 0$, qualunque siano le dimensioni dei MOS. Lo studio di una porta complessa si riconduce a quello di un **invertitore equivalente**.
+Ogni ingresso pilota **sia** la rete di pull-up **sia** quella di pull-down: per questo un ingresso «vede» il gate di un NMOS e il gate di un PMOS.
 
 ![[lez004-cmos-p2-porta-cmos-pun-pdn.png]]
+*Lez004 p.2: rete di pull-up e rete di pull-down.*
 
-### 1.2 Definizione del ritardo (Lez004 p.4)
+**L'invertitore** è il caso più semplice: un PMOS come pull-up e un NMOS come pull-down. I livelli logici sono $V_{OH} = V_{DD}$ e $V_{OL} = 0$, **qualunque siano le dimensioni** dei transistori. Lo studio di una porta complessa si riconduce sempre a quello di un **invertitore equivalente**.
 
-- Livello di riferimento: $(V_{OH}+V_{OL})/2 = V_{DD}/2$.
-- Il ritardo va dall'istante in cui l'**ingresso** attraversa $V_{DD}/2$ all'istante in cui l'**uscita** lo attraversa.
-- Le due commutazioni dell'uscita hanno ritardi diversi:
-  - $t_{pLH}$: uscita da 0 a 1;
-  - $t_{pHL}$: uscita da 1 a 0.
+![[lez004-cmos-p3-inverter.png]]
+*Lez004 p.3: l'invertitore CMOS.*
 
-$$t_p = \frac{t_{pLH} + t_{pHL}}{2}$$
-
-![[lez004-cmos-p4-ritardo-definizioni.png]]
-
-### 1.3 Stima a corrente costante (Lez004 pp. 5–7; modello del MOS da Lez003 pp. 24–28)
-
-- **$t_{pLH}$:** la capacità d'uscita si **carica attraverso il PMOS**, mentre l'NMOS è spento.
-- **$t_{pHL}$:** si **scarica attraverso l'NMOS**, mentre il PMOS è spento.
-
-Si suppone che il MOS acceso resti **in saturazione** per tutta la commutazione. Con il modello α-power della Lez003, trascurando $(1+\lambda V_{SD})$, la corrente è costante:
-$$I_P = B_P\,(V_{DD}-|V_{TP}|)^{\alpha_P} = \text{cost.}$$
-
-Dalla legge del condensatore $i = C\,dv/dt$, con corrente costante l'uscita varia linearmente. Sostituendo la derivata con il rapporto incrementale, $I_P = C\,\Delta V/\Delta T$, quindi $\Delta T = C\,\Delta V/I_P$, con $\Delta V = V_{DD}/2$:
-
-$$t_{pLH} \simeq C\,\frac{V_{DD}/2}{B_P\,(V_{DD}-|V_{TP}|)^{\alpha_P}},\qquad t_{pHL} \simeq C\,\frac{V_{DD}/2}{B_N\,(V_{DD}-V_{TN})^{\alpha_N}}$$
-
-Da dove viene la corrente (Lez003):
-- **$B$ è proporzionale a $W$**, perché $L$ è sempre la minima della tecnologia (Lez003 p.28);
-- **$\alpha$ è fra 1 e 2**, e si avvicina a 1 nei dispositivi a canale corto per la saturazione della velocità (Lez003 p.26).
-
-![[lez004-cmos-p5-carica-scarica.png]]
-
-### 1.4 Il modello switch-level (Lez004 pp. 8–11)
-
-Ogni MOS si vede come **un interruttore in serie a una resistenza equivalente** ($R_N$ o $R_P$).
-
-Nella salita la capacità si carica attraverso $R_P$:
-$$v_O(t) = V_{DD}\left(1 - e^{-t/(R_PC)}\right)$$
-
-Imponendo $v_O = V_{DD}/2$ si ha $e^{-t/R_PC} = 1/2$, quindi $t_{pLH} = R_PC\ln 2$:
-
-> 🧮 $$t_{pLH} = 0.69\,R_P\,C,\qquad t_{pHL} = 0.69\,R_N\,C$$
-
-Uguagliando queste espressioni alla stima a corrente costante si ricava la resistenza equivalente:
-
-> 🧮 $$R_P = \frac{t_{pLH}}{0.69\,C} \simeq \frac{V_{DD}}{1.4\,B_P\,(V_{DD}-|V_{TP}|)^{\alpha_P}} = \frac{V_{DD}}{1.4\,I_{satp}},\qquad R_N \simeq \frac{V_{DD}}{1.4\,I_{satn}}$$
-
-**Le $R$ sono inversamente proporzionali a $B$, quindi inversamente proporzionali a $W/L$.** Per stimare i ritardi i MOS si possono trattare come **resistenze** che diminuiscono quando il MOS si allarga.
-
-![[lez004-cmos-p9-rc-carica.png]]
-
-### 1.5 Invertitore simmetrico (Lez004 p.12)
-
-- Conviene avere $t_{pLH} \simeq t_{pHL}$, quindi **$R_P \approx R_N$**.
-- Le **lacune hanno mobilità minore** degli elettroni, quindi il PMOS deve essere più largo:
-
-$$R_P \approx R_N \iff (W/L)_P \approx 2\,(W/L)_N$$
-
-Il fattore dipende dalla tecnologia; **nel corso si usa 2**. La slide scrive per refuso «$2(W/L)_P$».
-
-### 1.6 Capacità di carico (Lez004 p.13)
-
-Il carico di una porta (il **driver**) ha due parti:
-- **$C_W$**, la capacità delle **interconnessioni**: dipende dalla lunghezza dei fili, dai livelli di metal, ecc. (parte 5);
-- **$C_G$**, la capacità dei **gate pilotati** (il fan-out):
-
-$$C_G = \sum_i W_i L_i C'_{ox}$$
-
-La somma si estende a tutti i MOS pilotati dal driver. $C'_{ox} = \varepsilon_{ox}/t_{ox}$ è la capacità di gate per unità di area (Lez003 p.6).
-
-![[lez004-cmos-p13-capacita-carico.png]]
-
-### 1.7 Dimensionamento dei dispositivi (Lez004 pp. 14–15)
-
-- **$L$** si sceglie **minima**. Ha solo effetti positivi:
-  - riduce la $R$ del driver;
-  - riduce la $C_G$ offerta al fan-out;
-  - riduce l'area.
-- **$W$** è il **grado di libertà**, in un compromesso:
-  - aumentando $W$ la resistenza del driver diminuisce;
-  - ma aumenta la capacità offerta alla porta a monte, e aumenta l'area.
-- Della stessa porta esistono versioni **1x, 2x, 5x…**:
-  - quelle grandi servono a pilotare carichi elevati;
-  - quelle piccole a presentare poca capacità.
-
-  Per esempio l'invertitore 1x ha NMOS $W_o$ e PMOS $2W_o$; il 5x ha $5W_o$ e $10W_o$.
-
-![[lez004-cmos-p15-invertitori-1x-2x-5x.png]]
-
-### 1.8 Esempio numerico e FO4 (Lez004 pp. 16–20)
-
-**Dati:** $L_{min}$ = 32 nm, $V_{DD}$ = 1 V, $W_o$ = 64 nm. L'NMOS 64/32 nm ha $I_{satn}$ = 100 µA; il PMOS è largo il doppio per dare la stessa corrente; $C_{G,N}$ = 0.12 fF.
-
-1. **Resistenza dell'invertitore 1x:**
-   $$R_N = \frac{V_{DD}}{1.4\,I_{satn}} = \frac{1\ \text{V}}{1.4 \times 100\ \mu\text{A}} = 7.1\ \text{k}\Omega,\qquad R_P \simeq R_N$$
-2. **Capacità d'ingresso:** il PMOS è largo il doppio, quindi $C_{go} = 3\,C_{G,N} = 0.36$ fF.
-3. **Carico di 4 fF:** $t_p \simeq 0.69 \times 7.1\ \text{k}\Omega \times 4\ \text{fF} \simeq 19.6$ ps.
-4. **FO4**, il ritardo di un invertitore che pilota **4 invertitori identici**:
-   $$C_L = 4\,C_{go} = 1.44\ \text{fF},\qquad FO4 \simeq 0.69 \times 7.1\ \text{k}\Omega \times 1.44\ \text{fF} \simeq 7.1\ \text{ps}$$
-   - **Il FO4 non dipende da $W_o$:** ingrandendo tutto, $R$ diminuisce e $C_L$ aumenta dello stesso fattore. È un **parametro della tecnologia**.
-   - Il ritardo di una porta, oggi, è di una decina di ps.
-5. **Due stadi con fili** (p.20): un invertitore 1x pilota un 3x; i fili valgono 4 fF dopo il primo stadio e 12 fF dopo il secondo.
-   - Stadio 1: $C_{L1} = 4 + 3 \times 0.36 = 5.05$ fF (il conto esatto dà 5.08), $t_{p1}$ = 24.7 ps.
-   - Stadio 2: $R_2 = 7.1/3 = 2.37$ kΩ, $C_{L2}$ = 12 fF, $t_{p2}$ = 19.6 ps.
-
-![[lez004-cmos-p20-esempio-due-stadi.png]]
-
-### 1.9 Limiti della stima: tempi di salita e di discesa (Lez004 pp. 21–22; Lez002 p.34)
-
-- La **simulazione** dell'esempio a due stadi mostra il secondo stadio **più lento** del primo, al contrario del calcolo.
-- Il motivo: il secondo stadio è pilotato da un ingresso **non ideale**, con tempi di salita e discesa non trascurabili, e questo **aumenta sensibilmente il ritardo**.
-- Definizioni:
-  - **$t_{FALL}$:** tempo per passare dal 90 % al 10 % del valore massimo;
-  - **$t_{RISE}$:** tempo per passare dal 10 % al 90 %.
-- **Come lo considerano i tool (Lez002 p.34):** le librerie di celle danno il ritardo come $t_p = t_0 + k_C\,C + k_T\,T$, dove $C$ è la capacità di carico e $T$ il tempo di salita/discesa dell'ingresso. Il ritardo cresce sia con il carico sia con la lentezza dell'ingresso.
-
-![[lez004-cmos-p21-simulazione-due-stadi.png]]
-
-### 1.10 La temperatura (Lez003 p.33)
-
-Quando la temperatura aumenta ci sono due effetti opposti sulla corrente, quindi sulla velocità:
-- **mobilità e velocità dei portatori diminuiscono**: $I_{sat}$ diminuisce e le porte rallentano;
-- **la soglia diminuisce**: $I_{sat}$ aumenta e le porte accelerano.
-
-Se prevale il primo, il caso critico per la velocità è la **temperatura massima**; se prevale il secondo, la **minima**. **Nelle ultime generazioni tende a prevalere il secondo.**
-
----
-
-## 2. Porte complesse e dimensionamento
-
-### 2.1 Sintesi per ispezione (Lez004 pp. 23–24)
-
-Si realizzano bene le funzioni **AND-OR-INVERT** e **OR-AND-INVERT**. Si procede fino a blocchi comandati da un solo segnale, cioè un solo MOS:
+### Porte complesse (Lez004 pp. 23–24)
+In CMOS si realizzano bene le funzioni **AND-OR-INVERT** e **OR-AND-INVERT**. Lo schema si ricava per ispezione della funzione:
 
 | | AND | OR |
 |---|---|---|
 | **Pull-down** (NMOS) | serie | parallelo |
 | **Pull-up** (PMOS) | parallelo | serie |
 
-Esempio: $Y = \overline{A + BCD}$.
-- **Pull-down:** A in parallelo alla serie B–C–D.
-- **Pull-up:** A in serie al parallelo B ‖ C ‖ D.
+Si procede finché ogni blocco è comandato da un solo segnale, cioè è un solo transistore. Esempio: $Y = \overline{A + BCD}$ ha come pull-down l'NMOS A in parallelo alla serie B–C–D, e come pull-up il PMOS A in serie al parallelo B ‖ C ‖ D.
 
-### 2.2 Dimensionamento sul cammino peggiore (Lez004 pp. 25–28)
-
-**Obiettivo:** la porta deve avere la **stessa resistenza $R$** dell'invertitore di riferimento, cioè lo stesso ritardo. In ogni rete il **cammino con più MOS in serie** deve valere $R$.
-
-Esempio: $Y = \overline{A + B + CD}$.
-
-| MOS | Cammino peggiore | Resistenza | $W$ (gate 1x) |
-|---|---|---|---|
-| NMOS A, B | da soli | $R$ | $W_o$ |
-| NMOS C, D | serie di 2 | $R/2$ | $2W_o$ |
-| PMOS A, B, C, D | serie di 3 (A-B-C, A-B-D) | $R/3$ | $6W_o$ (il PMOS vale il doppio) |
-
-Le versioni **2x** e **4x** si ottengono moltiplicando tutte le $W$.
-
-![[lez004-cmos-p27-dimensionamento-w.png]]
-
-### 2.3 Il full-adder (Lez004 pp. 29–36)
-
-$$C_{out} = ab + ac + bc = c\,(a+b) + ab,\qquad S = \overline{C_{out}}\,(a+b+c) + abc$$
-
-- $S$ è uno **XOR**, che non si realizza facilmente in CMOS: per questo si esprime usando $C_{out}$.
-- **Cella del riporto:** dopo una semplificazione, pull-up e pull-down sono identici, con **al massimo 2 MOS in serie** (prima erano 3 PMOS). Il dimensionamento minimo è NMOS $2W_o$, PMOS $4W_o$.
-- **Cella della somma:** al massimo **3 MOS in serie** (prima 4).
-- Ognuna è seguita da un **invertitore** («AOI + inverter»).
-
-![[lez004-cmos-p32-cout-ottimizzato.png]]
+![[lez004-cmos-p24-porta-complessa-esempio.png]]
+*Lez004 p.24: costruzione della porta complessa.*
 
 ---
 
-## 3. Electrical e logical effort
+## 2. Il transistore visto dal ritardo (Lez003 pp. 5–6, 24–28)
 
-> A cosa serve (Lez005 p.2): stimare **in modo semplice** il ritardo di un cammino di più porte, e trovare il **dimensionamento** che lo **minimizza**. Il punto di partenza è il modello switch-level.
+Per stimare il ritardo servono due cose del MOS: **quanta corrente** eroga e **quanta capacità** offre al circuito che lo pilota.
 
-### 3.1 Electrical effort e ritardo intrinseco (Lez005 pp. 3–5; appunti Lez005 p.1)
+### La capacità di gate (Lez003 p.6)
+Gate, ossido e canale formano un condensatore a facce piane e parallele:
+$$C_G = \varepsilon_{ox}\,\frac{WL}{t_{ox}} = WL\,C'_{ox},\qquad C'_{ox} = \frac{\varepsilon_{ox}}{t_{ox}}$$
+- $C'_{ox}$ è la capacità per unità di area: dipende solo dalla tecnologia.
+- $WL$ dipende dal progetto.
 
-- Riferimento: l'**invertitore simmetrico ad area minima** (NMOS $W_o$, PMOS $2W_o$), con resistenza $R_o$.
-- La sua capacità d'ingresso è $C_{go} = 3\,C'_{ox}W_oL$. Il fattore 3 dipende solo dalla tecnologia, perché viene dal rapporto fra le correnti di NMOS e PMOS.
+### $L$ minima, $W$ libera (Lez003 p.5, Lez004 p.14)
+- In CMOS **tutti i MOS hanno la $L$ minima** della tecnologia. Ridurre $L$ ha solo effetti positivi: diminuisce la resistenza del driver, diminuisce la capacità di gate offerta al fan-out, diminuisce l'area.
+- **$W$ è l'unico grado di libertà** del progettista, ed è un compromesso:
+  - aumentando $W$ la resistenza del driver diminuisce;
+  - ma aumentano la capacità offerta alla porta a monte e l'ingombro.
 
-Moltiplicando e dividendo per $C_{go}$:
-$$t_p = 0.69\,R_oC_L = 0.69\,R_oC_{go}\cdot\frac{C_L}{C_{go}}$$
+### La corrente: il modello α-power (Lez003 pp. 24–28)
+È il modello empirico che descrive i dispositivi a canale corto:
+$$I_{sat} = B\,(V_{GS}-V_T)^{\alpha}\,(1+\lambda V_{DS}),\qquad V_{DS,sat} = D\,(V_{GS}-V_T)^{\alpha/2}$$
+- $1 \le \alpha \le 2$, e $\alpha \to 1$ al diminuire di $L$ (velocità dei portatori saturata);
+- con $\alpha = 2$, $B = K/2$, $D = 1$ si ritrova il modello del primo ordine;
+- il termine $(1+\lambda V_{DS})$ descrive la crescita della corrente in saturazione, dovuta soprattutto al DIBL;
+- **$B$ è proporzionale a $W/L$**, quindi, con $L$ fissa, **a $W$**.
 
-> 🧮 $$t_{p0} = 0.69\,R_oC_{go},\qquad h = \frac{C_L}{C_{in}},\qquad t_p = t_{p0}\,h$$
+Il PMOS usa le stesse equazioni con $V_{SG}$, $V_{SD}$ e $|V_{TP}|$ al posto di $V_{GS}$, $V_{DS}$ e $V_T$ (Lez003 pp. 31–32).
 
-- **$t_{p0}$, ritardo intrinseco:** il ritardo di un invertitore caricato da un invertitore identico, senza fili ($h = 1$). Dipende **solo dalla tecnologia**. Poiché il FO4 ha $h = 4$, si ha **$t_{p0} = FO4/4$**: con i dati della Lez004 vale 1.8 ps.
-- **$h$, electrical effort:** carico diviso capacità d'ingresso della porta. **Dipende dal dimensionamento.**
-- **Ingrandire di $x$:** $R_o \to R_o/x$ e $C_{in} = x\,C_{go}$. La formula resta $t_p = t_{p0}\,C_L/C_{in}$, e $h$ diminuisce. La porta diventa più veloce, ma carica di più chi la pilota.
+---
 
-✍️ Appunti: «non ho bisogno di conoscere $R$». Con il metodo a effort basta il ritardo intrinseco della tecnologia.
+## 3. Il ritardo di propagazione (Lez004 pp. 4–7)
 
-### 3.2 Logical effort (Lez005 pp. 6–8)
+### La definizione (Lez004 p.4)
+- Il livello di riferimento è $(V_{OH}+V_{OL})/2$, cioè **$V_{DD}/2$** in CMOS.
+- Il ritardo va dall'istante in cui **l'ingresso** attraversa $V_{DD}/2$ all'istante in cui **l'uscita** raggiunge lo stesso livello.
+- La porta risponde con ritardi diversi alle due commutazioni dell'uscita:
+  - $t_{pLH}$: uscita da 0 a 1;
+  - $t_{pHL}$: uscita da 1 a 0;
+  - si definisce $t_p = (t_{pLH} + t_{pHL})/2$.
 
-**NAND2 dimensionata come l'invertitore minimo**, cioè con $R_{eq} = R_o$:
-- i 2 NMOS in serie hanno $R_o/2$ ciascuno, quindi $2W_o$;
-- i 2 PMOS in parallelo: nel caso peggiore ne conduce uno solo, che deve valere $R_o$, quindi $2W_o$.
+![[lez004-cmos-p4-ritardo-definizioni.png]]
+*Lez004 p.4: le due definizioni sulle forme d'onda.*
 
-Un ingresso vede $2W_o + 2W_o = 4$ unità, contro le 3 dell'invertitore: $C_{g,nand} = \tfrac43 C_{go}$.
+### Cosa succede durante la commutazione (Lez004 p.5)
+- **Uscita 0 → 1:** la capacità d'uscita si **carica attraverso il PMOS**; l'NMOS è interdetto.
+- **Uscita 1 → 0:** la capacità si **scarica attraverso l'NMOS**; il PMOS è interdetto.
 
-$$t_p = 0.69\,R_{eq}C_L = (0.69\,R_{eq}C_{go})\cdot\frac{C_{g,nand}}{C_{go}}\cdot\frac{C_L}{C_{g,nand}}$$
+![[lez004-cmos-p5-carica-scarica.png]]
+*Lez004 p.5: carica attraverso il PMOS, scarica attraverso l'NMOS.*
 
-> 🧮 $$t_p = t_{p0}\cdot g\cdot h = t_{p0}\cdot f$$
+### Stima a corrente costante (Lez004 pp. 6–7)
+Si suppone che il MOS acceso resti **in saturazione** per tutta la commutazione e si trascura $(1+\lambda V_{SD})$. La corrente è allora **costante**:
+$$I_P = B_P\,(V_{DD}-|V_{TP}|)^{\alpha_P}$$
 
-**Il logical effort $g$** è il rapporto fra la capacità d'ingresso della porta e quella di un **invertitore con la stessa resistenza equivalente**. Dice quante volte la porta è «peggiore» di un invertitore nel pilotare un carico.
+Con corrente costante, $i = C\,dv/dt$ diventa $I_P = C\,\Delta V/\Delta T$, e quindi $\Delta T = C\,\Delta V/I_P$. Con $\Delta V = V_{DD}/2$:
+$$t_{pLH} \simeq C\,\frac{V_{DD}/2}{B_P\,(V_{DD}-|V_{TP}|)^{\alpha_P}},\qquad t_{pHL} \simeq C\,\frac{V_{DD}/2}{B_N\,(V_{DD}-V_{TN})^{\alpha_N}}$$
 
-| Termine | Dipende da |
-|---|---|
-| $t_{p0}$ | solo la tecnologia |
-| $g$ | solo la **funzione logica** |
-| $h$ | il **dimensionamento** e il carico |
+**Il ritardo è proporzionale alla capacità di carico e inversamente proporzionale alla corrente del transistore.** Tutto ciò che segue è una conseguenza di questa frase.
+
+✍️ Lezione4.pdf p.1: «durante la scarica il MOS resta in saturazione per la maggior parte» della commutazione; per avere $t_{pLH} = t_{pHL}$ bisogna aumentare $I_{sat}$ del PMOS aumentandone $W$, perché le lacune sono meno mobili.
+
+---
+
+## 4. Il modello switch-level (Lez004 pp. 8–12)
+
+### Il MOS come resistenza (Lez004 pp. 8–9)
+Ogni MOS si tratta come **un interruttore in serie a una resistenza equivalente** ($R_N$ o $R_P$). Nella carica la tensione d'uscita segue la legge RC:
+$$v_O(t) = V_{DD}\left(1 - e^{-t/(R_PC)}\right)$$
+Imponendo $v_O = V_{DD}/2$:
+$$t_{pLH} = R_PC\,\ln 2 = 0.69\,R_PC,\qquad t_{pHL} = 0.69\,R_NC$$
+
+![[lez004-cmos-p9-rc-carica.png]]
+*Lez004 p.9: carica della capacità attraverso $R_P$.*
+
+### La resistenza equivalente (Lez004 pp. 10–11)
+Confrontando $t_p = 0.69\,RC$ con la stima a corrente costante del §3:
+$$R_P \simeq \frac{V_{DD}}{1.4\,B_P\,(V_{DD}-|V_{TP}|)^{\alpha_P}} = \frac{V_{DD}}{1.4\,I_{satp}},\qquad R_N \simeq \frac{V_{DD}}{1.4\,I_{satn}}$$
+
+Le resistenze sono **inversamente proporzionali a $B$**, quindi **inversamente proporzionali a $W/L$**. Per stimare i ritardi basta trattare i MOS come resistenze, e le resistenze si scalano con $W$.
+
+✍️ Appunti Lez005 p.1: $(V_{DD}/2)/I_{sat}$ ha le dimensioni di una resistenza; «non ho bisogno di conoscere $R$», perché con il metodo a effort basta il ritardo intrinseco della tecnologia (§8).
+
+### L'invertitore simmetrico (Lez004 p.12)
+- Conviene avere $t_{pLH} \approx t_{pHL}$, cioè **$R_P \approx R_N$**.
+- Le lacune hanno mobilità minore degli elettroni, quindi il PMOS deve avere un $W/L$ maggiore: **$(W/L)_P \approx 2\,(W/L)_N$**.
+- Il fattore dipende dalla tecnologia; **nel corso si usa 2**.
+- L'**invertitore simmetrico ad area minima** (NMOS $W_o$, PMOS $2W_o$) è la **porta di riferimento** per tutto il metodo a effort.
+
+> ⚠️ La slide scrive «$(W/L)_P \approx 2\,(W/L)_P$»: è $2\,(W/L)_N$.
+
+---
+
+## 5. Il carico di una porta (Lez004 pp. 13–15)
+
+La capacità di carico del **driver** ha due parti:
+- **$C_W$**: la capacità delle **interconnessioni** che partono dal driver. Dipende dalla lunghezza dei collegamenti e dai livelli di metal usati;
+- **$C_G$**: la capacità dei **gate pilotati** (il fan-out):
+$$C_G = \sum_i W_iL_iC'_{ox}$$
+con la somma estesa a tutti i MOS pilotati.
+
+![[lez004-cmos-p13-capacita-carico.png]]
+*Lez004 p.13: $C_W$ e $C_G$.*
+
+✍️ Lezione4.pdf p.1: la capacità sul terminale d'uscita dipende sia dalla capacità di gate sia dall'interconnessione stessa, e le due si sommano.
+
+**Versioni della stessa porta (Lez004 p.15).** Di ogni porta esistono più dimensioni:
+
+| Invertitore | NMOS | PMOS |
+|---|---|---|
+| 1x | $W_o$ | $2W_o$ |
+| 2x | $2W_o$ | $4W_o$ |
+| 5x | $5W_o$ | $10W_o$ |
+
+Una versione grande pilota bene carichi elevati; una piccola offre poca capacità alla logica a monte. Uno stadio $k$x ha resistenza $R/k$ e capacità d'ingresso $k$ volte maggiore.
+
+---
+
+## 6. L'esempio numerico e il FO4 (Lez004 pp. 16–21)
+
+### I dati (Lez004 p.16)
+Tecnologia ipotetica: $L_{min}$ = 32 nm, $V_{DD}$ = 1 V, $W_o$ = 64 nm. Un NMOS con $W/L$ = 64/32 nm ha $I_{satn}$ = 100 µA; il PMOS è largo il doppio per avere la stessa corrente.
+$$R_N = \frac{V_{DD}}{1.4\,I_{satn}} = \frac{1\ \text{V}}{1.4\times100\ \mu\text{A}} = 7.1\ \text{k}\Omega,\qquad R_P \simeq R_N$$
+
+La capacità di gate di un NMOS 64/32 nm è $C_{G,N}$ = 0.12 fF. La capacità d'ingresso dell'invertitore conta NMOS e PMOS (largo il doppio):
+$$C_{go} = 3\,C_{G,N} = 0.36\ \text{fF}$$
+
+### Carico di 4 fF (Lez004 p.17)
+$$t_{pHL} \simeq t_{pLH} \simeq 0.69 \times 7.1\ \text{k}\Omega \times 4\ \text{fF} \simeq 19.6\ \text{ps}$$
+
+### Il FO4 (Lez004 pp. 18–19)
+Il **FO4** è il ritardo di un invertitore che pilota **4 invertitori identici**. Si usa come misura sintetica della velocità di una tecnologia.
+$$C_L = 4\,C_{go} = 1.44\ \text{fF},\qquad FO4 \simeq 0.69 \times 7.1\ \text{k}\Omega \times 1.44\ \text{fF} \simeq 7.1\ \text{ps}$$
+
+- **Il FO4 non dipende da $W_o$.** Allargando tutti i dispositivi, $R_N$ diminuisce ma $C_L$ aumenta dello stesso fattore: il ritardo resta uguale. È un **parametro caratteristico della tecnologia**.
+- Nelle tecnologie attuali il ritardo di una porta è **di una decina di ps**.
+
+✍️ Lez008 p.52: il periodo di clock dei microprocessori ad alte prestazioni corrisponde tipicamente a **15–20 FO4**. Il FO4 caratterizza la velocità di un nodo tecnologico **senza** considerare le interconnessioni.
+
+![[lez004-cmos-p18-fo4.png]]
+*Lez004 p.18: un invertitore che pilota quattro invertitori uguali.*
+
+### Due stadi con interconnessioni (Lez004 pp. 20–21)
+Un invertitore 1x pilota un invertitore 3x. I fili valgono $C_1$ = 4 fF all'uscita del primo stadio e $C_2$ = 12 fF all'uscita del secondo.
+- **Stadio 1:** $C_{L1} = C_1 + 3C_{go} = 5.05$ fF (il conto esatto dà 5.08), $R_1$ = 7.1 kΩ, quindi $t_{p1}$ = 24.7 ps.
+- **Stadio 2:** $C_{L2}$ = 12 fF, $R_2 = 7.1/3 = 2.37$ kΩ, quindi $t_{p2}$ = 19.6 ps.
+
+![[lez004-cmos-p20-esempio-due-stadi.png]]
+*Lez004 p.20: i due stadi con i carichi.*
+
+**La simulazione contraddice il calcolo:** il secondo stadio è **più lento** del primo. Il secondo stadio è pilotato da un segnale **non ideale**, con tempi di salita e discesa non trascurabili, e questo aumenta sensibilmente il ritardo.
+
+![[lez004-cmos-p21-simulazione-due-stadi.png]]
+*Lez004 p.21: la simulazione dei due stadi.*
+
+### Tempi di salita e discesa (Lez004 p.22)
+- $t_{FALL}$: tempo per passare dal **90 %** al **10 %** del valore massimo.
+- $t_{RISE}$: tempo per passare dal **10 %** al **90 %**.
+
+Nei tool questo effetto entra nella caratterizzazione delle celle. La tabella dei ritardi di una cella standard NAND3 ha la forma $t_p = t_0 + k_C\,C + k_T\,T$, con $C$ capacità di carico e $T$ tempo di salita/discesa dell'ingresso (Lez002 p.34).
+
+---
+
+## 7. Dimensionare le porte complesse (Lez004 pp. 25–28)
+
+Obiettivo: una porta con la **stessa resistenza equivalente $R$** dell'invertitore di riferimento, **nel caso peggiore**. In ogni rete, il cammino conduttivo con **più transistori in serie** deve avere resistenza $R$.
+
+Esempio $Y = \overline{A + B + CD}$:
+- **pull-down:** il cammino peggiore è la serie C–D, quindi C e D valgono $R/2$ ciascuno; A e B, da soli, valgono $R$;
+- **pull-up:** ci sono due cammini con tre PMOS in serie (A-B-C e A-B-D), quindi ogni PMOS vale $R/3$.
+
+Poi si passa alle larghezze: $R \propto 1/W$, e un PMOS deve essere il doppio di un NMOS per avere la stessa resistenza.
+
+| MOS | Resistenza | $W$ (gate 1x) |
+|---|---|---|
+| NMOS A, B | $R$ | $W_o$ |
+| NMOS C, D | $R/2$ | $2W_o$ |
+| PMOS A, B, C, D | $R/3$ | $6W_o$ |
+
+Le versioni 2x e 4x si ottengono moltiplicando tutte le $W$ per 2 e per 4.
+
+![[lez004-cmos-p27-dimensionamento-w.png]]
+*Lez004 p.27: resistenze e larghezze della gate 1x.*
+
+**Regole pratiche:**
+- in un **parallelo**, nel caso peggiore conduce un solo transistore: ognuno va dimensionato come se fosse solo;
+- se un transistore sta su più cammini, conta quello con **più** transistori in serie.
+
+---
+
+## 8. Electrical effort (Lez005 pp. 2–5)
+
+Il metodo **electrical & logical effort** serve a due cose:
+- stimare con semplicità il ritardo di un **cammino** di porte in cascata;
+- trovare il **dimensionamento ottimo** delle porte del cammino, quello che minimizza il ritardo complessivo.
+
+### Il ritardo intrinseco e l'electrical effort (Lez005 pp. 3–4)
+Per l'invertitore simmetrico con NMOS minimo, con resistenza $R_o$ e capacità d'ingresso $C_{go} = 3\,C'_{ox}W_oL$:
+$$t_p = 0.69\,R_oC_L = 0.69\,R_oC_{go}\,\frac{C_L}{C_{go}} = t_{p0}\,h$$
+
+| Grandezza | Definizione | Da cosa dipende |
+|---|---|---|
+| **Ritardo intrinseco** $t_{p0} = 0.69\,R_oC_{go}$ | il ritardo di un invertitore che pilota un invertitore identico, senza fili | **solo dalla tecnologia**; non dipende da $W_o$; $t_{p0} = FO4/4$ |
+| **Electrical effort** $h = C_L/C_{in}$ | il rapporto fra la capacità di carico e la capacità d'ingresso della porta | dal **carico** e dal **dimensionamento** |
+
+Con i numeri della Lez004: $t_{p0} = FO4/4 = 1.8$ ps.
+
+![[lez005-effort-p4-tp0-fo4.png]]
+*Lez005 p.4: $t_{p0}$ e $h$.*
+
+### Ingrandire la porta (Lez005 p.5)
+Se tutti i transistori si allargano di un fattore $x$, la resistenza diventa $R_o/x$ e la capacità d'ingresso $x\,C_{go}$:
+$$t_p = 0.69\,\frac{R_o}{x}\,C_L = 0.69\,R_oC_{go}\,\frac{C_L}{x\,C_{go}} = t_{p0}\,h$$
+
+La formula resta la stessa: $t_{p0}$ non cambia, mentre **$h$ diminuisce** al crescere di $x$.
+
+✍️ Appunti Lez005 p.1: se il carico è $N$ invertitori, $t_p = t_{p0}\,N$; se invece si ingrandisce il driver di $N$, il ritardo diminuisce di $N$. Esempio: la catena ×1, ×2, ×4 che pilota $8C_{go}$ ha $h = 2$ per ogni stadio, quindi $t_p = t_{p0}(2+2+2)$; con $t_{p0}$ = 1 ps fa 6 ps.
+
+---
+
+## 9. Logical effort (Lez005 pp. 6–8)
+
+### La NAND2 (Lez005 pp. 6–7)
+La NAND2 è dimensionata con la **stessa resistenza dell'invertitore minimo**: NMOS in serie da $2W_o$, PMOS in parallelo da $2W_o$. Ogni ingresso pilota un NMOS e un PMOS:
+$$C_{g,nand} = (2W_oL + 2W_oL)\,C'_{ox} = 4W_oL\,C'_{ox} = \tfrac43\,C_{go}$$
+
+Il ritardo diventa:
+$$t_p = 0.69\,R_{eq}C_L = \underbrace{0.69\,R_{eq}C_{go}}_{t_{p0}}\cdot\underbrace{\frac{C_{g,nand}}{C_{go}}}_{g}\cdot\underbrace{\frac{C_L}{C_{g,nand}}}_{h}$$
+
+> 🧮 $$t_p = t_{p0}\cdot g\cdot h = t_{p0}\cdot f,\qquad f = g\,h$$
+
+| Grandezza | Significato | Da cosa dipende |
+|---|---|---|
+| $t_{p0}$ | ritardo intrinseco | solo dalla tecnologia |
+| $h$ | electrical effort, $C_L/C_{in}$ della porta | dimensionamento e carico |
+| **$g$** | **logical effort** | **solo dalla funzione logica** |
+| $f = g\,h$ | effort totale dello stadio | — |
+
+**Definizione:** il logical effort è il rapporto fra la **capacità d'ingresso della porta** e la **capacità d'ingresso di un invertitore con la stessa resistenza equivalente**. Dice quanto una porta è «peggiore» di un invertitore nel pilotare un carico, perché a parità di corrente offre più capacità a monte.
+
+✍️ Appunti Lez005 p.1: l'electrical effort «non è più uscita fratto ingresso» dell'invertitore. È il carico diviso per la capacità d'ingresso **della porta**.
+
+### La tabella (Lez005 p.8)
 
 | Porta | INV | NAND2 | NAND3 | NOR2 | NOR3 |
 |---|---|---|---|---|---|
 | $g$ | 1 | 4/3 | 5/3 | 5/3 | 7/3 |
 
-Come si calcola $g$: si somma la larghezza dei gate collegati all'ingresso e si divide per 3 (le unità dell'invertitore):
-- NAND3: NMOS $3W_o$ + PMOS $2W_o$ = 5, quindi 5/3;
-- NOR2: PMOS $4W_o$ + NMOS $W_o$ = 5, quindi 5/3;
-- NOR3: PMOS $6W_o$ + NMOS $W_o$ = 7, quindi 7/3.
+Le NOR costano più delle NAND perché hanno i **PMOS in serie**: per tenere la resistenza del pull-up uguale a quella dell'invertitore, i PMOS vanno allargati molto (NOR2: PMOS $4W_o$, NMOS $W_o$).
 
-Le NOR hanno $g$ più alto perché i **PMOS in serie** devono essere molto larghi.
+### Come si calcola $g$ per un ingresso qualsiasi (appunti Lez005 p.2 ✍️)
+Si dimensiona la porta come l'invertitore di riferimento, si sommano le larghezze dei transistori collegati a quell'ingresso e si divide per $3W_o$.
 
-![[lez005-effort-p8-tabella-g.png]]
+Esempio: $Y = \overline{ABC + DE}$.
+- Pull-down: serie A–B–C con NMOS $3W_o$, in parallelo alla serie D–E con NMOS $2W_o$.
+- Pull-up: due PMOS in serie, quindi $4W_o$ ciascuno.
+- $g_A = g_B = g_C = (3+4)/3 = 7/3$; $g_D = g_E = (2+4)/3 = 2$.
 
-### 3.3 $g$ è una caratteristica di ogni ingresso (appunti Lez005 p.2; Lez005 pp. 13–14)
+**Proprietà di $g$:**
+- **non dipende dal dimensionamento**: se la porta diventa 3x, triplicano sia la sua capacità d'ingresso sia quella dell'invertitore con cui si confronta;
+- è una **caratteristica di ogni singolo ingresso**. In progetto si può ridurre il $g$ di un segnale critico. Esempio: in $\overline{AB + AC}$ si mette **A in evidenza**, $\overline{A(B+C)}$; così A pilota un solo transistore per rete invece di due.
 
-- **Porta $\overline{ABC + DE}$** (appunti):
-  - A, B, C pilotano un NMOS $3W_o$ e un PMOS $4W_o$, quindi $g = 7/3$;
-  - D, E pilotano un NMOS $2W_o$ e un PMOS $4W_o$, quindi $g = 2$.
+### I limiti (Lez005 pp. 11–12)
+I risultati sono molto approssimati, perché:
+- si suppone che gli ingressi **cambino istantaneamente**, mentre i tempi di salita e discesa non sono trascurabili;
+- si trascurano le **capacità parassite interne** alle porte, quelle delle diffusioni di source e drain.
 
-  **$g$ non dipende dal dimensionamento:** in una versione 3x triplica anche la capacità dell'invertitore di confronto.
-- **Il logical effort è una caratteristica del segnale**, e in progetto lo si può ridurre per un ingresso critico. Esempio: in $\overline{AB + AC}$ si mette A in evidenza, $\overline{A(B+C)}$, così A pilota un solo MOS per rete.
-- **Celle del full-adder** (dimensionamento minimo):
+✍️ Appunti Lez005 p.1: si trascurano anche le **interconnessioni** (§15–§16).
 
-  | Cella | $g_A$ | $g_B$ | $g_C$ | $g_{\overline{C_{out}}}$ |
-  |---|---|---|---|---|
-  | carry | 4 | 4 | **2** | — |
-  | sum | 5 | 5 | 5 | 2 |
+### Esempi a una porta (Lez005 pp. 9–10)
+Con $t_{p0}$ = 1.8 ps e $C_{go}$ = 0.36 fF:
+- **NAND2 1x** che pilota un invertitore 3x e un filo di 2 fF: $C_{L1} = 3C_{go} + 2 = 3.1$ fF, $t_{p1} = 1.8 \cdot \frac43 \cdot \frac{3.1}{0.48} = 15$ ps. L'invertitore 3x che pilota 8 fF: $t_{p2} = 1.8 \cdot \frac{8}{1.1} = 13$ ps.
+- Con una **NOR2 3x** al posto dell'invertitore: $C_{L1} = 3\cdot\frac53C_{go} + 2 = 3.8$ fF, quindi $t_{p1}$ = 18 ps. La NOR2 3x ha la stessa resistenza dell'invertitore 3x, quindi $t_{p2}$ = 13 ps. Il cambio rallenta lo stadio **a monte**, perché la NOR offre più capacità.
 
-  **L'ingresso C è privilegiato.** È il riporto entrante, cioè il **percorso critico** $C_{in} \to C_{out}$; ✍️ negli appunti: «potremmo metterlo vicino all'uscita».
+---
 
-### 3.4 Esempi e limiti del metodo (Lez005 pp. 9–12; appunti Lez005 p.1)
+## 10. Logical effort del full-adder (Lez004 pp. 29–36, Lez005 pp. 13–14)
 
-- **Esempio 1:** una NAND2 1x pilota, attraverso un filo da 2 fF, un invertitore 3x, che pilota un filo da 8 fF.
-  - $t_{p1} = 1.8 \times \tfrac43 \times \tfrac{3.1}{0.48} = 15$ ps;
-  - $t_{p2} = 1.8 \times \tfrac{8}{1.1} = 13$ ps.
-- **Esempio 2:** come il primo, ma il secondo stadio è una **NAND3 3x**.
-  - Il suo $t_p$ resta 13 ps: il $g$ più alto è compensato dalla capacità d'ingresso più grande.
-  - Lo stadio 1 però sale a 18 ps, perché pilota un carico maggiore.
-- **Limiti** (le stime sono molto approssimate):
-  - si suppone che gli ingressi cambino **istantaneamente**;
-  - si trascurano le **capacità parassite interne** delle porte (diffusioni);
-  - ✍️ si usa un **valore medio** del ritardo e si trascurano le **interconnessioni**.
+### Il full-adder (Lez004 pp. 29–30)
+Ingressi $a$, $b$, $c$; uscite riporto $C_{out}$ (peso 2) e somma $s$ (peso 1).
+$$C_{out} = ab + ac + bc = c\,(a+b) + ab,\qquad S = \overline{C_{out}}\,(a+b+c) + abc$$
+- $C_{out}$ si realizza con una porta AND-OR-INVERT seguita da un invertitore.
+- $s$ è lo XOR dei tre ingressi, difficile da realizzare in CMOS: si esprime usando $C_{out}$.
 
-![[lez005-effort-p12-capacita-interne.png]]
+### Celle ottimizzate (Lez004 pp. 31–34)
+- **Cella del riporto:** nello schema di partenza c'è una rete di PMOS che conduce solo con A = 0 e B = 0; in quel caso il parallelo dei PMOS A e B è comunque acceso, e si può collegare la serie direttamente all'alimentazione. Risultato: reti identiche, **al massimo 2 transistori in serie** (prima erano 3). Dimensionamento minimo: NMOS $2W_o$, PMOS $4W_o$.
+- **Cella della somma:** stessa idea con A, B, C tutti a 0. **Al massimo 3 in serie** (prima erano 4). Rami con 2 transistori: NMOS $2W_o$, PMOS $4W_o$; serie A–B–C: NMOS $3W_o$, PMOS $6W_o$.
 
-### 3.5 Ritardo di un cammino (Lez005 p.15)
+![[lez004-cmos-p32-cout-ottimizzato.png]]
+*Lez004 p.32: la cella del riporto ottimizzata.*
 
-> 🧮 $$t_p = t_{p0}\sum_i g_i\,h_i = t_{p0}\sum_i f_i$$
+### Il logical effort delle celle (Lez005 pp. 13–14)
 
-Per ogni stadio, $h$ è la capacità d'ingresso dello stadio successivo divisa per la propria.
+| Cella | $g_A$ | $g_B$ | $g_C$ | $g_{\overline{C_{out}}}$ |
+|---|---|---|---|---|
+| carry | 12/3 = 4 | 12/3 = 4 | 6/3 = **2** | — |
+| sum | 15/3 = 5 | 15/3 = 5 | 15/3 = 5 | 6/3 = 2 |
 
-**Esempio:** INV → NAND3 → NOR2 → INV, tutti 1x, carico $5C_{go}$:
-$$f = \tfrac53,\ \tfrac53,\ 1,\ 5 \qquad\Rightarrow\qquad T_p = \tfrac{28}{3}\,t_{p0} = 9.33\,t_{p0}$$
+Nella cella carry **l'ingresso C è privilegiato**: ha il logical effort minimo.
 
-✍️ Esempio degli appunti: catena di invertitori ×1, ×2, ×4 con carico $8C_{go}$. Ogni stadio ha $h = 2$, quindi $t_p = t_{p0}(2+2+2) = 6\,t_{p0}$.
+✍️ Appunti Lez005 p.1 e Lezione4.pdf p.5: il cammino $C_{in} \to C_{out}$ è il **percorso critico** del full-adder, e conviene metterlo «vicino all'uscita». Il riporto di ogni colonna dipende dal risultato precedente, quindi è il segnale con più ritardo, quello da avvantaggiare. Si diminuisce la capacità d'ingresso per $C_{in}$; esprimendo $S$ in funzione di $C_{out}$ si usano meno transistori e si rallenta $S$, ma $S$ non è il segnale critico.
 
-### 3.6 Effort complessivo e dimensionamento ottimo (Lez005 pp. 16–26)
+![[lez005-effort-p13-g-cella-carry.png]]
+*Lez005 p.13: il logical effort della cella carry.*
 
-> 🧮 $$G = \prod_i g_i,\qquad H = \prod_i h_i = \frac{C_{out}}{C_{in}},\qquad F = \prod_i f_i = G\,H$$
+---
 
-- **Nessuno dei tre dipende dal dimensionamento.**
-  - $G$ contiene solo le funzioni logiche.
-  - In $H$ i fattori di sizing **si semplificano**: ognuno compare una volta come carico dello stadio precedente e una volta come capacità d'ingresso del proprio. Resta il carico finale diviso la capacità d'ingresso del cammino.
-- **Il problema:** minimizzare $\sum f_i$ sapendo che $\prod f_i = F$ è fisso. La slide lo risolve con tre numeri:
-  1. si minimizza $x + y + K/(xy)$;
-  2. si annullano le derivate: $x^2y = K$ e $xy^2 = K$;
-  3. quindi $x = y = z = K^{1/3}$.
+## 11. Il ritardo di un cammino (Lez005 p.15)
 
-  L'ottimo si ha con **tutti gli effort uguali**:
+Il ritardo di un cammino è la somma degli effort degli stadi:
+$$t_p = t_{p0}\sum_i g_i\,h_i = t_{p0}\sum_i f_i$$
 
-> 🧮 $$f_{opt} = F^{1/N},\qquad T_{p,min} = N\,F^{1/N}\,t_{p0}$$
+**Esempio:** INV 1x → NAND3 1x → NOR2 1x → INV 1x, con carico $C_L = 5C_{go}$.
 
-- **Con il dimensionamento ottimo ogni stadio ha lo stesso effort, quindi lo stesso ritardo.**
-- **Sull'esempio:**
-  - $G = 25/9$, $H = 5$, $F = 125/9$;
-  - $f_{opt} = (125/9)^{1/4} = 1.93$, quindi $T_p = 7.72\,t_{p0}$ contro 9.33. La slide di p.25 scrive per refuso «9.93»;
-  - i fattori di sizing si ricavano a ritroso imponendo $f_i = 1.93$: $X_2 = 1.16$, $X_3 = 1.34$, $X_4 = 2.59$. Le porte crescono verso il carico grande.
+| Stadio | $g$ | $h$ | $f$ |
+|---|---|---|---|
+| INV | 1 | 5/3 | 5/3 |
+| NAND3 | 5/3 | (5/3)/(5/3) = 1 | 5/3 |
+| NOR2 | 5/3 | 1/(5/3) = 3/5 | 1 |
+| INV | 1 | 5 | 5 |
 
-✍️ Gli appunti ripetono la minimizzazione con tre effort ($F = f_1 + f_2 + f_3$ con $f_1f_2f_3 = K$) e arrivano a $f_1 = f_2 = f_3 = \sqrt[3]{K}$.
+$$t_p = t_{p0}\left(\tfrac53 + \tfrac53 + 1 + 5\right) = \tfrac{28}{3}\,t_{p0} = 9.33\,t_{p0}$$
 
-![[lez005-effort-p24-minimo-somma-prodotto.png]]
+![[lez005-effort-p15-ritardo-cammino.png]]
+*Lez005 p.15: il cammino e gli effort degli stadi.*
 
-### 3.7 Applicazione: l'addizionatore ripple-carry (Lez005 pp. 27–32)
+✍️ Appunti Lez005 p.2, «possibile esercizio all'intercorso»: INV 1x → NAND2 3x → NOR2 3x → INV 3x, con carico $20C_{go}$. Le capacità d'ingresso sono $C_{go}$, $4C_{go}$, $5C_{go}$, $3C_{go}$:
+$$t_p = t_{p0}\left(1\cdot4 + \tfrac43\cdot\tfrac54 + \tfrac53\cdot\tfrac35 + \tfrac{20}{3}\right) = \tfrac{40}{3}\,t_{p0}$$
 
-- $n$ full-adder in cascata: il riporto attraversa tutte le celle. **Il ritardo è $n$ volte il ritardo $c \to C_{out}$.**
-- Per ogni bit si ripetono due stadi:
-  - la cella carry, con fattore $X_c$ e $g = 2$ sull'ingresso C;
-  - l'invertitore, con fattore $X_i$ e $g = 1$.
-- Per un bit $G = 2$, $H = 1$, $F = 2$. Con 2 stadi:
+---
 
-> 🧮 $$f_{opt} = \sqrt2,\qquad T_{min} = 2\sqrt2\,t_{p0}\ \text{per bit},\qquad X_i = \sqrt2\,X_c$$
+## 12. Il dimensionamento ottimo (Lez005 pp. 16–26)
 
-Conta solo il **rapporto** fra invertitore e cella. Si trascurano i fili e la cella sum.
+### Il problema (Lez005 pp. 16–17)
+Nel cammino del §11 l'invertitore d'ingresso resta minimo, mentre NAND3, NOR2 e invertitore d'uscita hanno fattori di sizing $X_2$, $X_3$, $X_4$:
+$$t_p = t_{p0}\left[\tfrac53X_2 + \tfrac53\,\frac{X_3}{X_2} + \frac{X_4}{X_3} + \frac{5}{X_4}\right]$$
+Minimizzare questa **somma** direttamente non è semplice. Il **prodotto** degli effort, invece, si calcola facilmente.
+
+### Effort complessivi (Lez005 pp. 18–22)
+
+| Grandezza | Formula | Nell'esempio |
+|---|---|---|
+| Logical effort complessivo | $G = \prod g_i$ | $1\cdot\frac53\cdot\frac53\cdot1 = \frac{25}{9}$ |
+| Electrical effort complessivo | $H = \prod h_i = C_{out}/C_{in}$ | $5C_{go}/C_{go} = 5$ |
+| Effort complessivo | $F = \prod f_i = G\,H$ | $\frac{125}{9}$ |
+
+**$G$, $H$ e $F$ non dipendono dal dimensionamento.** In $H$ i fattori $X_i$ si semplificano: ogni porta compare una volta al numeratore (come carico dello stadio prima) e una volta al denominatore (come ingresso del proprio stadio).
+
+![[lez005-effort-p22-F-GH.png]]
+*Lez005 p.22: l'effort complessivo $F = GH$.*
+
+### Somma minima a prodotto fissato (Lez005 pp. 23–24)
+Il problema diventa: minimizzare $f_1 + f_2 + \dots + f_n$ sapendo che $f_1 f_2 \cdots f_n = F$ è costante. La slide lo risolve per tre numeri $x$, $y$, $z$ con $xyz = K$: annullando le derivate parziali si trova $x = y = z = K^{1/3}$.
+
+**L'ottimo si ha quando tutti gli effort sono uguali.**
+
+> 🧮 $$f_{opt} = F^{1/N},\qquad t_{p,min} = N\,F^{1/N}\,t_{p0}$$
+
+### Il risultato sull'esempio (Lez005 pp. 25–26)
+$$f_i = \left(\tfrac{125}{9}\right)^{1/4} = 1.93,\qquad t_p = 4\times1.93\,t_{p0} = 7.72\,t_{p0}$$
+contro $9.33\,t_{p0}$ con tutte le porte 1x (la slide di p.25 scrive 9.93: è un refuso).
+
+Dalle $f_i$ si ricavano i fattori di sizing, da un estremo all'altro:
+- $f_1 = \frac53X_2 = 1.93$, quindi $X_2 = 1.16$;
+- $f_2 = \frac53\,X_3/X_2 = 1.93$, quindi $X_3 = 1.34$;
+- $f_3 = X_4/X_3 = 1.93$, quindi $X_4 = 2.59$;
+- verifica: $f_4 = 5/X_4 = 1.93$.
+
+**Con il dimensionamento ottimo tutti gli stadi hanno lo stesso ritardo.**
+
+✍️ Appunti Lez005 p.2: la produttoria delle $h$ è indipendente dal dimensionamento; si minimizza la somma delle $f$ sfruttando la produttoria nota.
+
+---
+
+## 13. Esempio guida: l'addizionatore ripple-carry (Lez005 pp. 27–32)
+
+- Per sommare due numeri di $n$ bit, il metodo più semplice e più lento propaga il riporto da una cifra all'altra: **$n$ full-adder in cascata**.
+- Il ritardo complessivo è **$n$ volte il ritardo $C_{in} \to C_{out}$** di un full-adder. Si dimensionano quindi in modo ottimo la cella carry ($X_c$) e il suo invertitore ($X_i$).
+
+Si trascurano fili e cella somma. La catena è una ripetizione di due stadi: cella carry ($g = 2$) e invertitore ($g = 1$).
+- La cella carry pilota l'invertitore: $h_{carry} = X_i/(2X_c)$, quindi $f_{carry} = X_i/X_c$.
+- L'invertitore pilota l'ingresso C della cella successiva, che vale $2C_{go}X_c$: $h_{inv} = 2X_c/X_i$, quindi $f_{inv} = 2X_c/X_i$.
+- Per ogni coppia di stadi $G = 2$, $H = 1$, $F = 2$.
+
+> 🧮 $$f_{opt} = \sqrt2,\qquad X_i = \sqrt2\,X_c,\qquad T_{min} = 2\sqrt2\,t_{p0}\ \text{per bit}$$
+
+**L'invertitore deve essere $\sqrt2$ volte più grande della cella carry**: conta solo il rapporto fra i due.
 
 ![[lez005-effort-p31-carry-h-g-f.png]]
-
-### 3.8 Quando $H = C_{out}/C_{in}$ non vale: fili e diramazioni (Lez005 pp. 33–40)
-
-- Con **capacità dei fili** lungo il cammino, i fattori di sizing **non si semplificano più**. Per esempio, con fili di $3C_{go}$ e $2C_{go}$ dopo NAND3 e NOR2:
-$$h_2 = \frac{\frac53C_{go}X_3 + 3C_{go}}{\frac53C_{go}X_2},\qquad h_3 = \frac{C_{go}X_4 + 2C_{go}}{\frac53C_{go}X_3}$$
-  - $H$ e $F$ **dipendono dal dimensionamento**, e la scorciatoia $F^{1/N}$ non vale.
-  - Si minimizza **numericamente** (`fminsearch` di MATLAB): $X_2 = 2.117$, $X_3 = 2.682$, $X_4 = 3.662$.
-  - Gli effort all'ottimo **non sono più uguali**: 3.53, 3.53, 2.11, 1.37.
-- **Reconvergent fanout:** quando due cammini si diramano e si ricongiungono, la porta a valle aspetta il **più lento**. Il ritardo da minimizzare diventa:
-$$f_1 + \max(f_2, f_3) + f_4 + f_5$$
-  Nell'esempio delle slide $d_{opt} = 16.45\,t_{p0}$.
-
-✍️ Lo stesso concetto torna all'inizio della lezione sulle interconnessioni (Lez008, appunti p.2). Con un filo il carico diventa $C_{out} = C_{in,succ} + C_w$, e «$t_p = t_{p0}\,g\,h$ è vero se il filo è ideale». Se il filo ha un effetto capacitivo bisogna considerarlo, e se ha anche una resistenza bisogna usare i modelli della parte 5.
-
-![[lez005-effort-p35-h-non-vale.png]]
+*Lez005 p.31: gli effort della cella carry e dell'invertitore.*
 
 ---
 
-## 4. Latch e flip-flop
+## 14. Cammini con diramazioni e capacità aggiuntive (Lez005 pp. 33–40)
 
-### 4.1 Perché servono e differenza latch/flip-flop (Lez006 pp. 7–10; appunti p.2)
+### Quando $H = C_{out}/C_{in}$ non vale (Lez005 pp. 33–35)
+Le formule $F = G\,C_{out}/C_{in}$ e $f_i = F^{1/n}$ valgono solo se lungo il cammino ci sono **solo i gate** del cammino stesso. **Non valgono** se il cammino ha **diramazioni** o **capacità aggiuntive**, come i fili.
 
-**Schema di un circuito sincrono:** REG 1 → logica combinatoria → REG 2, con lo stesso clock. Fra un campionamento e il successivo la logica ha il tempo di calcolare.
+Esempio: nel cammino del §11 si aggiunge un filo di $3C_{go}$ all'uscita della NAND3 e uno di $2C_{go}$ all'uscita della NOR2:
+$$H = \tfrac53X_2 \cdot \frac{\frac53X_3 + 3}{\frac53X_2} \cdot \frac{X_4 + 2}{\frac53X_3} \cdot \frac{5}{X_4} \neq 5$$
+Le $X_i$ non si semplificano più: $H$ e $F$ dipendono dal dimensionamento.
 
-| | D-latch | Flip-flop (registro) |
-|---|---|---|
-| Sensibile al | **livello** del clock | **fronte** del clock |
-| Clock attivo | **trasparenza**: Q segue D | — |
-| Clock non attivo | **memorizzazione**: Q resta fermo | — |
-| Trasparente? | sì, per metà periodo | **mai** |
+![[lez005-effort-p34-capacita-interconnessioni.png]]
+*Lez005 p.34: il cammino con le capacità dei fili.*
 
-Nei sistemi sequenziali si usano i flip-flop. Con un latch, durante la trasparenza un dato potrebbe attraversare più stadi nello stesso ciclo.
+### Soluzione numerica (Lez005 pp. 36–37)
+Si minimizza numericamente:
+$$\frac{t_p}{t_{p0}} = \tfrac53X_2 + \frac{\frac53X_3 + 3}{X_2} + \frac{X_4 + 2}{X_3} + \frac{5}{X_4}$$
+Con `fminsearch` di MATLAB: $X_2 = 2.117$, $X_3 = 2.682$, $X_4 = 3.662$; $f_1 = 3.53$, $f_2 = 3.53$, $f_3 = 2.11$, $f_4 = 1.37$. **All'ottimo gli effort non sono più tutti uguali.**
 
-![[lez006-latch-p10-flip-flop-timing.png]]
+### Reconvergent fanout (Lez005 pp. 38–40)
+Quando più cammini si diramano e poi si ricongiungono, il ritardo da minimizzare usa il **massimo** dei rami in parallelo, perché la porta che li riunisce commuta con il segnale più lento:
+$$f_1 + \max(f_2, f_3) + f_4 + f_5$$
+Nell'esempio della slide l'ottimo è $d_{opt} = 16.45\,t_{p0}$.
 
-### 4.2 Il bistabile e la metastabilità (appunti Lez006 p.3)
+![[lez005-effort-p38-reconvergent-fanout.png]]
+*Lez005 p.38: il circuito con diramazione e ricongiungimento.*
 
-Due invertitori in anello hanno **due stati stabili** (0 e 1) e **uno instabile**.
+✍️ Lez008 p.2 (annotazioni a mano): con i fili la capacità d'uscita diventa $C_{out} = C_{g,size} + C_{interconnessione}$. L'electrical effort $C_{out}/C_{in}$ «è vero se il filo è ideale»; se il filo ha un effetto capacitivo, va considerato. Il filo aggiunge capacità **e** resistenze parassite: è il tema dei §15–§17.
 
-**Analisi grafica:** si intersecano la caratteristica dei due invertitori in cascata e la retta $V_o = V_i$. Ci sono tre intersezioni:
-- agli estremi la curva è piatta, quindi i disturbi si smorzano: sono gli stati **stabili**;
-- nel punto centrale la pendenza è maggiore di 1, quindi un disturbo si amplifica.
+---
 
-Un circuito fermo nel punto centrale è **metastabile**: l'uscita non è né 0 né 1, e non si sa quanto tempo impiegherà a uscirne.
+## 15. Latch e flip-flop (Lez006 pp. 2–13)
 
-![[lez006-appunti-p3-bistabile.png]]
+### Perché servono (appunti Lez006 p.2 ✍️)
+Lo schema tipico di un circuito sincrono è **REG 1 → logica combinatoria → REG 2**, con lo stesso clock sui due registri. L'uscita di un registro è indipendente dagli ingressi, tranne nell'istante di campionamento, che è fissato dal clock.
 
-### 4.3 Latch dinamico e latch statico (appunti Lez006 p.3; Lez006 p.11)
+### D-latch (Lez006 pp. 7–8)
+- Ingressi D e ck, uscita Q. **È sensibile al livello del clock.**
+- Con il clock attivo (per esempio ck = 1) **Q segue D**: è la **trasparenza**.
+- Con il clock non attivo D non modifica Q: è la **memorizzazione** dell'ultimo valore acquisito.
+- Esistono latch trasparenti sul livello alto e sul livello basso.
 
-- **Latch dinamico:** una porta di trasmissione seguita da una capacità.
-  - Con CK = 0 il nodo Q è **flottante**: nessun driver lo tiene, e il dato è solo una carica.
-  - È **poco robusto**: si può scaricare per leakage, ed è molto sensibile al **crosstalk** (parte 6.1).
-- **Latch statico:** si usa il bistabile, **tagliando la retroazione** quando si scrive. Due porte di trasmissione (NMOS e PMOS in parallelo, comandati da ck e $\overline{ck}$) riconfigurano il circuito:
-  - **trasparenza:** la porta d'ingresso conduce e la retroazione è aperta;
-  - **memorizzazione:** la porta d'ingresso è aperta e la retroazione chiusa. I due invertitori formano un bistabile.
+![[lez006-latch-p8-d-latch-timing.png]]
+*Lez006 p.8: latch trasparente sul livello alto.*
+
+### Flip-flop (Lez006 pp. 9–10)
+- È **sensibile al fronte** del clock: memorizza D sul fronte di salita (o di discesa).
+- **Un flip-flop non è mai trasparente.**
+
+### Il bistabile e la metastabilità (appunti Lez006 p.3 ✍️)
+Due invertitori in anello formano un **bistabile**, con due stati stabili (0 e 1) e un **terzo stato instabile**. Graficamente: la caratteristica dei due invertitori in cascata incontra la retta $V_o = V_i$ in tre punti. Nel punto intermedio la curva è molto ripida, quindi un piccolo disturbo fa il giro dell'anello, torna amplificato, e il circuito scivola verso 0 o verso 1. Se il circuito si ferma lì è **metastabile**: l'uscita non è né 0 né 1, cosa che non ha senso in logica digitale.
+
+### Latch dinamico e latch statico (appunti Lez006 p.3 ✍️, Lez006 p.11)
+- **Latch dinamico:** porta di trasmissione seguita da una capacità. In memorizzazione il nodo Q è **flottante**, nessun driver lo tiene, e può scaricarsi per le correnti di leakage. È il principio delle DRAM, ma non è robusto.
+- **Latch statico:** usa il bistabile e **taglia la retroazione** quando si scrive. A porte di trasmissione:
+  - **trasparenza:** la porta d'ingresso conduce, quella di retroazione è aperta;
+  - **memorizzazione:** la porta d'ingresso è aperta e quella di retroazione chiude l'anello dei due invertitori.
 
 ![[lez006-latch-p11-latch-statico.png]]
+*Lez006 p.11: le due configurazioni del latch statico.*
 
-### 4.4 Il flip-flop master-slave (Lez006 pp. 12–13)
+### Il flip-flop master-slave (Lez006 pp. 12–13)
+Due latch in cascata, trasparenti sui **livelli opposti** del clock.
+- **ck = 0:** il master segue D, lo slave tiene Q.
+- **Fronte di salita:** il master si chiude e congela D; lo slave diventa trasparente e lo porta su Q.
+- **ck = 1:** il master è chiuso, le variazioni di D non arrivano a Q.
 
-Si ottiene con **due latch in cascata**, trasparenti su **livelli opposti** del clock:
-- **ck = 0:** il master segue D, lo slave tiene Q;
-- **fronte di salita:** il master si chiude con il valore di D di quell'istante, e lo slave lo porta su Q;
-- **ck = 1:** il master è chiuso, quindi D non arriva più a Q.
-
-Non c'è mai un cammino trasparente da D a Q. Questa configurazione funziona **con qualunque latch**.
+Non esiste mai un cammino trasparente da D a Q: l'uscita cambia solo sul fronte.
 
 ![[lez006-latch-p13-master-slave-tg.png]]
-
-### 4.5 Parametri di timing (Lez006 pp. 14–16; appunti p.3)
-
-| Parametro | Definizione | Tipo |
-|---|---|---|
-| **Setup $t_s$** | tempo minimo per cui D deve essere stabile **prima** del fronte | funzionamento corretto |
-| **Hold $t_h$** | tempo minimo per cui D deve restare stabile **dopo** il fronte | funzionamento corretto |
-| **Clock-to-q $t_q$** | ritardo con cui Q cambia **dopo** il fronte | prestazioni |
-
-✍️ Appunti: se setup e hold non sono rispettati, il latch può finire nello stato **metastabile**.
-
-![[lez006-latch-p16-clock-to-q.png]]
-
-### 4.6 Stima per il master-slave a porte di trasmissione (Lez006 pp. 17–21; appunti p.4)
-
-**Ipotesi:** tutti gli invertitori hanno lo stesso ritardo $t_i$, tutte le porte di trasmissione lo stesso ritardo $t_m$.
-
-- **Setup:** prima del fronte, D deve avere lo stesso valore ai due capi della porta di retroazione del master. Deve quindi attraversare l'invertitore d'ingresso, la porta d'ingresso e i due invertitori dell'anello:
-$$t_s = 3\,t_i + t_m$$
-- **Clock-to-q:** sul fronte il dato attraversa la porta dello slave e un invertitore:
-$$t_q = t_i + t_m$$
-- **Hold:** sul fronte la porta d'ingresso si spegne, quindi non serve che D resti stabile dopo:
-$$t_h = 0$$
-  ✍️ L'invertitore d'ingresso «fa da guardia»: con il suo ritardo protegge da variazioni appena dopo il fronte.
-
-**Conseguenze:**
-- Il **ritardo complessivo** del flip-flop è **$t_s + t_q$**, e non è trascurabile, soprattutto il setup. In un ciclo il dato parte dal REG 1 dopo $t_q$, attraversa la logica e deve arrivare al REG 2 almeno $t_s$ prima del fronte successivo.
-- **$t_q > t_h$ è favorevole:** si possono fare **registri a scorrimento** senza problemi. L'uscita del primo flip-flop cambia solo dopo $t_q$, quando il secondo ha già finito di campionare.
-
-![[lez006-appunti-p4-ff-percorsi-ts-tq.png]]
-
-### 4.7 Reset e caricamento condizionale (Lez006 pp. 22–26)
-
-**Reset:**
-- **sincrono:** agisce sul fronte successivo. Basta una porta logica davanti a D;
-- **asincrono:** agisce subito, indipendentemente dal clock. Bisogna spezzare gli anelli interni e forzare i nodi: alcuni invertitori diventano **NOR** con il reset come secondo ingresso.
-
-**Enable:**
-- **clock gating** (un AND fra clock ed enable) è **pericoloso**:
-  - il registro può campionare sulle commutazioni di en invece che sul clock;
-  - la porta introduce un **ritardo sul clock** (*clock skew*).
-
-  È però utile per ridurre la potenza;
-- la soluzione robusta è un **multiplexer davanti a D**: con en = 0 il registro ricarica la propria uscita.
-
-✍️ (Appunti Architetture Digitali e Testabilità p.3) Anche lo **scan flip-flop** usato per il test ha un **MUX 2:1 davanti a D**, comandato da Scan Enable. Il costo è un po' di area e un leggero aumento del setup.
-
-![[lez006-latch-p26-enable-mux.png]]
-
-### 4.8 Clock overlap e limiti dei flip-flop a porte di trasmissione (Lez006 pp. 27–28; appunti p.4)
-
-- $\overline{ck}$ è generato da un invertitore, quindi è un po' in ritardo su ck: per un breve tempo i due segnali **si sovrappongono**.
-  - **Overlap 1-1:** conducono tutti gli NMOS.
-  - **Overlap 0-0:** conducono tutti i PMOS.
-
-  Master e slave possono essere trasparenti insieme, e il dato attraversa tutto il flip-flop. L'overlap va minimizzato; ✍️ il rimedio è un flip-flop **true single phase** (TSPC), che usa un solo clock.
-- **Limiti dei flip-flop a porte di trasmissione:**
-  - setup elevato;
-  - **carico capacitivo elevato sul clock**;
-  - clock overlap.
-
-![[lez006-latch-p27-clock-overlap.png]]
-
-### 4.9 Altre architetture (Lez006 pp. 29–44)
-
-| Architettura | Idea | Pro e contro |
-|---|---|---|
-| **Latch SRAM** (pp. 29–30) | bistabile più due reti di NMOS in serie (clk, D) che forzano un nodo a 0. La retroazione non si taglia, si **sovrasta** | **logica a rapporto**: il PMOS dell'invertitore deve essere debole rispetto alla serie di NMOS, e questo rallenta |
-| Single-transistor-clocked (p.31) | un solo MOS di clock | con l'overlap fra D e $\overline D$ può diventare metastabile |
-| **Latch SRAM duale** e **registro SRAM-based** (pp. 32–33) | latch trasparente per clk = 0; in master-slave con un latch normale | **TSPC**: nessun $\overline{ck}$, quindi nessun overlap |
-| **SRIS** (pp. 34–37) | si stacca l'alimentazione al lato che si sta scrivendo | niente conflitto, **niente logica a rapporto** |
-| **Sense-amplifier** (pp. 39–42) | precarica S = R = 1 con clk = 0; sul fronte decide una volta sola e si blocca; un latch SR a NAND memorizza | edge-triggered **senza** essere un master-slave; **setup molto piccolo**, molto veloce |
-| **Latch impulsati** (pp. 43–44) | un solo latch, trasparente per un brevissimo impulso generato sul fronte | finestra lunga quanto 3 invertitori |
+*Lez006 p.13: il master-slave a porte di trasmissione (T1 e T2 nel master, T3 e T4 nello slave).*
 
 ---
 
-## 5. Interconnessioni e ritardo
+## 16. I tempi di un flip-flop (Lez006 pp. 14–21)
 
-### 5.1 Perché contano (Lez008 pp. 4–7)
+### Le tre metriche (Lez006 pp. 14–16)
 
-- Negli schemi i collegamenti sono **ideali**. In realtà sono linee di **metal**, separate da ossido isolante e collegate fra livelli da **vie**. Oggi ci sono **oltre 10 livelli** di metal.
-- Hanno **parametri parassiti**: capacità, resistenze, induttanze.
-  - Le **induttanze** si possono quasi sempre **trascurare** nei circuiti digitali: i collegamenti sono così brevi che il loro effetto è ininfluente.
-  - **L'effetto di R e C diventa sempre più rilevante con lo scaling.**
+| Parametro | Definizione |
+|---|---|
+| **Setup** $t_s$ | tempo minimo per cui D deve essere **stabile prima** del fronte |
+| **Hold** $t_h$ | tempo minimo per cui D deve restare **stabile dopo** il fronte |
+| **Clock-to-q** $t_q$ | ritardo con cui l'uscita **cambia dopo** il fronte |
+
+✍️ Appunti Lez006 p.3: setup e hold caratterizzano il **funzionamento corretto**; se non si rispettano il latch può finire nello stato metastabile. $t_q$ è invece un **termine di prestazioni**.
+
+![[lez006-latch-p16-clock-to-q.png]]
+*Lez006 p.16: $t_s$, $t_h$ e $t_q$ attorno al fronte.*
+
+### Stima per il master-slave (Lez006 pp. 17–21)
+Ipotesi: tutti gli invertitori hanno ritardo $t_i$, tutte le porte di trasmissione $t_m$.
+- **Setup (p.18):** prima del fronte il dato deve avere lo stesso valore ai due capi di T2, la retroazione del master: $t_s = 3\,t_i + t_m$.
+- **Clock-to-q (p.19):** sul fronte il dato attraversa T3 e l'invertitore dello slave: $t_q = t_i + t_m$.
+- **Hold (p.20):** sul fronte T1 si interdice, quindi il dato non deve restare stabile dopo: $t_h = 0$.
+
+✍️ Appunti Lez006 p.4: l'invertitore d'ingresso «fa da guardia» per l'hold. Il suo ritardo permette di dire $t_h = 0$ e protegge da variazioni appena dopo il fronte.
+
+**Conclusioni (p.21):**
+- il **ritardo complessivo** del flip-flop è **$t_s + t_q$**, e non è affatto trascurabile, soprattutto per il setup. ✍️ Negli appunti (p.4) fra i due percorsi c'è il tempo a disposizione della logica combinatoria: il periodo deve contenere $t_q$, il ritardo della logica e $t_s$;
+- **$t_q > t_h$** è una condizione favorevole: permette di realizzare registri a scorrimento senza difficoltà, perché il flip-flop a monte cambia la sua uscita solo dopo $t_q$, quando l'hold di quello a valle è già rispettato.
+
+![[lez006-latch-p18-ms-setup-percorso.png]]
+*Lez006 p.18: il percorso del setup.*
+
+---
+
+## 17. Reset, enable e problemi del clock (Lez006 pp. 22–28)
+
+### Reset (Lez006 pp. 22–24)
+- **Sincrono:** ha effetto sul **successivo fronte** del clock. Basta una porta davanti a D; non serve cambiare il flip-flop.
+- **Asincrono:** porta Q = 0 **subito**, indipendentemente dal clock. Bisogna **spezzare gli anelli di retroazione** e portare i nodi interni ai valori che hanno con D = Q = 0. Si sostituiscono alcuni invertitori con porte **NOR** che hanno il reset come secondo ingresso.
+
+### Caricamento condizionale (Lez006 pp. 25–26)
+- **Clock gating** (AND fra clock ed enable): richiede particolare attenzione:
+  - il registro può acquisire i dati sulle **commutazioni di en** invece che del clock;
+  - la porta introduce un **ritardo sul clock** (*clock skew*), che può compromettere il funzionamento del sistema sequenziale;
+  - è però utile per ridurre la potenza dissipata.
+- **Soluzione robusta:** un **multiplexer davanti a D**, comandato da enable, che con enable = 0 riporta Q su D. Il clock non viene toccato.
+
+### Clock overlap (Lez006 pp. 27–28)
+Le porte di trasmissione usano ck e $\overline{ck}$, che non commutano esattamente insieme:
+- **overlap 1-1:** tutti gli NMOS delle porte di trasmissione conducono insieme;
+- **overlap 0-0:** tutti i PMOS conducono insieme.
+
+Master e slave possono essere trasparenti contemporaneamente. L'overlap va **minimizzato**, e il flip-flop va simulato in tutte le condizioni operative. ✍️ Negli appunti (p.4) il rimedio è il flip-flop **true single phase**, con un solo clock.
+
+![[lez006-latch-p27-clock-overlap.png]]
+*Lez006 p.27: l'overlap fra ck e $\overline{ck}$.*
+
+**Limiti dei flip-flop a porte di trasmissione (p.28):**
+- tempo di setup elevato;
+- carico capacitivo elevato sul clock;
+- clock overlap.
+
+---
+
+## 18. Registri avanzati (Lez006 pp. 29–44)
+
+| Architettura | Idea | Pregi e problemi |
+|---|---|---|
+| **Latch SRAM** (pp. 29–30) | bistabile più due reti di NMOS in serie (clk e D) che forzano un nodo a 0 | **dimensionamento a rapporto**: il PMOS dell'invertitore deve essere «debole» rispetto alla serie dei due NMOS. ✍️ Rendere deboli i pull-up rallenta il circuito |
+| **SRAM single-transistor-clocked** (p.31) | un solo transistore di clock condiviso | durante l'overlap fra D e $\overline D$ il latch può diventare metastabile |
+| **SRAM duale** (p.32) | trasparente per clk = 0 | gli NMOS degli invertitori devono essere deboli rispetto a due PMOS in serie, con $W/L$ molto elevati |
+| **Registro SRAM-based** (p.33) | latch SRAM e latch duale in master-slave | non richiede di invertire il clock: **TSPC**, niente overlap |
+| **Latch SRIS** (pp. 34–37) | rete di PMOS in serie all'alimentazione | **non è a rapporto**: in scrittura il lato da scrivere non è alimentato; in memorizzazione il PMOS di clock alimenta il bistabile. Registro in master-slave con un SRIS duale |
+| **Logica embedded** (p.38) | un latch che incorpora una funzione (AND/NAND) | — |
+| **Sense-amplifier** (pp. 39–42) | sense-amplifier più latch SR a NAND. clk = 0: precarica (S = R = 1). Fronte 0 → 1: valutazione, una delle due uscite va a 0, poi ogni variazione di D è ignorata | edge-triggered **senza** essere due latch in cascata; **molto veloce**, setup molto piccolo; il clock-to-q si migliora cambiando il latch a NAND |
+| **Latch impulsati** (pp. 43–44) | un solo latch, trasparente per un brevissimo impulso generato sul fronte | la finestra di trasparenza dura quanto il ritardo di **tre invertitori** |
+
+![[lez006-latch-p41-sa-valutazione.png]]
+*Lez006 p.41: la valutazione del registro sense-amplifier.*
+
+---
+
+## 19. Le interconnessioni: parametri parassiti (Lez008 pp. 1–18)
+
+### Perché contano (Lez008 pp. 2–5)
+- Negli schemi logici i collegamenti sono **ideali**. In realtà sono layer fisici con **resistenza e capacità parassite**, che possono influenzare significativamente le prestazioni.
+- I collegamenti sono linee di **metal**, separate da strati di **ossido**; le **vie** collegano livelli diversi. Le tecnologie attuali hanno **oltre 10 livelli** di metal.
 
 ![[lez008-interconnessioni-p6-layers-intel-65nm.png]]
+*Lez008 p.6: i livelli di interconnessione del processo Intel 65 nm.*
 
-### 5.2 Capacità delle interconnessioni (Lez008 pp. 8–17)
+### Quali parassiti (Lez008 p.7)
+- Capacità, resistenze e induttanze.
+- **L'induttanza si può quasi sempre trascurare** nei circuiti digitali: le interconnessioni sono così brevi che il suo effetto è ininfluente. ✍️ (p.3) Dipende dallo spessore dei fili, quindi dentro il chip è trascurabile.
+- **L'effetto di R e C diventa sempre più rilevante con lo scaling.**
 
-- **Capacità verso un piano** (substrato o un altro metal). È un condensatore piano, con $L$ e $W$ scelte dal progettista e lo spessore del dielettrico $T$ fissato dalla tecnologia e dal livello di metal:
-$$C_1 = \frac{\varepsilon WL}{T} = C'\,A$$
-- **Effetto dei bordi.** Lo spessore $H$ della linea non è trascurabile, quindi c'è un contributo proporzionale al **perimetro**:
-$$C_2 \approx 2WH + 2LH = p\,H \quad\Rightarrow\quad C_2 = C''\,p$$
-- **Capacità totale.** $C'$ e $C''$ dipendono dal layer e da quello sottostante. Per $L \gg W$:
-
-> 🧮 $$C = C'A + C''p = C'WL + 2C''(W+L) \approx (C'W + 2C'')\,L = c_L\,L$$
-
-  $c_L$ è la **capacità per unità di lunghezza**.
-- **Capacità fra linee adiacenti** sullo stesso layer:
-$$C \approx C'''\,\frac{L}{d}$$
-  Questa componente laterale è **spesso predominante**, soprattutto nei metal più alti (metal-7, metal-8).
-- **Situazione reale:** la capacità fra due linee dipende anche dagli altri layer sopra e sotto, per cui due coppie con la stessa geometria possono avere capacità diverse. Il calcolo esatto è molto oneroso.
-- **Estrazione basata su regole:**
-  1. si **pre-caratterizza** la tecnologia su configurazioni rappresentative. È un calcolo lungo, ma si fa una sola volta;
-  2. si mettono i valori in tabelle;
-  3. delle **regole** estrapolano i casi intermedi;
-  4. i programmi di estrazione usano tabelle e regole sulla geometria vera.
+### Capacità di una linea (Lez008 pp. 10–12)
+Linea di lunghezza $L$, larghezza $W$, spessore $H$, a distanza $T$ dal piano sottostante (substrato o un altro metal). $W$ e $L$ le sceglie il progettista; $T$ dipende dalla tecnologia e dal livello di metal.
+- **Capacità d'area**, come un condensatore piano: $C_1 = \varepsilon WL/T = C'A$.
+- **Capacità di bordo**, perché lo spessore $H$ non è trascurabile: $C_2 \approx 2WH + 2LH \propto pH$, quindi $C_2 = C''p$, con $p$ perimetro.
+- **Totale:** $C = C'A + C''p$. $C'$ e $C''$ dipendono dal layer e da quello sottostante.
+- Per $L \gg W$:
+$$C = C'WL + 2C''(W+L) \approx (C'W + 2C'')\,L = C_L\,L$$
+Si parla quindi di **capacità per unità di lunghezza**.
 
 ![[lez008-interconnessioni-p12-capacita-area-perimetro.png]]
+*Lez008 p.12: capacità d'area e capacità di bordo.*
+
+### Capacità fra linee adiacenti (Lez008 pp. 13–17)
+- Due linee affiancate sullo stesso layer hanno una capacità **laterale**, proporzionale a $L/d$. Spesso è **la componente predominante**, specialmente per i livelli alti (metal 7, 8).
+- In pratica la struttura è molto più complessa: la capacità fra due linee dipende anche dai layer sopra e sotto.
+- Il calcolo esatto è molto oneroso, quindi si fa un'**estrazione basata su regole**:
+  - si pre-caratterizza la tecnologia una sola volta, calcolando le capacità di alcune configurazioni rappresentative;
+  - si memorizzano in tabelle;
+  - delle regole permettono di estrapolare i valori per le geometrie reali.
 
 ![[lez008-interconnessioni-p13-capacita-laterale.png]]
+*Lez008 p.13: la capacità fra linee adiacenti.*
 
-### 5.3 Resistenza e vie (Lez008 pp. 18–20)
+### Resistenza (Lez008 pp. 19–20)
+$$R = \rho\,\frac{L}{HW} = R_\square\,\frac{L}{W}$$
+- $R_\square = \rho/H$ è la **resistenza di strato** (*sheet resistance*), in Ω per quadrato. Due conduttori con lo stesso rapporto $L/W$ hanno la stessa resistenza.
+- Anche le **vie** hanno una resistenza: spesso se ne mettono **più in parallelo** per ridurla.
 
-> 🧮 $$R = \rho\,\frac{L}{HW} = R_\square\,\frac{L}{W},\qquad R_\square = \frac{\rho}{H}\ [\Omega/\square]$$
+![[lez008-interconnessioni-p19-resistenza-sheet.png]]
+*Lez008 p.19: la resistenza di strato.*
 
-- La **resistenza di strato** $R_\square$ è la resistenza di un quadrato del layer. Due conduttori con lo stesso $L/W$ hanno la stessa resistenza.
-- Anche le **vie** hanno resistenza: spesso se ne mettono **più in parallelo** per ridurla.
+### Stimare i fili prima del layout (Lez002 pp. 24–28)
+I parassiti si conoscono solo a layout fatto, ma servirebbero già in sintesi. Se dopo il place and route le prestazioni non bastano, servono altre iterazioni fino alla **chiusura del timing**.
+- **Wireload model:** la capacità di un filo si stima in funzione del **fan-out** e dell'**area del blocco**, da statistiche su circuiti precedenti. È solo indicativo: due net con fan-out 1 ricevono la stessa capacità anche se una è molto più lunga.
+- **Sintesi fisica:** già in sintesi si fa un place and route di tentativo; poi l'**in-place optimization** modifica le net critiche aggiungendo buffer, cambiando le dimensioni delle celle o risintetizzando.
 
-### 5.4 Modelli e calcolo dei ritardi: Elmore delay (Lez008 pp. 21–30)
+---
 
-**I modelli**, dal più semplice al più preciso:
-1. nessun parassita;
-2. capacità concentrata;
-3. R e C concentrate;
-4. R e C distribuite: la linea si divide in segmenti, ognuno con la sua R e la sua C.
+## 20. Modelli e calcolo del ritardo dei fili (Lez008 pp. 21–41)
 
-**Impostazione:**
-- il driver si sostituisce con la sua resistenza switch-level, $R_1 = R_0 + R_n$;
-- le capacità dei nodi tengono conto sia dei fili sia degli ingressi delle porte a valle.
+### I modelli (Lez008 pp. 22–24)
+Si può rappresentare un filo come:
+- ideale, senza parassiti;
+- capacità concentrata;
+- R e C concentrate;
+- R e C distribuite.
 
-Si ottiene un **albero RC**: tutti i nodi partono carichi, l'ingresso commuta, e si cerca il ritardo verso un nodo d'uscita. ✍️ Risolverlo in modo esatto richiede equazioni differenziali con tante variabili quante capacità: per questo si preferisce un modello semplificato.
+Il filo si divide in segmenti, e per ogni segmento si calcolano R e C. Si vuole il ritardo fra l'ingresso del driver e gli ingressi del fan-out. Il driver si rappresenta con la sua resistenza switch-level $R_n$; ogni capacità di nodo include anche gli ingressi delle porte collegate. ✍️ (p.24) Risolvere il circuito esatto è un problema differenziale con tante variabili quante capacità, quindi si preferisce un modello semplificato.
 
-**Elmore delay.** Si approssima la dinamica verso il nodo d'uscita $i$ con un solo circuito RC di costante di tempo:
+![[lez008-interconnessioni-p22-modelli.png]]
+*Lez008 p.22: i modelli del filo.*
 
-> 🧮 $$\tau_i = \sum_k C_k\,R_{k,i},\qquad t_p \simeq 0.69\,\tau_i$$
+### L'Elmore delay (Lez008 pp. 25–27)
+Si approssima la dinamica verso un nodo d'uscita come quella di un **semplice circuito RC**, con una sola costante di tempo:
+$$\tau_i = \sum_k C_k\,R_{k,i},\qquad t_{p,i} \approx 0.69\,\tau_i$$
+- $R_{k,i}$ è la **resistenza in comune** fra il cammino dal nodo d'uscita $i$ a massa e il cammino dal nodo $k$ a massa (con il nodo d'ingresso a massa);
+- $R_{k,i} = R_{i,k}$.
 
-- **$R_{k,i}$** è la **resistenza in comune** fra il cammino ingresso → nodo $i$ e il cammino ingresso → nodo $k$, con l'ingresso a massa.
-- Vale $R_{k,j} = R_{j,k}$.
-
-**Esempio delle slide:**
+Esempio della slide (rete ad albero, uscita nel nodo 4):
 $$\tau_4 = C_1R_1 + C_2R_1 + C_3(R_1+R_3) + C_4(R_1+R_3+R_4) + C_5(R_1+R_3)$$
+Per un'altra uscita (il nodo 2) la costante cambia:
 $$\tau_2 = C_1R_1 + C_2(R_1+R_2) + C_3R_1 + C_4R_1 + C_5R_1$$
 
-La $\tau$ cambia a seconda del nodo d'uscita scelto.
-
 ![[lez008-interconnessioni-p28-elmore.png]]
+*Lez008 p.28: l'Elmore delay.*
 
-### 5.5 Linea RC distribuita (Lez008 pp. 31–35)
+### La linea distribuita (Lez008 pp. 28–32)
+Una linea di lunghezza $L$, pilotata da un generatore ideale e aperta all'altro estremo, si divide in $n$ segmenti con resistenza $r\Delta L$ e capacità $c\Delta L$. Applicando Elmore all'ultimo nodo:
+$$\tau = \sum_{j=1}^{n} c\Delta L\;j\,r\Delta L = \frac{n(n+1)}{2}\,rc\,\Delta L^2 \approx \frac12\,R_TC_T$$
+con $R_T$ e $C_T$ resistenza e capacità **totali** della linea. È il **ritardo intrinseco** della linea.
 
-Una linea di lunghezza $L$ pilotata da un generatore ideale e aperta in fondo dà il **ritardo intrinseco** della linea. Si divide in $n$ tratti $\Delta L$, ognuno con $r\Delta L$ e $c\Delta L$ ($r$, $c$ per unità di lunghezza):
-
-$$\tau = (c\Delta L)(r\Delta L)\sum_{j=1}^{n} j = \frac{n(n+1)}{2}(c\Delta L)(r\Delta L) \approx \frac12\,(nc\Delta L)(nr\Delta L)$$
-
-> 🧮 $$\tau \approx \frac12\,R_TC_T$$
-
-dove $R_T$ e $C_T$ sono resistenza e capacità **totali** della linea.
-
-**Due modelli equivalenti per l'Elmore delay:**
-- **a T:** $R_T/2$, $C_T$, $R_T/2$;
-- **a π:** $C_T/2$, $R_T$, $C_T/2$.
-
-**Il ritardo intrinseco cresce con il quadrato della lunghezza.** Per $W$ fissata $C_T = (C'W + 2C'')L$ e $R_T = \rho L/W$, quindi:
-$$R_TC_T = \rho\,(C' + 2C''/W)\,L^2$$
+Si può sostituire la linea con un **modello a T** o a **π**, equivalenti per Elmore (p.30).
 
 ![[lez008-interconnessioni-p33-modelli-t-pi.png]]
+*Lez008 p.33: modelli a T e a π.*
 
-### 5.6 Linea fra due porte (Lez008 pp. 36–41)
+**Il ritardo cresce con il quadrato della lunghezza (p.32).** A $W$ fissata:
+- $C_T = (C'W + 2C'')\,L$;
+- $R_T = \rho L/W$;
+- quindi $R_TC_T = \rho\,(C' + 2C''/W)\,L^2$.
 
-Un driver $R_{driver}$ pilota una linea ($R_T$, $C_T$, modello a π) caricata da $C_L$:
+### Un filo fra due porte (Lez008 pp. 33–36)
+Driver con resistenza $R_{driver}$, linea ($R_T$, $C_T$) a π, carico $C_L$:
 
-> 🧮 $$\tau_{eq} = \left(C_L + \frac{C_T}{2}\right)(R_{driver}+R_T) + \frac{C_T}{2}R_{driver} = C_LR_{driver} + C_LR_T + C_TR_{driver} + \frac{C_TR_T}{2}$$
-
-Normalizzando rispetto a $R_{driver}C_L$:
-
-> 🧮 $$\tau_{eq} = C_LR_{driver}\left(1 + \frac{C_T}{C_L} + \frac{R_T}{R_{driver}} + \frac12\,\frac{R_T}{R_{driver}}\,\frac{C_T}{C_L}\right)$$
+> 🧮 $$\tau_{eq} = C_LR_{driver} + C_LR_T + C_TR_{driver} + \frac{C_TR_T}{2} = C_LR_{driver}\left(1 + \frac{C_T}{C_L} + \frac{R_T}{R_{driver}} + \frac12\,\frac{R_T}{R_{driver}}\,\frac{C_T}{C_L}\right)$$
 
 | Termine | Significato |
 |---|---|
-| $1$ | ritardo con filo ideale |
-| $C_T/C_L$ | il driver deve caricare anche la capacità della linea |
-| $R_T/R_{driver}$ | **effetto resistivo sul carico a fine linea**: $C_L$ si carica attraverso $R_T$. **Indipendente dal driver** |
-| $\frac12 R_TC_T/(R_{driver}C_L)$ | **ritardo intrinseco della linea**, $\frac12 R_TC_T$. Non si può eliminare in alcun modo: è indipendente dal circuito che si progetta |
+| $C_LR_{driver}$ | il ritardo **senza** filo |
+| $C_TR_{driver}$ | il filo come **sola capacità** in più |
+| $C_LR_T$ | **effetto resistivo** della linea sul carico a fine linea, indipendente dal driver |
+| $\frac12R_TC_T$ | **ritardo intrinseco** della linea, indipendente dal driver |
 
-I modelli più semplici sono casi particolari:
-- senza parassiti: $\tau_{eq} = C_LR_{driver}$;
-- con la sola capacità: $\tau_{eq} = C_LR_{driver}\,(1 + C_T/C_L)$.
+✍️ (p.33) Il ritardo intrinseco è un termine che non si può eliminare in alcun modo: non dipende dal circuito che si sta progettando. ✍️ (p.38) Per considerare trascurabili $R_T$ e $C_T$ rispetto a $R_{driver}$ e $C_L$, i rapporti devono essere inferiori al **20 %**.
 
-✍️ Appunti: per decidere se $R_T$ e $C_T$ sono trascurabili si confrontano con $R_{driver}$ e $C_{out}$. Per trascurarli devono essere sotto circa il 20 %.
+![[lez008-interconnessioni-p36-linea-fra-gates.png]]
+*Lez008 p.36: il filo fra due porte e il circuito equivalente.*
 
 ![[lez008-interconnessioni-p41-modelli-tau-eq.png]]
-
-### 5.7 Esempi (Lez008 pp. 42–53)
-
-Parametri comuni: $R_\square = 0.1\ \Omega/\square$, $c$ = 0.2 fF/µm, $C_{go}$ = 0.36 fF, $t_{p0}$ = 1.8 ps, $R_N$ = 7.1 kΩ.
-
-**Esempio 1 — fili corti: basta la capacità.** INV 1x → filo 4 µm → NAND2 2x → filo 3 µm → INV 2x, con $W$ = 40 nm.
-- Filo 1: $R = 0.1 \cdot 4000/40 = 10\ \Omega$, $C = 0.8$ fF.
-- Filo 2: $R = 7.5\ \Omega$, $C = 0.6$ fF.
-- Le $R$ sono **trascurabili** rispetto al driver (kΩ). Il filo entra nel metodo a effort come capacità in più nel carico:
-$$t_{p1} = t_{p0}\,\frac{\frac83C_{go} + 0.8\ \text{fF}}{C_{go}} = 1.8 \cdot \frac{0.96 + 0.8}{0.36} = 8.8\ \text{ps}$$
-$$t_{p2} = t_{p0}\cdot\tfrac43\cdot\frac{2C_{go} + 0.6\ \text{fF}}{2\cdot\frac43C_{go}} = 1.8 \cdot 1.33 \cdot \frac{0.72 + 0.6}{0.96} = 3.3\ \text{ps}$$
-
-**Esempio 2 — fili lunghi: R confrontabile con il driver.** Una NAND 6x ($R = R_N/6 = 1200\ \Omega$) pilota due linee lunghe:
-- orizzontale da 160 µm: 400 Ω, 32 fF, verso una NOR 2x (uscita Q);
-- verticale da 120 µm: 300 Ω, 24 fF, verso un INV 2x (uscita S).
-
-Con il modello a π e l'Elmore delay:
-$$\tau_{Qin} = 17.2 \cdot 1.6 + 28 \cdot 1.2 + 12.7 \cdot 1.2 = 76.4\ \text{ps},\qquad t_{Qin} = 0.69\,\tau_{Qin} = 52.7\ \text{ps}$$
-$$t_Q + t_{Qin} = 9.9 + 52.7 = 62.6\ \text{ps},\qquad t_S + t_{Sin} = 12.4 + 50.6 = 63\ \text{ps}$$
-
-![[lez008-interconnessioni-p49-esempio2-ritardi.png]]
-
-**Esempio 3 — linea lunga fra due invertitori 10x.** $L$ = 280 µm: $R_T$ = 700 Ω, $C_T$ = 56 fF, $R_{driver} = R_N/10 = 710\ \Omega$, $C_L = 10\,C_{go} = 3.6$ fF.
-$$\tau_{eq} = 3.6 \cdot 0.71\left(1 + \frac{56}{3.6} + \frac{700}{710} + \frac12\,\frac{700}{710}\,\frac{56}{3.6}\right) = 64.4\ \text{ps},\qquad t_p = 44.5\ \text{ps}$$
-- È **molto più del FO4** (7.1 ps).
-- ✍️ Appunti: il FO4 caratterizza la velocità di una tecnologia **senza** i parassiti dei fili. Il periodo di clock dei microprocessori ad alte prestazioni vale tipicamente **15–20 FO4**: se un solo filo costa diversi FO4, la linea è un grave **collo di bottiglia**.
-- **Linea 10 volte più lunga (2.8 mm):** $\tau_{eq}$ = 2.38 ns, $t_p$ = 1.65 ns. Usare invertitori più grandi aiuta, ma **non si scende mai sotto il ritardo intrinseco**, che è un **limite invalicabile**:
-$$\tau_{intrinseco} = \tfrac12\,R_TC_T = 1.96\ \text{ns}$$
-
-![[lez008-interconnessioni-p53-esempio3.png]]
-
-### 5.8 Ripetitori (repeaters) (Lez008 pp. 54–61)
-
-**L'idea:** il ritardo intrinseco cresce come $L^2$, quindi conviene **spezzare la linea con invertitori intermedi**. Ogni pezzo ha un ritardo più piccolo, ma si aggiungono i ritardi dei ripetitori. ✍️ Il ripetitore è un componente attivo: interrompe il cammino resistivo, quindi i ritardi dei pezzi si **sommano**.
-
-**Conviene dimezzare la linea?** Si suppone il ripetitore uguale al driver.
-$$\tau_{finale} = 2\,C_LR_{driver}\left(1 + \frac{C_T/2}{C_L} + \frac{R_T/2}{R_{driver}} + \frac12\,\frac{R_T/2}{R_{driver}}\,\frac{C_T/2}{C_L}\right)$$
-
-Ponendo $a = \frac12\,\dfrac{R_T}{R_{driver}}\,\dfrac{C_T}{C_L}$, si confronta $\tau_{finale} \propto 2 + C_T/C_L + R_T/R_{driver} + a/2$ con $\tau_{iniziale} \propto 1 + C_T/C_L + R_T/R_{driver} + a$:
-$$\tau_{finale} < \tau_{iniziale} \iff 2 + \frac a2 < 1 + a \iff a > 2 \iff \frac{R_TC_T}{2} > 2\,R_{driver}C_L$$
-
-**Il ripetitore conviene se il ritardo intrinseco della linea è almeno il doppio del ritardo senza interconnessione.**
-
-**$K$ ripetitori:**
-$$\tau_{tot} = C_LR_{driver}\left[K + \frac{C_T}{C_L} + \frac{R_T}{R_{driver}} + \frac{1}{2K}\,\frac{R_T}{R_{driver}}\,\frac{C_T}{C_L}\right]$$
-
-Imponendo $d\tau_{tot}/dK = 0$, cioè $1 - \frac{1}{2K^2}\frac{R_TC_T}{R_{driver}C_L} = 0$:
-
-> 🧮 $$K^* = \sqrt{\frac12\,\frac{R_T}{R_{driver}}\,\frac{C_T}{C_L}},\qquad \tau^*_{tot} = C_LR_{driver}\left[\frac{C_T}{C_L} + \frac{R_T}{R_{driver}} + \sqrt{2\,\frac{R_T}{R_{driver}}\,\frac{C_T}{C_L}}\right]$$
-
-**Con il numero ottimo di ripetitori il ritardo cresce linearmente con $L$:** il termine in $L^2$ ora è sotto radice.
-
-**Esempi:**
-- **280 µm:**
-  - senza linea $t_{p0}$ = 1.8 ps; ritardo intrinseco $0.69 \cdot \frac12 R_TC_T$ = 13.5 ps ≫ $2t_{p0}$, quindi i ripetitori convengono;
-  - $K^* = 2.8$, che si arrotonda a $K = 3$. ✍️ Si può anche scegliere direttamente l'intero più grande;
-  - risultato: 38.9 ps contro 44.5 ps. **Il guadagno è poco rilevante.**
-- **2.8 mm:** $K^* = 27.7$, quindi $K = 28$: risultato 389 ps contro 1.65 ns. **Il guadagno è significativo.**
-
-![[lez008-interconnessioni-p59-repeaters-k-ottimo.png]]
-
-### 5.9 Quale modello usare (Lez008 p.62)
-
-- Usare il **modello più semplice** compatibile con la precisione richiesta.
-- **Le C hanno un ruolo fondamentale** e quasi mai si possono trascurare.
-- **Le R contano quando sono confrontabili con quella del driver**: interconnessioni globali.
-- **Caso particolare, la distribuzione del clock:** qui le R sono **fondamentali**. Un ritardo sul clock, che sincronizza tutto il sistema, può causare **errori di timing** (parte 6.3).
-
-### 5.10 Scaling delle interconnessioni (Lez008 pp. 79–88)
-
-I dispositivi si riducono di un fattore $x > 1$. Le interconnessioni si dividono in tre classi:
-- **locali:** collegano porte vicine, e si accorciano di $x$;
-- **intermedie:** collegano sottosistemi diversi. Restano lunghe uguali, perché i circuiti diventano più complessi;
-- **globali:** si **allungano** di un fattore $y$.
-
-Considerando solo la capacità per unità di area:
-
-| | Locali | Intermedie | Globali |
-|---|---|---|---|
-| $W$, $H$, $t$ | $1/x$ | $1/x$ | $1/x$ |
-| $L$ | $1/x$ | 1 | $y$ |
-| $R = \rho L/(WH)$ | $x$ | $x^2$ | $x^2y$ |
-| $C = \varepsilon WL/t$ | $1/x$ | 1 | $y$ |
-| **$RC$** | **1** | **$x^2$** | **$x^2y^2$** |
-
-**Lo scaling rende più veloci le porte, ma può aumentare il ritardo dei fili, soprattutto di quelli globali.**
-
-Rimedi:
-- materiali con **resistenza di strato minore** (dall'alluminio al **rame**);
-- isolanti con **costante dielettrica bassa** (*low-k*);
-- **scaling selettivo:** non ridurre lo spessore $H$.
-
-| Con $H$ invariato | Locali | Intermedie | Globali |
-|---|---|---|---|
-| $R$ | 1 | $x$ | $xy$ |
-| $C$ | $1/x$ | 1 | $y$ |
-| **$RC$** | **$1/x$** | **$x$** | **$xy^2$** |
-
-Il ritardo diminuisce, soprattutto per le globali, ma:
-- aumentano le **capacità di crosstalk**;
-- le capacità perimetrali pesano di più.
-
-Per questo $H$ resta costante **solo nei metal superiori** (metal5, metal6…), dedicati alle connessioni globali. Questi livelli hanno:
-- resistenza di strato minore;
-- capacità fra fili (crosstalk) maggiori;
-- regole di progetto meno aggressive.
-
-![[lez008-interconnessioni-p83-scaling-tabella.png]]
-
-### 5.11 I fili nel flusso di progetto (Lez002 pp. 24–28)
-
-- In sintesi il layout non esiste, quindi l'effetto dei fili si può solo **stimare**. Se dopo il place and route il timing non torna, servono altre iterazioni, fino alla **chiusura del timing**.
-- **Wireload model:** stima la capacità di un filo dal **fan-out** e dall'**area del blocco**, usando statistiche di circuiti precedenti. Può sbagliare molto: due net con fan-out 1 ricevono la stessa capacità anche se una è molto più lunga.
-- **Sintesi fisica e in-place optimization:** piazzamento di tentativo già in sintesi; durante il place and route si aggiungono buffer, si ridimensionano le celle, si risintetizzano le net critiche.
+*Lez008 p.41: i modelli e il significato dei termini di $\tau_{eq}$.*
 
 ---
 
-## 6. Disturbi: crosstalk, glitch, problemi del clock
+## 21. Esempi numerici con i fili (Lez008 pp. 42–53)
 
-### 6.1 Crosstalk e disturbi (Lez008 pp. 63–71)
+Parametri comuni: $R_\square$ = 0.1 Ω/□, $W$ = 40 nm, capacità 0.2 fF/µm; $C_{go}$ = 0.36 fF, $t_{p0}$ = 1.8 ps, $R_N$ = 7.1 kΩ.
 
-**Crosstalk:** accoppiamento capacitivo fra due interconnessioni adiacenti. Dà due problemi:
-1. **disturbi**: una transizione sulla linea **aggressore** provoca una commutazione spuria sulla linea **vittima**, che era ferma;
-2. **ritardi modificati** dalle commutazioni simultanee delle linee vicine (6.2).
+### Esempio 1: fili corti (Lez008 pp. 42–44)
+- Prima linea, 4 µm: $R = 0.1 \times 4/0.04 = 10$ Ω, $C = 0.8$ fF.
+- Seconda linea, 3 µm: $R = 7.5$ Ω, $C = 0.6$ fF.
+- La resistenza della linea è **trascurabile** rispetto a quella del driver: basta la sola capacità.
 
-**Vittima flottante.** Succede quando la vittima fa parte di un **circuito dinamico** e in quel momento non è collegata a nessun driver: per esempio un latch dinamico in memorizzazione (4.3), con il dato tenuto dalla sola $C_Y$. Si forma un **partitore capacitivo**:
+Ritardi con il metodo a effort, aggiungendo il filo al carico:
+- invertitore 1x che pilota una NAND 2x ($2\cdot\frac43C_{go}$) e il filo: $t_{p1} = 1.8\cdot(0.96 + 0.8)/0.36 = 8.8$ ps;
+- NAND 2x che pilota un invertitore 2x ($2C_{go}$) e il filo: $t_{p2} = 1.8\cdot\frac43\cdot(0.72 + 0.6)/0.96 = 3.3$ ps.
 
-> 🧮 $$\Delta V_Y = \frac{C_{XY}}{C_Y + C_{XY}}\,\Delta V_X$$
+### Esempio 2: fili lunghi (Lez008 pp. 45–50)
+Una NAND 6x pilota due linee che partono dalla sua uscita:
+- una orizzontale di 160 µm verso una NOR 2x, la cui uscita Q ha un carico $C_A$ = 4 fF;
+- una verticale di 120 µm verso un invertitore 2x, la cui uscita S ha un carico $C_B$ = 5 fF.
+- Linea da 160 µm: $R = 400$ Ω, $C = 32$ fF. Linea da 120 µm: $R = 300$ Ω, $C = 24$ fF.
+- Driver: $R_{6x} = R_N/6 \approx 1200$ Ω. Carichi: $C_{Qin} = 2C_{go}\cdot\frac53 = 1.2$ fF, $C_{Sin} = 2C_{go} = 0.72$ fF.
+- Qui la resistenza delle linee è **confrontabile** con quella del driver: si usano i modelli a π e l'Elmore delay.
 
-✍️ Appunti: la carica che attraversa $C_{XY}$ è la stessa che arriva su $C_Y$, cioè $C_{XY}(\Delta V_X - \Delta V_Y) = C_Y\,\Delta V_Y$, da cui la formula.
+| Uscita | Fino all'ingresso della porta | Porta finale | Totale |
+|---|---|---|---|
+| Q | $t_{Qin}$ = 52.7 ps | $t_Q$ = 9.9 ps | **62.6 ps** |
+| S | $t_{Sin}$ = 50.6 ps | $t_S$ = 12.4 ps | **63 ps** |
 
-- **Il livello logico della vittima è alterato in modo irreversibile.**
-- Le logiche dinamiche sono **estremamente sensibili** al crosstalk e si **evitano nelle celle standard**: il routing automatico non permette di controllare con precisione il crosstalk sui nodi flottanti.
+Il filo pesa molto più delle porte.
+
+![[lez008-interconnessioni-p49-esempio2-ritardi.png]]
+*Lez008 p.49: i ritardi dell'esempio 2.*
+
+### Esempio 3: una linea lunga fra due invertitori 10x (Lez008 pp. 51–53)
+Linea di 280 µm: $R_T = 700$ Ω, $C_T = 56$ fF. $R_{driver} = R_N/10 = 710$ Ω, $C_L = 10C_{go} = 3.6$ fF.
+$$\tau_{eq} = 3.6\ \text{fF} \times 710\ \Omega\left(1 + \frac{56}{3.6} + \frac{700}{710} + \frac12\cdot\frac{700}{710}\cdot\frac{56}{3.6}\right) = 64.4\ \text{ps},\qquad t_p = 0.69\,\tau_{eq} = 44.5\ \text{ps}$$
+
+- È **molto maggiore del FO4** (7.1 ps). ✍️ (p.52) Se il solo filo introduce un ritardo di diversi FO4, è un grave collo di bottiglia, visto che un periodo di clock vale 15–20 FO4.
+- Con una linea **10 volte più lunga** (2.8 mm, fra due punti lontani del chip): $\tau_{eq} = 2.38$ ns, $t_p = 1.65$ ns.
+- Si potrebbero usare invertitori più grandi, ma il ritardo **non scende mai sotto il ritardo intrinseco** della linea, $\frac12R_TC_T = 1.96$ ns: è un **limite invalicabile**.
+
+---
+
+## 22. I ripetitori (Lez008 pp. 54–62)
+
+### L'idea (Lez008 p.54)
+Il ritardo intrinseco cresce con il **quadrato** della lunghezza. Conviene allora **spezzare la linea** con invertitori intermedi, i **ripetitori**: il ritardo della linea diminuisce, ma si aggiungono i ritardi dei ripetitori.
+
+✍️ (p.56) Il ripetitore è un componente **attivo**: interrompe il percorso resistivo continuo, quindi i driver sono indipendenti e il ritardo totale è la somma dei ritardi dei tratti.
+
+### Dimezzare la linea (Lez008 pp. 55–57)
+Con un ripetitore a metà (uguale al driver), il ritardo è quello di due stadi uguali con mezza linea ciascuno. Il confronto dà:
+$$\tau_{finale} - \tau_{iniziale} = R_{driver}C_L - \frac{R_TC_T}{4}$$
+
+**Il ripetitore conviene se il ritardo intrinseco della linea è almeno il doppio del ritardo senza interconnessione**, cioè se $\frac12R_TC_T > 2\,R_{driver}C_L$.
+
+![[lez008-interconnessioni-p57-repeater-dimezzare.png]]
+*Lez008 p.57: la condizione di convenienza.*
+
+### $K$ ripetitori (Lez008 pp. 58–59)
+Dividendo la linea in $K$ parti uguali:
+$$\tau_{tot} = K\left[R_{driver}\left(\frac{C_T}{K} + C_L\right) + \frac{R_T}{K}\left(C_L + \frac{C_T}{2K}\right)\right] = R_{driver}C_T + R_TC_L + K\,R_{driver}C_L + \frac{R_TC_T}{2K}$$
+
+Ponendo $d\tau_{tot}/dK = 0$:
+
+> 🧮 $$K^* = \sqrt{\frac{R_TC_T}{2\,R_{driver}C_L}},\qquad \tau^*_{tot} = R_{driver}C_T + R_TC_L + 2\sqrt{\frac{R_{driver}C_L\,R_TC_T}{2}}$$
+
+**Con il numero ottimo di ripetitori il ritardo cresce linearmente con $L$**: $R_TC_T$ è sotto radice, e gli altri termini sono già lineari.
+
+![[lez008-interconnessioni-p59-repeaters-k-ottimo.png]]
+*Lez008 p.59: il numero ottimo di ripetitori.*
+
+### Gli esempi (Lez008 pp. 60–61)
+
+| Linea | Senza ripetitori | Ritardo intrinseco | $K^*$ | Con ripetitori |
+|---|---|---|---|---|
+| 280 µm | 44.5 ps | $0.69\cdot\frac12R_TC_T$ = 13.5 ps ≫ $2t_{p0}$ (3.6 ps) | 2.8 → 3 | **38.9 ps**: riduzione poco rilevante |
+| 2.8 mm | 1.65 ns | — | 27.7 → 28 | **389 ps**: riduzione significativa |
+
+Il ritardo senza linea è $t_{p0}$ = 1.8 ps, perché un invertitore 10x pilota un invertitore 10x.
+
+### Osservazioni (Lez008 p.62)
+- Usare il **modello più semplice** compatibile con la precisione richiesta.
+- **Le capacità hanno un ruolo fondamentale** e quasi mai si possono trascurare.
+- **Le resistenze contano** quando sono confrontabili con quella del driver: le **interconnessioni globali**.
+- **Caso particolare: la distribuzione del clock.** Qui le resistenze sono fondamentali, perché un ritardo sul clock, che sincronizza tutto il sistema, può causare errori di timing (§17).
+
+---
+
+## 23. Disturbi: il crosstalk (Lez008 pp. 63–78)
+
+Il **crosstalk** è dovuto all'**accoppiamento capacitivo** fra due interconnessioni adiacenti. Ha due effetti:
+1. **disturbi** (commutazioni spurie): una transizione sulla linea **aggressore** provoca una commutazione spuria sulla linea **vittima**, che era ferma;
+2. **variazione dei ritardi**: i ritardi su una linea cambiano se le linee vicine commutano insieme.
+
+![[lez008-interconnessioni-p64-crosstalk.png]]
+*Lez008 p.64: aggressore e vittima.*
+
+### Vittima flottante (Lez008 pp. 65–66)
+Il nodo vittima è **flottante** quando non è collegato attivamente a nessuna sorgente di tensione, né all'alimentazione né a massa. Succede nei **circuiti dinamici**: il livello logico è mantenuto solo dalla capacità del nodo. Esempio: un **latch dinamico** con clock in memorizzazione, con il dato salvato su $C_Y$ (lo stesso latch dinamico del §15).
+
+Una commutazione $\Delta V_X$ dell'aggressore si ripartisce su un **partitore capacitivo**:
+$$\Delta V_Y = \frac{C_{XY}}{C_Y + C_{XY}}\,\Delta V_X$$
+
+**Il livello logico della vittima viene alterato in modo irreversibile.** Le logiche dinamiche sono molto sensibili al crosstalk, e per questo **si evitano nelle strutture a celle standard**: il routing automatico non permette di controllare con precisione il crosstalk sui nodi flottanti.
 
 ![[lez008-interconnessioni-p66-crosstalk-flottante.png]]
+*Lez008 p.66: il partitore capacitivo sul nodo flottante.*
 
-**Vittima pilotata.** Il driver della vittima, a regime, riporta il nodo al valore iniziale: **il disturbo è transitorio**. $R_X$ e $R_Y$ sono le resistenze di aggressore e vittima.
-- L'**ampiezza** $\Delta V_Y$ cresce quanto più è **rapida** la commutazione dell'aggressore.
-- L'ampiezza diminuisce quanto più è **piccola $R_Y$**, cioè quanto più è forte il driver della vittima.
-- Il transitorio si estingue con costante di tempo
-$$\tau_Y = R_Y\,(C_Y + C_{XY})$$
+### Vittima pilotata (Lez008 pp. 67–68)
+Se la vittima è pilotata da una porta, il driver **riporta il nodo** al suo valore: il disturbo è **transitorio**. Con $R_X$ e $R_Y$ resistenze equivalenti di aggressore e vittima:
+- l'ampiezza del disturbo $\Delta V_Y$ è tanto maggiore quanto **più rapida** è la commutazione dell'aggressore;
+- è tanto minore quanto **più piccola è $R_Y$**;
+- il transitorio si estingue con costante di tempo $\tau_Y = R_Y\,(C_Y + C_{XY})$.
 
 ![[lez008-interconnessioni-p68-crosstalk-pilotato.png]]
+*Lez008 p.68: la vittima pilotata.*
 
-**Come limitare il crosstalk:**
-- **evitare le logiche dinamiche**, oppure tenere i nodi flottanti lontani dalle linee aggressori;
-- **tempi di salita e discesa grandi**, che però peggiorano i ritardi;
-- evitare linee **parallele, vicine, per lunghi tratti**;
-- **linee o strati di schermo:** linee fra due fili, o strati fra due livelli, collegati a un potenziale costante (massa o alimentazione). Le capacità di crosstalk diventano capacità verso massa. Il prezzo è più area e più risorse di routing;
-- **tecniche di cancellazione**, per esempio gli **staggered repeaters** (ripetitori sfalsati): ogni segmento della vittima vede sia un fronte di salita sia uno di discesa dell'aggressore. La cancellazione non è perfetta, per i ritardi lungo i segmenti, ma il crosstalk diminuisce.
+### Come limitarlo (Lez008 pp. 69–71)
+- **Evitare le logiche dinamiche**; se ci sono, proteggere i nodi flottanti dal passaggio di linee aggressori.
+- Rendere i **tempi di salita e discesa** più grandi possibile; questo però **peggiora i ritardi**.
+- Evitare che due linee corrano **parallele e vicine** per lunghi tratti.
+- Usare **linee o strati di schermo**: fra due linee adiacenti, o fra due linee sovrapposte, si inserisce una linea (o uno strato) a potenziale costante, massa o alimentazione. Le capacità di crosstalk diventano **capacità verso massa**. Il prezzo è più area e più risorse di routing.
+- Usare tecniche di **cancellazione**, come gli **staggered repeaters**: con ripetitori sfalsati, ogni segmento della vittima vede sia un fronte di salita sia uno di discesa dell'aggressore. La cancellazione non è perfetta, per i ritardi lungo i segmenti, ma il crosstalk diminuisce.
 
 ![[lez008-interconnessioni-p70-schermatura.png]]
+*Lez008 p.70: linee e strati di schermo.*
 
 ![[lez008-interconnessioni-p71-staggered-repeaters.png]]
+*Lez008 p.71: i ripetitori sfalsati.*
 
-### 6.2 Crosstalk e ritardi (Lez008 pp. 72–78)
+### Crosstalk e ritardi (Lez008 pp. 72–77)
+Tre linee adiacenti; ognuna ha la capacità $C_G$ del fan-out, e fra linee vicine c'è la capacità di crosstalk $C_C$. Si guarda la linea centrale, pilotata da una resistenza $R$, e si definisce $r = C_C/C_G$.
 
-Tre linee adiacenti, con capacità di crosstalk $C_C$ fra linee vicine e carico $C_G$ su ognuna. Si guarda la linea centrale, pilotata da una resistenza $R$, e si definisce:
-$$t_{p0} = 0.69\,R\,C_G,\qquad r = \frac{C_C}{C_G}$$
-
-| Le linee vicine… | Tensione su $C_C$ | Ritardo |
+| Linea vicina | Tensione ai capi di $C_C$ | Effetto |
 |---|---|---|
-| commutano **nello stesso verso** | non varia, quindi nessuna corrente | $t_{p0}$ |
-| sono **ferme** (una delle due) | varia come su $C_G$, quindi $C_C$ si somma | $t_{p0}(1+r)$ per quella linea |
-| commutano **in verso opposto** (una delle due) | varia del **doppio**: da $-V_{DD}$ a $+V_{DD}$ | $t_{p0}(1+2r)$ per quella linea |
+| commuta **nello stesso verso** | nulla | $C_C$ **non conta** |
+| **ferma** | varia come quella di $C_G$ | $C_C$ si **somma** a $C_G$ |
+| commuta **in verso opposto** | varia del **doppio** | $C_C$ conta **due volte** |
 
-✍️ Appunti, bilancio delle cariche nel caso opposto: $Q = C_C \cdot 2V_{DD} + C_G V_{DD} = V_{DD}(2C_C + C_G)$, quindi $t_p = 0.69\,R\,(C_G + 2C_C) = t_{p0}(1+2r)$.
+Per esempio:
+- entrambe le vicine nello stesso verso: $t_p = 0.69\,RC_G = t_{p0}$;
+- una vicina ferma: $t_p = 0.69\,R\,(C_C + C_G) = t_{p0}\,(1+r)$;
+- una vicina opposta: $t_p = 0.69\,R\,(2C_C + C_G) = t_{p0}\,(1+2r)$.
 
-In generale $t_p = t_{p0}\,g$:
+✍️ (p.76) Nel caso opposto la tensione su $C_C$ varia di $V_{DD} - (-V_{DD}) = 2V_{DD}$, quindi la carica da fornire è $Q = V_{DD}\,(2C_C + C_G)$.
+
+**In generale** $t_p = t_{p0}\,g$, con:
 
 | bit $k-1$ | bit $k$ | bit $k+1$ | $g$ |
 |---|---|---|---|
@@ -788,99 +880,156 @@ In generale $t_p = t_{p0}\,g$:
 | — | ↑ | ↓ | $1+3r$ |
 | ↓ | ↑ | ↓ | $1+4r$ |
 
-- **Ritardo massimo** (caso peggiore): $t_p = t_{p0}(1+4r)$.
-- **Ritardo minimo:** $t_p = t_{p0}$.
+- Per il **ritardo massimo** si usa il caso peggiore, $t_p = t_{p0}\,(1+4r)$.
+- Per il **ritardo minimo**, $t_p = t_{p0}$.
 
-✍️ Appunti: il ritardo dipende **dinamicamente** dalle commutazioni delle linee vicine, quindi non si può calcolare in modo sistematico. Inoltre conterebbero anche i fili sopra e sotto.
+✍️ (p.77) Il ritardo dipende dinamicamente dalle commutazioni delle linee vicine, quindi non si può calcolare in modo sistematico; e si stanno considerando solo le linee di lato, non quelle sopra e sotto. ✍️ (p.78) Il crosstalk potrebbe provocare un ritardo sul clock che invaliderebbe la funzionalità del circuito.
 
 ![[lez008-interconnessioni-p77-crosstalk-tabella.png]]
-
-### 6.3 Disturbi sul clock (Lez008 pp. 62 e 78; Lez006 pp. 25 e 27)
-
-Il clock è il segnale più delicato:
-- la sua rete è lunga e capacitiva, quindi la sua **resistenza** non si può trascurare (Lez008 p.62);
-- ✍️ il **crosstalk** fra la linea del clock e le linee vicine **potrebbe provocare un ritardo sul clock** che invaliderebbe il funzionamento del circuito (Lez008, appunti p.78);
-- il **clock gating** introduce **clock skew** (Lez006 p.25);
-- il **clock overlap** fra ck e $\overline{ck}$ può rendere trasparenti insieme master e slave (Lez006 p.27);
-- i flip-flop a porte di trasmissione mettono un **carico capacitivo elevato** sul clock (Lez006 p.28).
-
-### 6.4 Glitch: commutazioni spurie dovute ai ritardi diversi (✍️ Lezione4.pdf p.4; ✍️ Appunti Architetture Digitali e Testabilità pp. 1–2)
-
-> Solo appunti, non slide.
-
-- Se i segnali arrivano a una porta attraverso **cammini con ritardi diversi**, l'uscita può **commutare più volte** prima di stabilizzarsi. Negli appunti, un'uscita Y passa da 0 a 1 e di nuovo a 0.
-- **Problema aggiuntivo al ritardo:** ogni commutazione carica e scarica le capacità, quindi aumenta la **potenza dinamica**, $P_D = C\,f\,V_{DD}^2$.
-- **Soluzione:** rendere uguali i ritardi dei vari percorsi. Due modi:
-  - ritardare i segnali più veloci, ma il circuito diventa più lento;
-  - **velocizzare il percorso critico**, ottimizzando i percorsi critici.
-- Esempio: sommare più operandi con un **albero** di sommatori invece che con una **cascata**. Gli operandi arrivano bilanciati, quindi ci sono meno glitch, e il cammino critico cresce come $\log_2 N$ invece che come $N$.
+*Lez008 p.77: il fattore di ritardo in funzione delle commutazioni vicine.*
 
 ---
 
-## 7. Formulario
+## 24. Lo scaling delle interconnessioni (Lez008 pp. 79–88)
 
-| Grandezza | Formula | Fonte |
+Con lo scaling le dimensioni si riducono di un fattore $x > 1$. Le interconnessioni si dividono in tre classi:
+- **locali:** collegano porte vicine; la loro lunghezza si riduce di $x$;
+- **intermedie:** collegano sottosistemi diversi; per l'aumento di complessità la loro lunghezza **resta costante**;
+- **globali:** la loro lunghezza **cresce** di un fattore $y$.
+
+Considerando solo la capacità per unità di area (Lez008 p.83), con $W$, $H$, $t$ ridotti di $x$:
+
+| | Locali | Intermedie | Globali |
+|---|---|---|---|
+| $W$, $H$, $t$ | $1/x$ | $1/x$ | $1/x$ |
+| $L$ | $1/x$ | 1 | $y$ |
+| $R = \rho L/(WH)$ | $x$ | $x^2$ | $x^2y$ |
+| $C = \varepsilon WL/t$ | $1/x$ | 1 | $y$ |
+| **$RC$** | **1** | **$x^2$** | **$x^2y^2$** |
+
+**Lo scaling rende più veloci le porte, ma può aumentare il ritardo dei fili**, soprattutto di quelli globali (p.84). I rimedi:
+- materiali con **resistenza di strato minore**: dall'alluminio al **rame**;
+- isolanti con **costante dielettrica ridotta** (*low-k*);
+- **scaling selettivo.**
+
+### Non ridurre lo spessore $H$ (Lez008 pp. 85–87)
+
+| | Locali | Intermedie | Globali |
+|---|---|---|---|
+| $R$ | 1 | $x$ | $xy$ |
+| $C$ | $1/x$ | 1 | $y$ |
+| **$RC$** | **$1/x$** | **$x$** | **$xy^2$** |
+
+Il ritardo diminuisce, soprattutto per le linee globali, ma ci sono effetti negativi:
+- aumentano le **capacità di crosstalk**, perché le linee sono più alte e più vicine;
+- le **capacità perimetrali** pesano di più.
+
+**Scaling selettivo:** $H$ si mantiene costante solo per i **livelli di metal superiori** (per esempio metal 5 e 6), dedicati alle interconnessioni globali. Questi livelli hanno:
+- **resistenza di strato minore**;
+- **maggiori capacità di crosstalk**;
+- regole di progetto meno aggressive su dimensioni e distanze minime.
+
+![[lez008-interconnessioni-p87-scaling-selettivo.png]]
+*Lez008 p.87: lo scaling selettivo.*
+
+---
+
+## 25. Potenza, glitch e temperatura: perché i ritardi contano anche per i consumi
+
+### Potenza statica e dinamica (Appunti Testabilità p.1 ✍️, Lez003 pp. 42, 47)
+| Potenza | Relazione | Da cosa dipende |
 |---|---|---|
-| Ritardo medio | $t_p = (t_{pLH}+t_{pHL})/2$, misurato a $V_{DD}/2$ | Lez004 p.4 |
-| Corrente costante | $t_{pLH} \simeq C\,\dfrac{V_{DD}/2}{B_P(V_{DD}-\lvert V_{TP}\rvert)^{\alpha_P}}$ | Lez004 p.6 |
-| Switch-level | $t_p = 0.69\,RC$, $R = V_{DD}/(1.4\,I_{sat}) \propto L/W$ | Lez004 pp. 9–10 |
-| Simmetrico | $(W/L)_P \approx 2\,(W/L)_N$ | Lez004 p.12 |
-| Carico | $C_L = C_W + C_G$, $C_G = \sum W_iL_iC'_{ox}$ | Lez004 p.13 |
-| FO4 | $0.69\,R_o\cdot4C_{go}$ (≈ 7.1 ps nell'esempio) | Lez004 p.19 |
-| Effort di una porta | $t_p = t_{p0}\,g\,h$, $t_{p0} = 0.69\,R_oC_{go} = FO4/4$, $h = C_L/C_{in}$ | Lez005 pp. 3–7 |
-| Logical effort | INV 1, NAND2 4/3, NAND3 5/3, NOR2 5/3, NOR3 7/3 | Lez005 p.8 |
-| Cammino | $t_p = t_{p0}\sum f_i$; $G = \prod g_i$, $H = C_{out}/C_{in}$, $F = GH$ | Lez005 pp. 15–22 |
-| Ottimo | $f_{opt} = F^{1/N}$, $T_{min} = N\,F^{1/N}t_{p0}$ | Lez005 p.24 |
-| Ripple-carry | $X_i = \sqrt2\,X_c$, $2\sqrt2\,t_{p0}$ per bit | Lez005 p.32 |
-| Master-slave | $t_s = 3t_i + t_m$, $t_q = t_i + t_m$, $t_h = 0$ | Lez006 p.21 |
-| Capacità di un filo | $C = C'A + C''p \approx c_L\,L$; fra linee $C \approx C'''L/d$ | Lez008 pp. 10–13 |
-| Resistenza di un filo | $R = R_\square L/W$ | Lez008 p.19 |
-| Elmore | $\tau_i = \sum_k C_kR_{k,i}$, $t_p = 0.69\,\tau$ | Lez008 p.28 |
-| Linea distribuita | $\tau \approx \frac12 R_TC_T \propto L^2$ | Lez008 pp. 32–35 |
-| Linea fra porte | $\tau_{eq} = C_LR_d\left(1 + \frac{C_T}{C_L} + \frac{R_T}{R_d} + \frac12\frac{R_T}{R_d}\frac{C_T}{C_L}\right)$ | Lez008 p.36 |
-| Ripetitori | conviene se $\frac12 R_TC_T > 2R_dC_L$; $K^* = \sqrt{\frac12\frac{R_T}{R_d}\frac{C_T}{C_L}}$ | Lez008 pp. 57–59 |
-| Crosstalk, nodo flottante | $\Delta V_Y = \dfrac{C_{XY}}{C_Y + C_{XY}}\,\Delta V_X$ | Lez008 p.66 |
-| Crosstalk, nodo pilotato | $\tau_Y = R_Y(C_Y + C_{XY})$ | Lez008 p.68 |
-| Crosstalk e ritardo | $t_p = t_{p0}\,g$, $g \in [1,\ 1+4r]$, $r = C_C/C_G$ | Lez008 p.77 |
+| **Statica** | $P_{stat} = I_{leak}\cdot V_{DD}$ | dalle correnti di perdita, quindi dal **numero di porte** |
+| **Dinamica** | $P_{dyn} = \alpha\,C_L\,V_{DD}^2\,f$ | dal **numero di commutazioni** dei nodi (fattore di attività $\alpha$) |
+
+- La corrente di OFF di un MOS spento, $I_{OFF}$, provoca una dissipazione statica **non trascurabile** (Lez003 p.42).
+- Con la temperatura $I_{OFF}$ cresce **esponenzialmente**: la tensione termica è proporzionale alla temperatura e la soglia diminuisce (Lez003 p.47).
+
+### Temperatura e ritardo (Lez003 p.33)
+Quando la temperatura aumenta:
+1. **mobilità e velocità** dei portatori diminuiscono: la corrente di saturazione **diminuisce**, quindi il ritardo aumenta;
+2. la **soglia** diminuisce: la corrente **aumenta**, quindi il ritardo diminuisce.
+
+- Se prevale il primo effetto, il caso critico per la velocità è la **temperatura massima**; se prevale il secondo, la **minima**.
+- Nelle ultime generazioni tende a prevalere il secondo.
+- Per questo le celle si caratterizzano in più condizioni: nella tabella NAND3 della Lez002 (p.34) i ritardi a 1.2 V e 125 °C sono circa tre volte quelli a 1.6 V e −40 °C.
+
+### I glitch (Lezione4.pdf p.4 ✍️, Appunti Testabilità pp. 1–2 ✍️)
+- Se i segnali arrivano a una porta lungo cammini con **ritardi diversi**, l'uscita può **commutare più volte** prima di stabilizzarsi: sono transizioni spurie, i **glitch**.
+- Ogni commutazione carica e scarica le capacità, quindi i glitch fanno **dissipare potenza dinamica** inutilmente: è un problema che si aggiunge al ritardo.
+- **La soluzione è avere ritardi uguali su tutti i percorsi**: rallentare i segnali più veloci oppure velocizzare il percorso critico, ottimizzandolo.
+- Esempio degli appunti (filtro FIR): sommare i prodotti con una **cascata lineare** di sommatori dà ritardi sbilanciati e glitch, con un cammino critico che cresce come $O(N)$. Un **albero di sommatori** bilancia i tempi di arrivo, elimina i glitch e riduce il cammino critico a $O(\log_2 N)$.
+- **Cammino critico:** è il percorso combinatorio più lungo fra due registri, $t_{crit} = \max\left(\sum t_{delay}\right)$. Un $t_{crit}$ minore permette una frequenza di clock più alta.
 
 ---
 
-## 8. Domande di ripasso
+## 26. Formulario
 
-**Ritardo e porte**
-- Definire $t_p$; perché $t_{pLH} \neq t_{pHL}$; come si rende simmetrico un invertitore.
-- Ricavare $t_p = 0.69\,RC$ e $R = V_{DD}/(1.4\,I_{sat})$.
-- Perché $L$ minima e $W$ come compromesso; da cosa è fatto il carico.
-- Cos'è il FO4 e perché non dipende dalle dimensioni.
-- Perché un ingresso lento aumenta il ritardo; come la temperatura cambia la velocità.
-- Dimensionare una porta complessa sul cammino peggiore.
+| Formula | Dove |
+|---|---|
+| $C_G = WL\,C'_{ox}$, $C'_{ox} = \varepsilon_{ox}/t_{ox}$ | Lez003 p.6 |
+| $I_{sat} = B(V_{GS}-V_T)^\alpha(1+\lambda V_{DS})$, $B \propto W$ | Lez003 pp. 26–28 |
+| $t_p = (t_{pLH}+t_{pHL})/2$, misurato a $V_{DD}/2$ | Lez004 p.4 |
+| $t_{pLH} \simeq C\,(V_{DD}/2)/[B_P(V_{DD}-\lvert V_{TP}\rvert)^{\alpha_P}]$ | Lez004 p.6 |
+| $t_p = 0.69\,RC$, $R = V_{DD}/(1.4\,I_{sat})$ | Lez004 pp. 9–10 |
+| $(W/L)_P \approx 2(W/L)_N$ | Lez004 p.12 |
+| $C_L = C_W + \sum W_iL_iC'_{ox}$ | Lez004 p.13 |
+| $FO4 = 0.69\,R\cdot4C_{go}$; $t_{p0} = 0.69\,R_oC_{go} = FO4/4$ | Lez004 p.19, Lez005 p.4 |
+| $t_p = t_{p0}\,g\,h$, $h = C_L/C_{in}$, $g = C_{in}/C_{inv}$ | Lez005 p.7 |
+| $g$: INV 1, NAND2 4/3, NAND3 5/3, NOR2 5/3, NOR3 7/3 | Lez005 p.8 |
+| $G = \prod g_i$, $H = C_{out}/C_{in}$, $F = GH$ | Lez005 pp. 18–22 |
+| $f_{opt} = F^{1/N}$, $t_{p,min} = N F^{1/N} t_{p0}$ | Lez005 pp. 23–25 |
+| Ripple-carry: $X_i = \sqrt2X_c$, $T_{min} = 2\sqrt2\,t_{p0}$ per bit | Lez005 pp. 31–32 |
+| Master-slave: $t_s = 3t_i + t_m$, $t_q = t_i + t_m$, $t_h = 0$ | Lez006 p.21 |
+| $C \approx (C'W + 2C'')L$; $R = R_\square L/W$ | Lez008 pp. 12, 19 |
+| Elmore: $\tau_i = \sum_k C_kR_{k,i}$, $t_p \approx 0.69\,\tau$ | Lez008 p.27 |
+| Linea distribuita: $\tau \approx \frac12 R_TC_T \propto L^2$ | Lez008 pp. 29–32 |
+| $\tau_{eq} = C_LR_d + C_LR_T + C_TR_d + \frac12C_TR_T$ | Lez008 p.33 |
+| Un ripetitore conviene se $\frac12R_TC_T > 2R_dC_L$ | Lez008 p.57 |
+| $K^* = \sqrt{R_TC_T/(2R_dC_L)}$ | Lez008 p.59 |
+| Crosstalk flottante: $\Delta V_Y = \frac{C_{XY}}{C_Y+C_{XY}}\Delta V_X$; pilotato: $\tau_Y = R_Y(C_Y+C_{XY})$ | Lez008 pp. 66–68 |
+| Crosstalk e ritardi: $t_p = t_{p0}(1 + k\,r)$, $r = C_C/C_G$, $0 \le k \le 4$ | Lez008 p.77 |
+| Scaling: $RC$ locali 1, intermedie $x^2$, globali $x^2y^2$ | Lez008 p.83 |
+| $P_{stat} = I_{leak}V_{DD}$; $P_{dyn} = \alpha C_LV_{DD}^2f$ | Appunti Testabilità ✍️ |
+
+---
+
+## 27. Domande di verifica
+
+**Porte e ritardo**
+1. Perché in una porta CMOS conduce una sola rete alla volta? Cosa garantisce?
+2. Definire $t_{pLH}$, $t_{pHL}$ e $t_p$. Ricavare la stima a corrente costante.
+3. Da dove viene $t_p = 0.69\,RC$? Come si ricava $R = V_{DD}/(1.4\,I_{sat})$, e perché $R \propto 1/W$?
+4. Perché il PMOS dell'invertitore simmetrico è largo il doppio?
+5. Cos'è il FO4 e perché non dipende da $W_o$?
+6. Perché nell'esempio a due stadi la simulazione dà il secondo stadio più lento del calcolo?
+7. Dimensionare una porta complessa sul cammino peggiore.
 
 **Effort**
-- $t_p = t_{p0}gh$: da cosa dipende ciascun termine.
-- Calcolare $g$ di NAND, NOR e di una porta complessa, ingresso per ingresso.
-- Perché $G$, $H$, $F$ non dipendono dal dimensionamento; dimostrare che all'ottimo gli effort sono uguali.
-- Dimensionare un cammino; il caso del ripple-carry.
-- Perché con fili o diramazioni il metodo semplice non vale.
-- Cosa trascura il metodo.
+
+8. Definire $t_{p0}$, $h$, $g$; quali dipendono dalla tecnologia, dal dimensionamento, dalla funzione?
+9. Calcolare il logical effort di un ingresso di una porta complessa. Perché $g$ è una caratteristica del singolo segnale?
+10. Perché $G$, $H$ e $F$ non dipendono dal dimensionamento? Perché all'ottimo gli effort sono uguali?
+11. Dimensionare in modo ottimo un cammino; dimensionare la cella carry del ripple-carry.
+12. Perché con fili o diramazioni $H \neq C_{out}/C_{in}$? Cosa cambia nel reconvergent fanout?
+13. Quali sono i limiti del metodo a effort?
 
 **Latch e flip-flop**
-- Latch contro flip-flop; bistabile e metastabilità.
-- Latch dinamico contro statico; master-slave.
-- Setup, hold, clock-to-q del master-slave; il loro peso sul periodo di clock; perché $t_q > t_h$ è favorevole.
-- Reset sincrono e asincrono; clock gating contro MUX; clock overlap e TSPC.
-- SRAM a rapporto, SRIS, sense-amplifier, latch impulsati.
 
-**Interconnessioni**
-- Componenti della capacità di un filo; resistenza di strato; vie.
-- Elmore delay su un albero RC; la linea distribuita e il fattore 1/2.
-- Il significato dei quattro termini di $\tau_{eq}$; quando le R contano.
-- Perché il ritardo di una linea cresce con $L^2$ e come i ripetitori lo rendono lineare; quando conviene un ripetitore; $K^*$.
-- Scaling delle interconnessioni locali, intermedie, globali; rame, low-k, scaling selettivo.
+14. Latch e flip-flop; bistabile e metastabilità; latch dinamico e statico.
+15. Master-slave: come funziona; ricavare $t_s$, $t_q$, $t_h$; perché $t_q > t_h$ è favorevole.
+16. Reset sincrono e asincrono; clock gating e i suoi rischi; clock overlap.
+17. Latch SRAM e logica a rapporto; SRIS; sense-amplifier; latch impulsati.
 
-**Disturbi**
-- Crosstalk con vittima flottante e pilotata; perché le logiche dinamiche non si usano nelle celle standard.
-- I rimedi al crosstalk.
-- La tabella del ritardo con le linee adiacenti: da dove vengono $1+r$, $1+2r$, $1+4r$.
-- I problemi del clock; i glitch e la potenza dinamica.
+**Interconnessioni e disturbi**
 
-_Aggiornato: 2026-11-01 — creazione del ripasso su richiesta_
+18. Capacità d'area, di bordo e laterale; resistenza di strato; perché si trascura l'induttanza.
+19. Elmore delay: definizione e calcolo su una rete ad albero.
+20. Perché il ritardo intrinseco di una linea cresce con $L^2$? Significato dei quattro termini di $\tau_{eq}$.
+21. Quando conviene un ripetitore? Numero ottimo e andamento del ritardo con $L$.
+22. Crosstalk con vittima flottante e pilotata; come limitarlo; effetto sui ritardi (da $t_{p0}$ a $t_{p0}(1+4r)$).
+23. Scaling di fili locali, intermedi e globali; rame, low-k, scaling selettivo.
+24. Perché la distribuzione del clock è un caso critico per le resistenze dei fili?
+25. Potenza statica e dinamica; perché i glitch consumano e come si evitano.
+
+_Aggiornato: 2026-11-01 — ripasso riscritto dai PDF di `raw/` (Lez003–Lez006, Lez008, Lez002 e appunti a mano)_

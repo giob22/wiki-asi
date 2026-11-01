@@ -30,4 +30,4 @@
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
-_Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/_
+_Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomeriggio)_
