@@ -246,9 +246,9 @@ Elencare tutti i casi è la regola della [[lez007-verilog-03|Lezione 9]]: un blo
 Lo stato Sk significa «ho ricevuto k uni consecutivi». L'uscita è 1 solo in S5.
 
 | Ingresso \ Stato / uscita | S0 / 0 | S1 / 0 | S2 / 0 | S3 / 0 | S4 / 0 | S5 / 1 |
-|---|---|---|---|---|---|---|
-| **0** | S0 | S0 | S0 | S0 | **S3** | S0 |
-| **1** | S1 | S2 | S3 | S4 | S5 | S0 |
+| ------------------------- | ------ | ------ | ------ | ------ | ------ | ------ |
+| **0**                     | S0     | S0     | S0     | S0     | **S3** | S0     |
+| **1**                     | S1     | S2     | S3     | S4     | S5     | S0     |
 
 - Con un 1 si sale di uno stato; con uno 0 si torna a S0.
 - L'eccezione è **S4 con 0**, che va in **S3**, come chiedono le specifiche.

@@ -198,3 +198,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - 14 figure `raw/assets/lez007e-verilog-*`
 
 ## [2026-10-19] correzione | [[lez007-verilog-05]] p.12: la Mealy è sequenziale; chiarito l'appunto «macchina combinatoria»
+
+## [2026-11-01] esame | ripasso porte logiche, ritardi, effort, latch e flip-flop, interconnessioni e disturbi
+- nuovo file [[ripasso-porte-ritardi-memorie-interconnessioni]] in `esame/`: ritardo di propagazione (corrente costante, switch-level, FO4, temperatura, tempi di salita), porte complesse, electrical e logical effort (G, H, F, ottimo, ripple-carry, diramazioni), latch e flip-flop (timing, reset, enable, overlap, SRAM, SRIS, sense-amplifier), interconnessioni (capacità, resistenza, Elmore, linea distribuita, τeq, esempi, ripetitori, scaling), disturbi (crosstalk flottante e pilotato, schermatura, staggered repeaters, crosstalk e ritardi, clock, glitch), formulario e domande
+- fonti: Lez003, Lez004, Lez005 (+ appunti), Lez006, Lez008-interconnessioni (non ancora ingerita nel wiki), Lez002; appunti a mano Lezione4.pdf e Appunti Architetture Digitali e Testabilità (✍️)
+- 33 figure `raw/assets/lez008-interconnessioni-pN-*.png` estratte da Lez008-interconnessioni.pdf

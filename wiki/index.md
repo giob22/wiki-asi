@@ -21,8 +21,13 @@
 | [[lez007-verilog-04]] | Lez007_Verilog04.pdf | Verilog: assign-deassign, force-release, ritardi, `define e `ifdef, parametri, generate |
 | [[lez007-verilog-05]] | Lez007_Verilog05.pdf | macchine a stati finiti: Moore e Mealy, F e G, codifica degli stati, FSM in Verilog a 3 e 2 blocchi, tolleranza ai guasti |
 
+## Esame
+
+- [[ripasso-porte-ritardi-memorie-interconnessioni]] — ripasso: ritardo di propagazione, electrical e logical effort, latch e flip-flop, interconnessioni (Elmore, ripetitori, scaling), crosstalk e glitch (Lez003–Lez006, Lez008, appunti)
+
 ## Altro
 
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
+_Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/_
