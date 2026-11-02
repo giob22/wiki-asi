@@ -211,3 +211,5 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - fonti: Lez002, Lez003, Lez004, Lez005 (+ appunti), Lez006 (+ appunti), Lez008 (+ annotazioni), Lezione4.pdf, Appunti Architetture Digitali e Testabilità (✍️); nessun contenuto su Verilog
 
 ## [2026-11-02] esame | [[formulario-lez003-mos]]: formulario della Lezione 3 (MOS) per il ripasso
+
+## [2026-11-03] output | nuove generazioni di MOS | output/nuove-generazioni-mos.html — pagina illustrata di Lez003 pp. 48-57 (strained silicon, UTB SOI, FinFET, nanosheet, cronologia)
