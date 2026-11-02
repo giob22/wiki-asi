@@ -25,6 +25,10 @@
 
 - [[ripasso-porte-ritardi-memorie-interconnessioni]] — ripasso: ritardo di propagazione, electrical e logical effort, latch e flip-flop, interconnessioni (Elmore, ripetitori, scaling), crosstalk e glitch (Lez003–Lez006, Lez008, appunti)
 
+## Esame
+
+- [[formulario-lez003-mos]] — tutte le formule della Lezione 3 (MOS), per il ripasso
+
 ## Altro
 
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).

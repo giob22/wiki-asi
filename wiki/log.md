@@ -209,3 +209,5 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - 27 sezioni: porta CMOS, α-power e capacità di gate, ritardo a corrente costante, switch-level, carico, esempio numerico e FO4, porte complesse; electrical e logical effort, full-adder, cammino, dimensionamento ottimo, ripple-carry, diramazioni e reconvergent fanout; latch, metastabilità, master-slave, setup/hold/clock-to-q, reset, enable, overlap, registri avanzati; parassiti dei fili, Elmore, linea distribuita, τeq, esempi 1–3, ripetitori, crosstalk (flottante, pilotato, schermatura, staggered repeaters, effetto sui ritardi), scaling; potenza statica e dinamica, temperatura, glitch; formulario e domande
 - argomenti aggiunti a contorno: α-power, capacità di gate, temperatura e I_OFF, full-adder e ripple-carry, metastabilità, clock skew, wireload model e sintesi fisica, potenza dinamica e glitch
 - fonti: Lez002, Lez003, Lez004, Lez005 (+ appunti), Lez006 (+ appunti), Lez008 (+ annotazioni), Lezione4.pdf, Appunti Architetture Digitali e Testabilità (✍️); nessun contenuto su Verilog
+
+## [2026-11-02] esame | [[formulario-lez003-mos]]: formulario della Lezione 3 (MOS) per il ripasso
