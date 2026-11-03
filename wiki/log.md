@@ -215,3 +215,15 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-11-03] output | nuove generazioni di MOS | output/nuove-generazioni-mos.html — pagina illustrata di Lez003 pp. 48-57 (strained silicon, UTB SOI, FinFET, nanosheet, cronologia)
 
 ## [2026-11-03] fix | ripasso interconnessioni | corretta la capacità di bordo C2: proporzionale (non uguale) a pH, C'' = kH (Lez008 p.11)
+
+## [2026-11-03] ingest | Lez009-clock (Lezione 13) | pagine coperte: 1-43
+- nuovo file [[lez009-clock]]: clock skew e le tre componenti (sistematica, casuale, di drift), strategie di distribuzione, albero ad hoc con buffer distribuiti dal place & route, criterio di sizing (skew massimo), esempio numerico dello skew di un albero (73 ps, 80.1 ps, 7.1 ps; con 13X: -0.7 ps), skew dovuto alle interconnessioni (derivazione di Δ, esempio 32 ps → 0.2 ps allargando la linea), griglia (esempi con un driver e con due driver, svantaggi), albero ad H, albero binario e dorsale (Pentium III e 4), distribuzioni ibride dorsale + griglia, tabella dei processori Alpha
+- appunti a mano: p.8 (pagina vuota), p.10 (chip con PLL), annotazioni sulle pp. 2, 7, 11, 22, 25, 26, 29, 31 (✍️, alcune poco leggibili)
+- segnalato: a p.21 la slide scrive «Δ = tB + tA» ma il calcolo è la differenza Tb − Ta
+- 34 figure `raw/assets/lez009-clock-*`
+
+## [2026-11-03] ingest | Lez010-timing (Lezione 14) | pagine coperte: 1-44
+- nuovo file [[lez010-timing]]: parametri di timing del flip-flop, FSM e architettura pipelined, vincoli di setup e di hold (con la derivazione), pipelining (T e T_pipe, latenza) e l'esempio dell'addizionatore carry ripple, non idealità del clock (skew e jitter, cause), skew positivo e negativo, effetto dello skew sui due vincoli (t_q → t_q − Δ), effetto del jitter, vincoli con skew e jitter
+- annotazioni a mano sulle pp. 6, 7, 8, 10, 12, 16, 19, 28, 30 (✍️)
+- 27 figure `raw/assets/lez010-timing-*`
+- lezione 12 (Lez008-interconnessioni) ancora da ingerire: nella tabella di [[lezioni]] è segnata come tale

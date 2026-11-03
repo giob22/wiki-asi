@@ -20,6 +20,8 @@
 | [[lez007-verilog-03]] | Lez007_Verilog03.pdf | Verilog: if e case, task e funzioni, fork-join, funzioni di sistema, file, memorie |
 | [[lez007-verilog-04]] | Lez007_Verilog04.pdf | Verilog: assign-deassign, force-release, ritardi, `define e `ifdef, parametri, generate |
 | [[lez007-verilog-05]] | Lez007_Verilog05.pdf | macchine a stati finiti: Moore e Mealy, F e G, codifica degli stati, FSM in Verilog a 3 e 2 blocchi, tolleranza ai guasti |
+| [[lez009-clock]] | Lez009-clock.pdf | clock skew (sistematico, casuale, drift), albero ad hoc, skew dei fili, griglia, albero ad H, albero binario e dorsale, distribuzioni ibride |
+| [[lez010-timing]] | Lez010-timing.pdf | setup, hold e clock-to-q, vincoli di temporizzazione, pipelining, skew e jitter e il loro effetto sui vincoli |
 
 ## Esame
 
@@ -35,3 +37,4 @@
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomeriggio)_
+_Aggiornato: 2026-11-03 — aggiunte Lez009-clock e Lez010-timing_

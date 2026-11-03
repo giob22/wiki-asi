@@ -22,6 +22,8 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 7. **Il linguaggio** — [[lez007-verilog-01|Lezione 7]], [[lez007-verilog-02|Lezione 8]], [[lez007-verilog-03|Lezione 9]], [[lez007-verilog-04|Lezione 10]]. Verilog per scrivere l'RTL e i testbench: moduli e segnali, procedure e assegnamento non bloccante, modello di esecuzione, controllo di flusso, task, file e memorie, ritardi, parametri e generate per le descrizioni riconfigurabili.
 8. **Le macchine a stati finiti** — [[lez007-verilog-05|Lezione 11]]. Moore e Mealy, registro di stato e funzioni F e G, codifica degli stati, descrizione in Verilog con due o tre blocchi procedurali.
 
+9. **Il clock e i tempi** — [[lez009-clock|Lezione 13]] e [[lez010-timing|Lezione 14]]. Il clock non arriva a tutti i registri nello stesso istante (skew) e il suo periodo fluttua (jitter). Lo skew si riduce con la struttura della distribuzione: albero ad hoc, griglia, albero ad H, dorsale. Il periodo minimo è $T > t_q + t_{c,max} + t_s + \Delta + 2T_J$, l'hold è $t_q + t_{c,min} > t_h + 2T_J + \Delta$, e il pipelining accorcia il periodo spezzando il cammino critico.
+
 ## Da completare
 
 - Programma ufficiale del corso: non presente nelle slide.
@@ -29,3 +31,4 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 - Potenza dinamica delle porte CMOS: non ancora trattata.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
+_Aggiornato: 2026-11-03 — aggiunto il punto su clock e timing_
