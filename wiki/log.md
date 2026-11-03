@@ -213,3 +213,5 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-11-02] esame | [[formulario-lez003-mos]]: formulario della Lezione 3 (MOS) per il ripasso
 
 ## [2026-11-03] output | nuove generazioni di MOS | output/nuove-generazioni-mos.html — pagina illustrata di Lez003 pp. 48-57 (strained silicon, UTB SOI, FinFET, nanosheet, cronologia)
+
+## [2026-11-03] fix | ripasso interconnessioni | corretta la capacità di bordo C2: proporzionale (non uguale) a pH, C'' = kH (Lez008 p.11)

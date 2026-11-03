@@ -624,7 +624,7 @@ Master e slave possono essere trasparenti contemporaneamente. L'overlap va **min
 ### Capacità di una linea (Lez008 pp. 10–12)
 Linea di lunghezza $L$, larghezza $W$, spessore $H$, a distanza $T$ dal piano sottostante (substrato o un altro metal). $W$ e $L$ le sceglie il progettista; $T$ dipende dalla tecnologia e dal livello di metal.
 - **Capacità d'area**, come un condensatore piano: $C_1 = \varepsilon WL/T = C'A$.
-- **Capacità di bordo**, perché lo spessore $H$ non è trascurabile: $C_2 \approx 2WH + 2LH \propto pH$, quindi $C_2 = C''p$, con $p$ perimetro.
+- **Capacità di bordo**, perché lo spessore $H$ non è trascurabile: $C_2 \propto 2WH + 2LH = p\,H$ (Lez008 p.11), cioè è **proporzionale all'area delle facce laterali**, non uguale. Il fattore di proporzionalità è una costante di tecnologia $k$ (capacità per unità di area, F/µm²), quindi $C_2 = k\,H\,p = C''p$ con $C'' = kH$ (F/µm) e $p$ perimetro. $2WH + 2LH$ è un'area, non una capacità.
 - **Totale:** $C = C'A + C''p$. $C'$ e $C''$ dipendono dal layer e da quello sottostante.
 - Per $L \gg W$:
 $$C = C'WL + 2C''(W+L) \approx (C'W + 2C'')\,L = C_L\,L$$
