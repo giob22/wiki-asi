@@ -30,6 +30,7 @@
 ## Esame
 
 - [[formulario-lez003-mos]] — tutte le formule della Lezione 3 (MOS), per il ripasso
+- [[prima-prova-intercorso]] — esercitazione del 05/11/2026 (prima prova intercorso): 5 esercizi spiegati uno ad uno, con le tipologie (porte complesse, ritardo di un cammino, Elmore, dimensionamento ottimo, ripetitori)
 
 ## Altro
 
@@ -38,3 +39,4 @@
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomeriggio)_
 _Aggiornato: 2026-11-03 — aggiunte Lez009-clock e Lez010-timing_
+_Aggiornato: 2026-11-05 — aggiunta la pagina sulla prima prova intercorso_

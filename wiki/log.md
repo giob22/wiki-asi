@@ -227,3 +227,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - annotazioni a mano sulle pp. 6, 7, 8, 10, 12, 16, 19, 28, 30 (✍️)
 - 27 figure `raw/assets/lez010-timing-*`
 - lezione 12 (Lez008-interconnessioni) ancora da ingerire: nella tabella di [[lezioni]] è segnata come tale
+
+## [2026-11-05] esame | Prima prova intercorso (esercitazione 05/11/2026) | appunti manoscritti pp. 1-2
+- nuovo file [[prima-prova-intercorso]]: i cinque esercizi spiegati uno ad uno (porta complessa OAI22 e logical effort; ritardo di un cammino con fili e percorsi multipli; rete di interconnessioni ramificata con Elmore; dimensionamento ottimo con tre varianti; convenienza dei ripetitori) e la tabella delle tipologie A-E
+- punti ❓ elencati in fondo alla pagina: unità di L e W, valore di c_unit (10 fF di C1 non torna), t_p0, significato di R_inv,driver, risposta alla domanda su C3
+- 5 ritagli degli appunti in `raw/assets/prova-intercorso-*`
