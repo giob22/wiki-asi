@@ -88,7 +88,7 @@ Gli appunti riportano la domanda (in giallo) e accanto disegnano una coppia di M
 
 | Dato ✍️ | Valore |
 |---|---|
-| ritardo intrinseco | $t_{p0} = 2.1\ \text{ps}$ ❓ (la cifra è poco leggibile; potrebbe essere 2.7) |
+| ritardo intrinseco | $t_{p0} = 2.1\ \text{ps}$ ❓ (la cifra è poco leggibile; un ingrandimento a 800 dpi fa leggere più probabilmente **2.7** o 2.9: in questa grafia il «7» e il «9» sono simili) |
 | carico finale | $C_L = 6\,C_{go}$ |
 | nodi | $B_1$ = ingresso $B$ di $Y_1$; $A_2$ = ingresso $A$ di $Y_2$; $D_3$ = ingresso $D$ di $Y_3$ |
 
@@ -215,6 +215,10 @@ Per l'invertitore 1× vale lo stesso schema con il termine di ramo $R_3\,(C_3/2 
 
 ### Cosa può essere chiesto (nota negli appunti)
 - «**Possono esserci domande di ragionamento inverso**, ad es. trova la lunghezza $L_2$ tale che…»: si scrive $\tau$ o $t_p$ in funzione di $L_2$ (dato che $R_2 \propto L_2$ e $C_2 \propto L_2$, $\tau$ cresce con $L_2$ e il termine $R_2C_2/2$ con $L_2^2$) e si risolve per $L_2$ imponendo il vincolo del testo.
+
+> 🧩 In formula, con $R_1$ trascurata e $C_{in,Y_2}=3\,g_{Y_2}C_{go}$, il ritardo è un **polinomio di secondo grado in $L_2$**:
+> $$\tau_{Y_2}(L_2)=\underbrace{\frac{R_\square c_{unit}}{2W}}_{a}L_2^2+\underbrace{\Bigl(R_{DR}\,c_{unit}+\frac{R_\square\,C_{in,Y_2}}{W}\Bigr)}_{b}L_2+\underbrace{R_{DR}\,\bigl(C_1+C_3+C_{in,Y_2}+C_{go}\bigr)}_{c_0}$$
+> (il termine in $L_2^2$ è $R_2C_2/2$, quelli lineari vengono da $R_{DR}C_2$ e da $R_2C_{in,Y_2}$). Se il testo fissa $\tau_{target}$ (o $t_p=0.69\,\tau$), si risolve $aL_2^2+bL_2+c_0-\tau_{target}=0$ e si tiene la radice positiva.
 - «**Anche qui possono esserci diramazioni**» (nota arancione): il metodo non cambia, si aggiungono rami e si mantiene la regola della resistenza in comune.
 
 **Procedura da ricordare** (negli appunti): calcolo $R_i$ e $C_i$ → circuito equivalente → considerazioni e semplificazioni → calcolo con Elmore.
@@ -369,3 +373,4 @@ $25\ \text{ps} > 7\ \text{ps}$: la conclusione non cambia, ma il margine si ridu
 - Es. 5: significato di $R_{inv,driver}$ e unità di $W$, $L_1$, $L_2$.
 
 _Aggiornato: 2026-11-05 — creata la pagina sulla prima prova intercorso_
+_Aggiornato: 2026-11-05 — aggiunta la formula quadratica per le domande inverse dell'Es. 3 e la rilettura di $t_{p0}$ dell'Es. 2_
