@@ -232,3 +232,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuovo file [[prima-prova-intercorso]]: i cinque esercizi spiegati uno ad uno (porta complessa OAI22 e logical effort; ritardo di un cammino con fili e percorsi multipli; rete di interconnessioni ramificata con Elmore; dimensionamento ottimo con tre varianti; convenienza dei ripetitori) e la tabella delle tipologie A-E
 - punti ❓ elencati in fondo alla pagina: unità di L e W, valore di c_unit (10 fF di C1 non torna), t_p0, significato di R_inv,driver, risposta alla domanda su C3
 - 5 ritagli degli appunti in `raw/assets/prova-intercorso-*`
+
+## [2026-11-06] esame | Pseudoesercizi sul modello della prima prova | nessuna nuova fonte
+- nuovo file [[pseudoesercizi-prima-prova]]: cinque esercizi inventati (🧩), uno per tipologia A-E (OAI21/AOI21; cammino con NAND/NOR e carichi aggiuntivi; rete ramificata con Elmore e domanda inversa su L2; dimensionamento ottimo con cella bloccata, buffer e percorso multiplo; ripetitori con diramazione), con tracce e soluzioni passo-passo
+- controlli incrociati nelle soluzioni: errore di trascurare R1 (3.5 %) coerente con il rapporto 4 %; soglia L* dei ripetitori coerente con le risposte ai punti 2 e 3
+- chiarito che il ripasso [[ripasso-porte-ritardi-memorie-interconnessioni]] cita per Lez008 i numeri di slide stampati, 3 in meno del contatore PDF (Elmore: slide 25 = PDF p.28)
