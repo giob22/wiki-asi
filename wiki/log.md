@@ -237,3 +237,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuovo file [[pseudoesercizi-prima-prova]]: cinque esercizi inventati (🧩), uno per tipologia A-E (OAI21/AOI21; cammino con NAND/NOR e carichi aggiuntivi; rete ramificata con Elmore e domanda inversa su L2; dimensionamento ottimo con cella bloccata, buffer e percorso multiplo; ripetitori con diramazione), con tracce e soluzioni passo-passo
 - controlli incrociati nelle soluzioni: errore di trascurare R1 (3.5 %) coerente con il rapporto 4 %; soglia L* dei ripetitori coerente con le risposte ai punti 2 e 3
 - chiarito che il ripasso [[ripasso-porte-ritardi-memorie-interconnessioni]] cita per Lez008 i numeri di slide stampati, 3 in meno del contatore PDF (Elmore: slide 25 = PDF p.28)
+
+## [2026-11-06] esame | Versione HTML degli pseudoesercizi | nessuna nuova fonte
+- nuovo file `output/pseudoesercizi-prima-prova.html` (autonomo, formule con KaTeX da CDN): tracce e soluzioni degli stessi cinque esercizi, soluzioni apribili e pulsante «Apri tutte», modo chiaro/scuro
+- 11 figure SVG 🧩: schemi a transistor di OAI21 e AOI21 con le larghezze, cammino dell'Es. 2 con i punti 3 e 4 tratteggiati, grafico a barre dei ritardi per stadio, rete ramificata dell'Es. 3 e circuito a π con i valori, grafico di t_p,A in funzione di L2 (vincolo a 70 ps), catene dell'Es. 4 (caso libero e FA2 bloccato), filo con ripetitori dell'Es. 5 e grafico di ½·R_T·C_T in funzione di L con le due soglie (141 e 206 µm)
+- script generatore: `output/grafici/genera_pseudoesercizi_prima_prova.py`

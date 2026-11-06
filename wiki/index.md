@@ -37,6 +37,7 @@
 ## Altro
 
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).
+- `output/pseudoesercizi-prima-prova.html` — i cinque pseudoesercizi in un unico file HTML, con figure (schemi a transistor, cammini, reti RC, grafici) e soluzioni apribili; generato da `output/grafici/genera_pseudoesercizi_prima_prova.py`.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomeriggio)_
