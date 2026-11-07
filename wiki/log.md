@@ -242,3 +242,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuovo file `output/pseudoesercizi-prima-prova.html` (autonomo, formule con KaTeX da CDN): tracce e soluzioni degli stessi cinque esercizi, soluzioni apribili e pulsante «Apri tutte», modo chiaro/scuro
 - 11 figure SVG 🧩: schemi a transistor di OAI21 e AOI21 con le larghezze, cammino dell'Es. 2 con i punti 3 e 4 tratteggiati, grafico a barre dei ritardi per stadio, rete ramificata dell'Es. 3 e circuito a π con i valori, grafico di t_p,A in funzione di L2 (vincolo a 70 ps), catene dell'Es. 4 (caso libero e FA2 bloccato), filo con ripetitori dell'Es. 5 e grafico di ½·R_T·C_T in funzione di L con le due soglie (141 e 206 µm)
 - script generatore: `output/grafici/genera_pseudoesercizi_prima_prova.py`
+
+## [2026-11-07] esame | Correzione punto 3 (filo + buffer) degli pseudoesercizi | nessuna nuova fonte
+- il buffer è una catena di due inverter (Lez009 p.11): nella Soluzione 4, punto 3, i due inverter contano come stadi con g = 1 del secondo tratto (n2 = 3, G2 = 2, H2 = C_L / C_in,a); prima il buffer era trattato come un blocco unico
+- chiarito il legame fra i due tratti (C_in,a, ingresso del buffer) e il ritardo del filo con Elmore; esempio numerico 🧩 con C_in,a = 12 C_go (T2 = 14.4 ps)
+- rigenerato `output/pseudoesercizi-prima-prova.html` dallo script

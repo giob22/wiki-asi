@@ -835,13 +835,17 @@ ES4 = r"""
   <figure>@@CHAIN4S@@<figcaption>In alto il caso libero (effort uguale in ogni stadio), in basso il caso con FA<sub>2</sub> bloccato: l'effort è uguale solo dentro ciascun sotto-percorso.</figcaption></figure>
   <p>Rispetto ai $28.8\ \text{ps}$ del caso libero: $+1.3\ \text{ps}$ ($+4.4\,\%$). Il vincolo non può far migliorare il ritardo, perché toglie un grado di libertà all'ottimizzazione.</p>
   <h4>Punto 3 — filo + buffer</h4>
-  <p>Il buffer interrompe la continuità elettrica, quindi il cammino si <strong>spezza in due</strong> e si ottimizza ciascuna parte con i propri $G_k$, $H_k$, $n_k$:</p>
+  <p>Il <strong>buffer è una catena di due inverter</strong> (non invertente): non è un blocco unico, ciascun inverter è uno <strong>stadio con $g=1$</strong>. Il percorso è</p>
+  <div class="eq">$$\text{inv }3\times\ \to\ \text{FA}_1\ \to\ \text{filo}\ \to\ \underbrace{\text{INV}_a\to\text{INV}_b}_{\text{buffer}}\ \to\ \text{FA}_2\ \to\ C_L$$</div>
+  <p>Il filo (resistivo) interrompe la continuità elettrica, quindi il cammino si <strong>spezza in due</strong> e si ottimizza ciascuna parte con i propri $G_k$, $H_k$, $n_k$:</p>
   <ol>
-    <li>primo tratto: dall'invertitore fino al filo, il cui carico è la capacità del filo più quella d'ingresso del buffer;</li>
-    <li>il filo, con il suo ritardo calcolato come nell'Es. 3 (Elmore, $R_{driver}$ del primo tratto);</li>
-    <li>secondo tratto: dal buffer fino a $C_L$.</li>
+    <li><strong>primo tratto</strong> (inv 3× → FA<sub>1</sub>): il carico di FA<sub>1</sub> è la capacità del filo più quella d'ingresso del buffer, cioè del suo <strong>primo inverter</strong>, $C_w+C_{in,a}$. Il ritardo dell'ultimo stadio si calcola con Elmore (modello a π, $R_{driver}=R$ di FA<sub>1</sub>): il termine $R_{driver}\,(C_w+C_{in,a})$ è il solito $g\,h\,t_{p0}$, a cui si aggiunge quello del filo, $R_w\,(C_w/2+C_{in,a})$, come nell'Es. 3;</li>
+    <li><strong>secondo tratto</strong> (INV<sub>a</sub> → INV<sub>b</sub> → FA<sub>2</sub> → $C_L$): <strong>i due inverter del buffer contano come stadi</strong>, quindi
+      <div class="eq">$$n_2=3,\qquad G_2=1\cdot1\cdot2=2,\qquad H_2=\frac{C_L}{C_{in,a}},\qquad f_2=(G_2H_2)^{1/3}$$</div></li>
   </ol>
-  <p>🧩 Gli effort per stadio sono uguali solo <strong>dentro</strong> ciascun sotto-percorso; il ritardo totale è la somma dei tre contributi.</p>
+  <p>Il legame fra i due tratti è $C_{in,a}$, la capacità d'ingresso del buffer. Se il buffer è una <strong>cella data</strong>, $C_{in,a}$ è noto e i due tratti si disaccoppiano. Se la taglia è libera, un $C_{in,a}$ maggiore velocizza il secondo tratto ma carica di più il filo e FA<sub>1</sub>: si minimizza il ritardo totale rispetto a $C_{in,a}$.</p>
+  <p><em>Esempio numerico 🧩 (la traccia non dà $C_{in,a}$; si assume $C_{in,a}=12\,C_{go}$):</em> $H_2=48/12=4$, $F_2=2\cdot4=8$, $f_2=\sqrt[3]{8}=2$, $T_2=3\cdot2\cdot2.4\ \text{ps}=14.4\ \text{ps}$.</p>
+  <p>🧩 Gli effort per stadio sono uguali solo <strong>dentro</strong> ciascun sotto-percorso; il ritardo totale è la somma del primo tratto (con il filo) e del secondo.</p>
   <h4>Punto 4 — percorso multiplo</h4>
   <p>Con le taglie del punto 1, l'invertitore 1× aggiunge $C_{go}$ al carico di FA<sub>1</sub> (che ha $C_{in,FA_2}=24\,C_{go}$ come carico):</p>
   <div class="eq">$$\Delta f_{FA_1}=g\,\frac{C_{go}}{C_{in,FA_1}}=2\cdot\frac{1}{12}=\tfrac16\ \Rightarrow\ \Delta T_p=\tfrac16\cdot2.4\ \text{ps}=0.4\ \text{ps}\ \Rightarrow\ T_p=29.2\ \text{ps}$$</div>

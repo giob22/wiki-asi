@@ -320,13 +320,22 @@ $$
 Rispetto ai $28.8\ \text{ps}$ del caso libero: $+1.3\ \text{ps}$ ($+4.4\,\%$). Il vincolo non può far migliorare il ritardo, perché toglie un grado di libertà all'ottimizzazione.
 
 ### Punto 3 — filo + buffer
-Il buffer interrompe la continuità elettrica, quindi il cammino si **spezza in due** e si ottimizza ciascuna parte con i propri $G_k$, $H_k$, $n_k$:
+Il **buffer è una catena di due inverter** (non invertente; così è disegnato in [[Lez009-clock.pdf#page=11]]): non è un blocco unico, ciascun inverter è uno **stadio con $g=1$**. Il percorso è
 
-1. primo tratto: dall'invertitore fino al filo, il cui carico è la capacità del filo più quella d'ingresso del buffer;
-2. il filo, con il suo ritardo calcolato come nell'Es. 3 (Elmore, $R_{driver}$ del primo tratto);
-3. secondo tratto: dal buffer fino a $C_L$.
+$$\text{inv }3\times\ \to\ \text{FA}_1\ \to\ \text{filo}\ \to\ \underbrace{\text{INV}_a\to\text{INV}_b}_{\text{buffer}}\ \to\ \text{FA}_2\ \to\ C_L$$
 
-🧩 Gli effort per stadio sono uguali solo **dentro** ciascun sotto-percorso; il ritardo totale è la somma dei tre contributi.
+Il filo (resistivo) interrompe la continuità elettrica, quindi il cammino si **spezza in due** e si ottimizza ciascuna parte con i propri $G_k$, $H_k$, $n_k$:
+
+1. **primo tratto** (inv 3× → FA$_1$): il carico di FA$_1$ è la capacità del filo più quella d'ingresso del buffer, cioè del suo **primo inverter**, $C_w+C_{in,a}$. Il ritardo dell'ultimo stadio si calcola con Elmore (modello a π, $R_{driver}=R$ di FA$_1$): il termine $R_{driver}\,(C_w+C_{in,a})$ è il solito $g\,h\,t_{p0}$, a cui si aggiunge quello del filo, $R_w\,(C_w/2+C_{in,a})$, come nell'Es. 3;
+2. **secondo tratto** (INV$_a$ → INV$_b$ → FA$_2$ → $C_L$): **i due inverter del buffer contano come stadi**, quindi
+
+$$n_2=3,\qquad G_2=1\cdot1\cdot2=2,\qquad H_2=\frac{C_L}{C_{in,a}},\qquad f_2=(G_2H_2)^{1/3}$$
+
+Il legame fra i due tratti è $C_{in,a}$, la capacità d'ingresso del buffer. Se il buffer è una **cella data**, $C_{in,a}$ è noto e i due tratti si disaccoppiano. Se la taglia è libera, un $C_{in,a}$ maggiore velocizza il secondo tratto ma carica di più il filo e FA$_1$: si minimizza il ritardo totale rispetto a $C_{in,a}$.
+
+*Esempio numerico 🧩 (la traccia non dà $C_{in,a}$; si assume $C_{in,a}=12\,C_{go}$):* $H_2=48/12=4$, $F_2=2\cdot4=8$, $f_2=\sqrt[3]{8}=2$, $T_2=3\cdot2\cdot2.4\ \text{ps}=14.4\ \text{ps}$.
+
+🧩 Gli effort per stadio sono uguali solo **dentro** ciascun sotto-percorso; il ritardo totale è la somma del primo tratto (con il filo) e del secondo.
 
 ### Punto 4 — percorso multiplo
 Con le taglie del punto 1, l'invertitore 1× aggiunge $C_{go}$ al carico di FA$_1$ (che ha $C_{in,FA_2}=24\,C_{go}$ come carico):
