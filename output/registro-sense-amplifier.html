@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro Sense-Amplifier</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d2330; --mute:#5b6577; --line:#d8d6cc;
+  --hi:#1f6feb; --lo:#9aa3b2; --on:#c2410c; --path:#ea7a1f;
+  --s1:#fdf1e0; --s1b:#e0a24d; --s2:#e3f3ef; --s2b:#2f9e8a;
+  --ok:#1a7f4b; --warn:#b4540a; --code:#eeece4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171d; --card:#1c2028; --ink:#e6e9ef; --mute:#9aa3b2; --line:#343a46;
+    --hi:#6aa6ff; --lo:#5c6575; --on:#ff9a5c; --path:#ffb25e;
+    --s1:#2a2217; --s1b:#a8763a; --s2:#15292a; --s2b:#3fb7a1;
+    --ok:#5fd394; --warn:#f0a45d; --code:#242a34;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:2rem;margin:0 0 4px;line-height:1.2}
+h2{font-size:1.35rem;margin:44px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:8px 0}
+.sub{color:var(--mute);margin:0 0 18px}
+.ov{text-decoration:overline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid}
+.p1{background:var(--s1);border-color:var(--s1b);color:var(--ink)}
+.p2{background:var(--s2);border-color:var(--s2b);color:var(--ink)}
+.callout{border-left:4px solid var(--s2b);background:var(--s2);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.callout.warn{border-color:var(--s1b);background:var(--s1)}
+.mk{color:var(--mute);font-size:.88rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:0 5px;border-radius:4px;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.tc{text-align:center}
+
+/* simulatore */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--hi)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--hi);border-color:var(--hi);color:#fff}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center}
+.rd b{display:block;font-size:1.3rem;font-family:ui-monospace,Consolas,monospace}
+.rd span{color:var(--mute);font-size:.8rem}
+.rd[data-v="1"] b{color:var(--hi)}
+.rd[data-v="0"] b{color:var(--lo)}
+#phase{font-weight:700}
+#msg{min-height:4.6em;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+svg{display:block;width:100%;height:auto}
+.stage1{fill:var(--s1);stroke:var(--s1b);stroke-width:1.5;stroke-dasharray:6 4}
+.stage2{fill:var(--s2);stroke:var(--s2b);stroke-width:1.5;stroke-dasharray:6 4}
+.stt{font:700 13px system-ui,sans-serif;fill:var(--ink)}
+.sm{font:11px system-ui,sans-serif;fill:var(--mute)}
+.nm{font:10px ui-monospace,Consolas,monospace;fill:var(--mute)}
+path.w{fill:none;stroke:var(--lo);stroke-width:2.2;stroke-linejoin:round}
+path.w[data-v="1"]{stroke:var(--hi)}
+path.w[data-v="0"]{stroke:var(--lo)}
+path.wn{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.75}
+path.vdd{fill:none;stroke:var(--ink);stroke-width:2.2}
+text.tag{font:700 12px ui-monospace,Consolas,monospace;fill:var(--lo)}
+text.tag[data-v="1"]{fill:var(--hi)}
+text.tag[data-v="0"]{fill:var(--lo)}
+.mos path,.mos line,.mos circle{fill:none;stroke:var(--ink);stroke-width:1.6}
+.mos .ch{stroke-width:2.4}
+.mos.on .ch,.mos.on .pl{stroke:var(--on);stroke-width:3}
+.mos.off{opacity:.4}
+.dot{fill:var(--ink)}
+.gate{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+path.hl{fill:none;stroke:var(--path);stroke-width:7;opacity:0;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s}
+path.hl.show{opacity:.42}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute);margin:6px 0}
+.leg i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+ol.try{margin:6px 0;padding-left:1.25rem}
+ol.try li{margin:3px 0}
+.tim{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Il registro Sense-Amplifier</h1>
+<p class="sub">Un registro edge-triggered che <b>non</b> è fatto da due latch: un primo stadio che «decide una volta sola» e un latch SR a NAND che ricorda la decisione.<br><span class="mk">📄 Fonte: Lez006, pp. 39–42 (slide «Registro di tipo Sense-Amplifier») e appunti p.6.</span></p>
+
+<div class="grid3">
+  <div class="card"><span class="pill p1">STADIO 1</span>
+    <h3>Il sense-amplifier</h3>
+    <p>Con <code>clk = 0</code> si <b>precarica</b>: <span class="ov">S</span> = <span class="ov">R</span> = 1. Sul fronte 0→1 <b>valuta</b>: confronta D e <span class="ov">D</span> e fa scendere <b>uno solo</b> fra <span class="ov">S</span> e <span class="ov">R</span>. Poi si blocca.</p></div>
+  <div class="card"><span class="pill p2">STADIO 2</span>
+    <h3>Il latch SR a NAND</h3>
+    <p>Riceve <span class="ov">S</span> e <span class="ov">R</span> e li trasforma in Q e <span class="ov">Q</span>. Con <span class="ov">S</span> = <span class="ov">R</span> = 1 <b>tiene</b> il valore precedente: qui sta la memoria.</p></div>
+  <div class="card"><span class="pill" style="border-color:var(--hi)">INSIEME</span>
+    <h3>Perché è un registro</h3>
+    <p>Q cambia <b>solo</b> sul fronte di salita del clock e <b>resta</b> tale fino al fronte successivo, qualunque cosa faccia D. Né lo stadio 1 né lo stadio 2 sono trasparenti per una fase.</p></div>
+</div>
+
+<h2>1. Lo schema e il simulatore</h2>
+<p>Lo schema è quello di p.39. I due stadi sono evidenziati: <b>arancione = stadio 1</b>, <b>verde = stadio 2</b>. Premi i pulsanti e guarda quali transistor si accendono (in rosso/spessi) e quali valori assumono i fili (blu = 1, grigio = 0).</p>
+
+<div class="controls">
+  <button id="bD">D = 0 → 1</button>
+  <button id="bUp" class="primary">clk ↑ (0→1)</button>
+  <button id="bDn">clk ↓ (1→0)</button>
+  <button id="bPlay">▶ Scenario guidato</button>
+  <button id="bRst">Reset</button>
+</div>
+
+<div class="readout">
+  <div class="rd" id="rClk" data-v="0"><span>clk</span><b>0</b></div>
+  <div class="rd" id="rD" data-v="0"><span>D</span><b>0</b></div>
+  <div class="rd" id="rS" data-v="1"><span><span class="ov">S</span> (uscita stadio 1)</span><b>1</b></div>
+  <div class="rd" id="rR" data-v="1"><span><span class="ov">R</span> (uscita stadio 1)</span><b>1</b></div>
+  <div class="rd" id="rQ" data-v="0"><span>Q (uscita registro)</span><b>0</b></div>
+</div>
+<div id="msg"><span id="phase"></span> <span id="txt"></span></div>
+
+<div class="card" style="margin-top:12px;padding:8px">
+<svg id="sch" viewBox="0 0 720 420" role="img" aria-label="Schema del registro sense-amplifier"></svg>
+<div class="leg">
+  <span><i style="border-color:var(--hi)"></i>filo a 1</span>
+  <span><i style="border-color:var(--lo)"></i>filo a 0</span>
+  <span><i style="border-color:var(--path)"></i>ramo che ha scaricato verso massa</span>
+  <span>transistor <b style="color:var(--on)">spesso e rosso</b> = conduce, <b>sbiadito</b> = spento</span>
+</div>
+<p class="mk" style="margin:4px 6px">I gate con la stessa etichetta sono collegati allo stesso filo (<span class="ov">S</span> e <span class="ov">R</span> sono incrociati sui transistor interni). La slide disegna anche un elemento fra i due nodi interni, collegato a Vdd: non è commentato; 🧩 lo leggo come un transistor sempre acceso che tiene bilanciati i due nodi. In ingresso servono D <b>e</b> <span class="ov">D</span> (ingresso differenziale).</p>
+</div>
+
+<h3 style="margin-top:16px">Diagramma temporale (si costruisce mentre premi)</h3>
+<div class="tim"><svg id="tim"></svg></div>
+
+<div class="callout" style="margin-top:14px"><b>Prova tu, in quest'ordine.</b>
+<ol class="try">
+  <li>Con clk = 0, premi «D» più volte: non succede <i>nulla</i> a <span class="ov">S</span>, <span class="ov">R</span>, Q. Lo stadio 1 non è trasparente.</li>
+  <li>Imposta D = 1 e premi «clk ↑»: <span class="ov">S</span> scende e Q diventa 1. È il campionamento.</li>
+  <li>Con clk = 1 cambia D: nulla si muove. La decisione è bloccata.</li>
+  <li>Premi «clk ↓»: <span class="ov">S</span> e <span class="ov">R</span> tornano a 1 (precarica) ma Q <b>resta</b> 1. È la memoria.</li>
+</ol></div>
+
+<h2>2. Stadio 1 passo-passo: precarica, valutazione, blocco</h2>
+<p>I nomi dei transistor sono quelli dello schema: P1, P4 = PMOS di precarica (gate CK); P2, P3 = PMOS interni; N1, N2 = NMOS interni; N3, N4 = NMOS d'ingresso (gate D e <span class="ov">D</span>); N5 = NMOS in basso (gate CK), che collega i rami a massa.</p>
+<div class="grid3">
+  <div class="card"><span class="pill p1">clk = 0</span>
+    <h3>Precarica</h3>
+    <p>P1 e P4 conducono e portano <span class="ov">S</span> e <span class="ov">R</span> a Vdd. N5 è spento: i due rami <b>non hanno alcun cammino verso massa</b>, quindi D e <span class="ov">D</span> non possono cambiare nulla. Lo stadio 2 vede (1, 1) e tiene Q.<br><span class="mk">📄 p.40</span></p></div>
+  <div class="card"><span class="pill p1">fronte 0→1</span>
+    <h3>Valutazione</h3>
+    <p>P1 e P4 si spengono, N5 si accende: i due rami possono scaricare verso massa. D e <span class="ov">D</span> sono opposti, quindi <b>conduce solo il ramo con l'ingresso a 1</b>. Con D = 1: <span class="ov">S</span> → N1 → N3 → N5 → massa, e <span class="ov">S</span> scende a 0 mentre <span class="ov">R</span> resta a 1.<br><span class="mk">📄 p.41</span></p></div>
+  <div class="card"><span class="pill p1">clk = 1, dopo</span>
+    <h3>Blocco</h3>
+    <p>Appena <span class="ov">S</span> scende, N2 (gate <span class="ov">S</span>) <b>si spegne</b>: <span class="ov">R</span> non potrà più scendere. P3 (gate <span class="ov">S</span>) si accende e tiene <span class="ov">R</span> a Vdd. Inoltre P1 e P4 sono spenti, quindi <span class="ov">S</span> non può risalire. D può cambiare quanto vuole: non cambia più niente.<br><span class="mk">📄 p.41 «l'NMOS pilotato da S si spegne»; 🧩 P2/P3 incrociati letti dallo schema</span></p></div>
+</div>
+<div class="callout warn"><b>Perché la decisione non si disfa.</b> Il primo ramo che scende spegne il transistor che servirebbe all'altro per scendere (N2 per <span class="ov">R</span>, N1 per <span class="ov">S</span>) e accende il PMOS che lo tiene alto. È un anello a reazione positiva: dopo la partenza si autorafforza. 🧩 Conseguenza: <span class="ov">S</span> e <span class="ov">R</span> non possono mai essere entrambi a 0, cioè lo stadio 1 non produce mai la combinazione vietata del latch SR a NAND.</div>
+
+<h2>3. Stadio 2: il latch SR a NAND (dove sta la memoria)</h2>
+<p>Due NAND con le uscite riportate in ingresso. Se un ingresso di una NAND vale 1, la porta si comporta da inverter dell'altro ingresso, e le due porte formano un anello bistabile: è un latch.<br><span class="mk">📄 p.39, p.40 (con <span class="ov">S</span> = <span class="ov">R</span> = 1 è in memorizzazione)</span></p>
+<table>
+  <tr><th class="tc"><span class="ov">S</span></th><th class="tc"><span class="ov">R</span></th><th>Q</th><th>Quando succede nel registro</th></tr>
+  <tr><td class="tc">1</td><td class="tc">1</td><td><b>tiene</b> il valore precedente</td><td>tutta la fase di precarica (clk = 0)</td></tr>
+  <tr><td class="tc">0</td><td class="tc">1</td><td>Q = 1 (set)</td><td>fronte di salita con D = 1</td></tr>
+  <tr><td class="tc">1</td><td class="tc">0</td><td>Q = 0 (reset)</td><td>fronte di salita con D = 0</td></tr>
+  <tr><td class="tc">0</td><td class="tc">0</td><td>vietata</td><td>🧩 mai prodotta dallo stadio 1 (vedi riquadro sopra)</td></tr>
+</table>
+
+<h2>4. Perché è un registro (e perché non è «due latch»)</h2>
+<div class="grid2">
+  <div class="card"><h3>È una memoria</h3>
+    <p>Q è sempre definito: nella precarica il latch SR tiene il valore (1,1); dopo la valutazione lo tiene perché uno dei due ingressi è a 0. Anche quando lo stadio 1 «dimentica» (torna a 1,1 a ogni precarica) il valore resta nello stadio 2.</p></div>
+  <div class="card"><h3>È edge-triggered</h3>
+    <p>Lo stadio 1 può ordinare un cambiamento <b>una sola volta per periodo</b>, al fronte 0→1. Con clk = 0 è staccato da massa; con clk = 1, dopo la decisione, è bloccato. <b>Non esiste una fase in cui D passa trasparente fino a Q</b>, a differenza di un latch, trasparente per mezzo periodo. Il valore di D che conta è quello che c'è nell'istante in cui i due rami cominciano la gara.</p></div>
+</div>
+<p style="margin-top:12px"><b>Confronto con il master-slave</b> (<span class="mk">📄 slide p.42: «non segue l'architettura dei due latch in cascata, ma è edge-triggered»</span>):</p>
+<table>
+  <tr><th></th><th>Master-slave (due latch)</th><th>Sense-amplifier</th></tr>
+  <tr><td><b>Primo stadio</b></td><td>un latch, trasparente per metà periodo</td><td>non è un latch: precarica e valuta, mai trasparente</td></tr>
+  <tr><td><b>Chi memorizza</b></td><td>entrambi gli stadi sono latch</td><td>solo lo stadio 2; lo stadio 1 torna a (1,1) a ogni precarica</td></tr>
+  <tr><td><b>Come campiona</b></td><td>il master si chiude sul fronte</td><td>la gara fra i due rami al fronte, poi blocco</td></tr>
+  <tr><td><b>Prestazioni</b></td><td>setup e clock-to-q dei latch in cascata</td><td>molto veloce, <b>setup molto piccolo</b>; il clock-to-q migliora sostituendo il latch a due NAND (📄 p.42)</td></tr>
+</table>
+<p class="mk">🧩 Un motivo plausibile del setup piccolo: D e <span class="ov">D</span> pilotano direttamente i gate di N3 e N4 e non devono attraversare un latch. La slide dà solo il risultato, non la spiegazione.</p>
+
+<h2>5. Domande da esame</h2>
+<ol>
+  <li>Quali sono i due stadi del registro sense-amplifier e che cosa fa ciascuno?</li>
+  <li>Che cosa valgono <span class="ov">S</span> e <span class="ov">R</span> con clk = 0 e perché il latch SR a NAND tiene il valore?</li>
+  <li>Se D = 1 al fronte di salita, descrivi cosa succede e perché una commutazione successiva di D non altera lo stato.</li>
+  <li>Perché si dice che è edge-triggered pur non essendo due latch in cascata?</li>
+  <li>Perché è un circuito molto veloce? Come si migliora il clock-to-q?</li>
+</ol>
+
+<p class="mk" style="margin-top:32px">Marcatori: 📄 tracciato sulle slide · 🧩 ragionamento mio, da confermare col docente. Collegata a <code>wiki/lezioni/lez006-latch-registri.md</code>, §12.</p>
+</div>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const ov=c=>`<tspan text-decoration="overline">${c}</tspan>`;
+const sig={clk:0,D:0,S:1,R:1,Q:0};
+let ev=null, hist=[], playing=false, timer=null;
+const sch=document.getElementById('sch');
+
+/* ---------- costruzione schema ---------- */
+function mos(id,type,tx,cy,side,gsig,gname,name){
+  const d=side==='L'?-1:1, ch=tx+d*10, pl=ch+d*6;
+  let s=`<g class="mos off" id="${id}">`;
+  s+=`<line class="ch" x1="${ch}" y1="${cy-16}" x2="${ch}" y2="${cy+16}"/>`;
+  s+=`<path d="M${ch},${cy-16} H${tx} V${cy-30} M${ch},${cy+16} H${tx} V${cy+30}"/>`;
+  s+=`<line class="pl" x1="${pl}" y1="${cy-11}" x2="${pl}" y2="${cy+11}"/>`;
+  const wEnd=ch+d*22;
+  if(type==='p'){ s+=`<circle cx="${pl+d*3.5}" cy="${cy}" r="3"/><line x1="${pl+d*6.5}" y1="${cy}" x2="${wEnd}" y2="${cy}"/>`; }
+  else { s+=`<line x1="${pl}" y1="${cy}" x2="${wEnd}" y2="${cy}"/>`; }
+  s+=`</g>`;
+  const tx2=ch+d*26, anc=d<0?'end':'start';
+  s+=`<text class="tag" data-sig="${gsig}" x="${tx2}" y="${cy+4}" text-anchor="${anc}">${gname}</text>`;
+  const nx=d<0? tx+7 : tx-7, nan=d<0?'start':'end';
+  s+=`<text class="nm" x="${nx}" y="${cy+4}" text-anchor="${nan}">${name}</text>`;
+  return s;
+}
+const gate=(x,y,top,bot)=>{ // NAND: rettangolo + semicerchio + bolla
+  return `<path class="wn" style="fill:var(--card);opacity:1" d="M${x},${y} H${x+40} A22,22 0 0 1 ${x+40},${y+44} H${x} Z"/>`+
+         `<circle class="gate" cx="${x+67}" cy="${y+22}" r="5"/>`+
+         `<text class="sm" x="${x+14}" y="${y+26}">NAND</text>`;
+};
+let h='';
+h+=`<text class="stt" x="24" y="22">STADIO 1 · sense-amplifier</text><text class="stt" x="430" y="22">STADIO 2 · latch SR a NAND</text>`;
+h+=`<rect class="stage1" x="24" y="30" width="380" height="384" rx="12"/><rect class="stage2" x="430" y="30" width="272" height="296" rx="12"/>`;
+// rail Vdd
+h+=`<path class="vdd" d="M100,70 H340"/><text class="sm" x="220" y="62" text-anchor="middle">Vdd</text>`;
+// fili segnale
+h+=`<path class="w" data-sig="S" d="M100,155 H180"/>`;
+h+=`<path class="w" data-sig="R" d="M260,155 H340"/>`;
+h+=`<path class="w" data-sig="S" d="M100,155 H38 V48 H446 V130 H480"/>`;
+h+=`<path class="w" data-sig="R" d="M340,155 H410 V274 H480"/>`;
+// vertici fissi dei rami (per i transistor) : stub neutri di collegamento
+h+=`<path class="wn" d="M100,90 V70 M180,90 V70 M260,90 V70 M340,90 V70"/>`;
+h+=`<path class="wn" d="M100,150 V155 M180,150 V175 M260,150 V175 M340,150 V155"/>`;
+h+=`<path class="wn" d="M180,235 V255 M260,235 V255 M180,315 V320 H260 V315 M220,320 V335"/>`;
+// bridge (gate=Vdd) fra i nodi interni
+h+=`<path class="wn" d="M180,245 H200 M240,245 H260"/><rect x="200" y="238" width="40" height="14" rx="3" class="gate"/><text class="sm" x="220" y="249" text-anchor="middle" style="font-size:9px">Vdd</text>`;
+// massa
+h+=`<path class="wn" d="M220,380 V392 M206,392 H234 M211,398 H229 M216,404 H224"/>`;
+// highlight rami
+h+=`<path class="hl" id="hlS" d="M180,155 V320 H220 V380"/>`;
+h+=`<path class="hl" id="hlR" d="M260,155 V320 H220 V380"/>`;
+// transistor
+h+=mos('P1','p',100,120,'L','clk','CK','P1');
+h+=mos('P2','p',180,120,'L','R',ov('R'),'P2');
+h+=mos('P3','p',260,120,'R','S',ov('S'),'P3');
+h+=mos('P4','p',340,120,'R','clk','CK','P4');
+h+=mos('N1','n',180,205,'L','R',ov('R'),'N1');
+h+=mos('N2','n',260,205,'R','S',ov('S'),'N2');
+h+=mos('N3','n',180,285,'L','D','D','N3');
+h+=mos('N4','n',260,285,'R','Db',ov('D'),'N4');
+h+=mos('N5','n',220,350,'L','clk','CK','N5');
+// vertici (giunzioni)
+[[100,155],[180,155],[260,155],[340,155],[180,245],[260,245],[220,320]].forEach(p=>{h+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3"/>`;});
+h+=`<text class="tag" data-sig="S" x="104" y="172">${ov('S')}</text><text class="tag" data-sig="R" x="336" y="172" text-anchor="end">${ov('R')}</text>`;
+// stadio 2
+h+=gate(480,120)+gate(480,240);
+h+=`<path class="w" data-sig="Q" d="M552,142 H600"/><path class="w" data-sig="Q" d="M578,142 V196 H456 V250 H480"/>`;
+h+=`<path class="w" data-sig="Qb" d="M552,262 H600"/><path class="w" data-sig="Qb" d="M566,262 V176 H468 V154 H480"/>`;
+h+=`<circle class="dot" cx="578" cy="142" r="3"/><circle class="dot" cx="566" cy="262" r="3"/>`;
+h+=`<text class="tag" data-sig="Q" x="608" y="146" style="font-size:15px">Q</text><text class="tag" data-sig="Qb" x="608" y="266" style="font-size:15px">${ov('Q')}</text>`;
+h+=`<text class="sm" x="566" y="316" text-anchor="middle">con S̄ = R̄ = 1 tiene il valore</text>`;
+sch.innerHTML=h;
+
+/* ---------- logica ---------- */
+function Sv(){return ev==='S'?0:1}
+function Rv(){return ev==='R'?0:1}
+function msg(phase,t){document.getElementById('phase').textContent=phase;document.getElementById('txt').innerHTML=t}
+function render(){
+  sig.S=Sv(); sig.R=Rv(); sig.Db=sig.D?0:1;
+  const sigv={clk:sig.clk,D:sig.D,Db:sig.Db,S:sig.S,R:sig.R,Q:sig.Q,Qb:sig.Q?0:1};
+  sch.querySelectorAll('[data-sig]').forEach(e=>e.setAttribute('data-v',sigv[e.dataset.sig]));
+  const on={P1:sig.clk===0,P4:sig.clk===0,P2:sig.R===0,P3:sig.S===0,N1:sig.R===1,N2:sig.S===1,N3:sig.D===1,N4:sig.Db===1,N5:sig.clk===1};
+  Object.keys(on).forEach(k=>{const g=document.getElementById(k);g.classList.toggle('on',on[k]);g.classList.toggle('off',!on[k]);});
+  document.getElementById('hlS').classList.toggle('show',ev==='S');
+  document.getElementById('hlR').classList.toggle('show',ev==='R');
+  const set=(id,v)=>{const e=document.getElementById(id);e.dataset.v=v;e.querySelector('b').textContent=v};
+  set('rClk',sig.clk);set('rD',sig.D);set('rS',sig.S);set('rR',sig.R);set('rQ',sig.Q);
+  document.getElementById('bD').textContent='D = '+sig.D+' → '+(sig.D?0:1);
+  document.getElementById('bUp').disabled=playing||sig.clk===1;
+  document.getElementById('bDn').disabled=playing||sig.clk===0;
+  document.getElementById('bD').disabled=playing;
+  document.getElementById('bPlay').disabled=playing;
+  drawTim();
+}
+function snap(label){hist.push({clk:sig.clk,D:sig.D,S:Sv(),R:Rv(),Q:sig.Q,label});if(hist.length>16)hist.shift();}
+const O='<span class="ov">';
+function evD(){
+  sig.D^=1;
+  if(sig.clk===0) msg('PRECARICA',`D cambia (ora D = ${sig.D}), ma con clk = 0 il tail N5 è spento: i rami non hanno cammino verso massa. ${O}S</span> = ${O}R</span> = 1 e Q resta ${sig.Q}. Lo stadio 1 non è trasparente.`);
+  else msg('BLOCCATO',`D cambia (ora D = ${sig.D}) <b>dopo</b> il fronte: la valutazione è già avvenuta. P1 e P4 sono spenti e N${ev==='S'?'2':'1'} è spento, quindi ${O}S</span> e ${O}R</span> non possono più cambiare. Q resta ${sig.Q}.`);
+  snap('D'+(sig.D?'↑':'↓')); render();
+}
+function evUp(){
+  if(sig.clk===1) return;
+  sig.clk=1; const d=sig.D; ev=d?'S':'R'; sig.Q=d;
+  if(d) msg('VALUTAZIONE','Fronte 0→1: P1 e P4 si spengono, N5 si accende. D = 1 apre N3: il ramo di sinistra scarica '+O+'S</span> verso massa (percorso arancione). Appena '+O+'S</span> = 0, N2 si spegne e P3 tiene '+O+'R</span> a 1. Il latch SR vede '+O+'S</span> = 0 → <b>Q = 1</b>.');
+  else msg('VALUTAZIONE','Fronte 0→1: P1 e P4 si spengono, N5 si accende. Con D = 0 è <span class="ov">D</span> = 1 ad aprire N4: il ramo di destra scarica '+O+'R</span> verso massa (percorso arancione). Appena '+O+'R</span> = 0, N1 si spegne e P2 tiene '+O+'S</span> a 1. Il latch SR vede '+O+'R</span> = 0 → <b>Q = 0</b>.');
+  snap('clk↑'); render();
+}
+function evDn(){
+  if(sig.clk===0) return;
+  sig.clk=0; ev=null;
+  msg('PRECARICA',`clk = 0: N5 si spegne, P1 e P4 ricaricano ${O}S</span> e ${O}R</span> a 1. Con ${O}S</span> = ${O}R</span> = 1 il latch SR è in memorizzazione: <b>Q resta ${sig.Q}</b>. Lo stadio 1 ha «dimenticato», lo stadio 2 no.`);
+  snap('clk↓'); render();
+}
+function reset(){
+  if(timer){clearTimeout(timer);timer=null}
+  playing=false; sig.clk=0;sig.D=0;sig.Q=0;ev=null;hist=[];
+  msg('PRECARICA','Stato iniziale: clk = 0, D = 0, Q = 0. Prova a premere i pulsanti o lancia lo scenario guidato.');
+  snap('inizio'); render();
+}
+document.getElementById('bD').onclick=evD;
+document.getElementById('bUp').onclick=evUp;
+document.getElementById('bDn').onclick=evDn;
+document.getElementById('bRst').onclick=reset;
+document.getElementById('bPlay').onclick=function(){
+  reset(); playing=true; render();
+  const seq=[evD,evUp,evD,evDn,evUp,evD,evDn]; let i=0;
+  const step=()=>{ if(i>=seq.length){playing=false;timer=null;render();return;} seq[i++](); render(); timer=setTimeout(step,2600); };
+  timer=setTimeout(step,500);
+};
+
+/* ---------- diagramma temporale ---------- */
+const tim=document.getElementById('tim');
+function drawTim(){
+  const rows=[['clk','clk'],['D','D'],['S',ov('S')],['R',ov('R')],['Q','Q']];
+  const x0=60,cw=46,rh=34,top=8,n=16,W=x0+cw*n+10,H=top+rows.length*rh+30;
+  tim.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s='';
+  hist.forEach((e,i)=>{ if(e.label==='clk↑') s+=`<rect x="${x0+i*cw}" y="${top-4}" width="${cw}" height="${rows.length*rh+4}" fill="var(--s1)" opacity=".8"/>`; });
+  rows.forEach((r,k)=>{
+    const yb=top+k*rh, yh=yb+8, yl=yb+26;
+    s+=`<text x="${x0-10}" y="${yb+22}" text-anchor="end" class="tag" style="fill:var(--ink)">${r[1]}</text>`;
+    s+=`<line x1="${x0}" y1="${yb+rh-1}" x2="${W-10}" y2="${yb+rh-1}" stroke="var(--line)" stroke-width=".7"/>`;
+    let p='';
+    hist.forEach((e,i)=>{const x=x0+i*cw,y=e[r[0]]?yh:yl; p+= i===0?`M${x},${y} H${x+cw}`:` V${y} H${x+cw}`;});
+    s+=`<path d="${p}" fill="none" stroke="${r[0]==='Q'?'var(--on)':'var(--hi)'}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  });
+  hist.forEach((e,i)=>{ s+=`<text x="${x0+i*cw+cw/2}" y="${top+rows.length*rh+18}" text-anchor="middle" class="sm">${e.label}</text>`; });
+  tim.innerHTML=s;
+}
+reset();
+})();
+</script>
+</body>
+</html>

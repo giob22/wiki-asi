@@ -247,3 +247,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - il buffer è una catena di due inverter (Lez009 p.11): nella Soluzione 4, punto 3, i due inverter contano come stadi con g = 1 del secondo tratto (n2 = 3, G2 = 2, H2 = C_L / C_in,a); prima il buffer era trattato come un blocco unico
 - chiarito il legame fra i due tratti (C_in,a, ingresso del buffer) e il ritardo del filo con Elmore; esempio numerico 🧩 con C_in,a = 12 C_go (T2 = 14.4 ps)
 - rigenerato `output/pseudoesercizi-prima-prova.html` dallo script
+
+## [2026-11-07] output | Pagina HTML interattiva sul registro sense-amplifier | pagine coperte: Lez006 pp. 39–42, appunti p.6
+- `output/registro-sense-amplifier.html`: schema con i due stadi evidenziati (sense-amplifier e latch SR a NAND), simulatore con clk e D (transistor accesi/spenti, valori dei fili, percorso di scarica) e diagramma temporale che si costruisce con gli eventi
+- spiegati precarica, valutazione, blocco, tabella del latch SR e perché è un registro edge-triggered pur non essendo due latch in cascata
+- 🧩 marcati: collegamenti incrociati dei PMOS interni, lettura dell'elemento con Vdd fra i nodi interni, stato S̄ = R̄ = 0 mai prodotto, motivo plausibile del setup piccolo
