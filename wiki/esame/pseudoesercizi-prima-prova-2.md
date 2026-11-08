@@ -438,6 +438,8 @@ $\tau(1)=32.7\ \text{ps}$ (era $28.5$), $\tau(2)=30.9\ \text{ps}$, $\tau(3)=32.3
 $$\tau(1)-\tau(2)=\frac{R_TC_T}{4}+\frac{R_TC_b}{2}-R_{DR}C_L=3.75+1.05-3=1.8\ \text{ps}\quad(5.5\,\%)$$
 contro $0.75\ \text{ps}$ del caso base. Il motivo è il termine $R_TC_b/K$: con un ripetitore a metà l'ultimo tratto ha resistenza $R_T/2$ davanti a $C_b$ invece di $R_T$. Il costo di un ripetitore ($R_{DR}C_L=3\ \text{ps}$) resta lo stesso, perché la diramazione non è duplicata. **Sanity check:** $\tau(1)$ coincide con il calcolo diretto $R_{DR}(C_T+C_L+C_b)+R_T(\tfrac{C_T}{2}+C_L+C_b)=20.1+12.6=32.7\ \text{ps}$ ✓.
 
+> ❓ **Non è nelle slide.** [[Lez008-interconnessioni.pdf#page=57]]–[[Lez008-interconnessioni.pdf#page=59]] danno solo il caso con carico finale uguale all'ingresso dei ripetitori; i termini $R_{DR}C_b+R_TC_b/K$ sono una mia derivazione (🧩). Se all'esame si applica il criterio delle slide sostituendo $C_L$ con $C_L+C_b$, si ha $2R_{DR}C_{L,tot}=2\cdot500\cdot10.2\ \text{fs}=10.2\ \text{ps}>7.5\ \text{ps}$, cioè «non conviene più» (soglia $L^*=233\ \mu\text{m}$): attribuisce però $C_b$ a **ogni** ripetitore. Da confermare col docente quale ragionamento si aspetta.
+
 ### Punto 4 — lunghezza critica
 $$
 \begin{aligned}

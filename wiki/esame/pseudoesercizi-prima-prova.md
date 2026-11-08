@@ -383,6 +383,8 @@ $$\tau(K)=R_{DR}C_T+R_TC_L+K\,R_{DR}C_L+\frac{R_TC_T}{2K}+R_{DR}C_b+\frac{R_TC_b
 $$\tau(1)-\tau(2)=\frac{R_TC_T}{4}+\frac{R_TC_b}{2}-R_{DR}C_L=2.25+0.34-2=0.59\ \text{ps}\quad(\text{caso base: }0.25\ \text{ps})$$
 Il termine $R_TC_b/2$ è positivo perché con un ripetitore a metà l'ultimo tratto ha resistenza $R_T/2$ davanti a $C_b$ invece di $R_T$.
 
+> ❓ **Non è nelle slide.** [[Lez008-interconnessioni.pdf#page=57]]–[[Lez008-interconnessioni.pdf#page=59]] danno solo il caso con carico finale uguale all'ingresso dei ripetitori; i termini $R_{DR}C_b+R_TC_b/K$ sono una mia derivazione (🧩). Se all'esame si applica il criterio delle slide sostituendo $C_L$ con $C_L+C_b$, si ha $2R_{DR}C_{L,tot}=2\cdot1\ \text{k}\Omega\cdot4.25\ \text{fF}=8.5\ \text{ps}>4.5\ \text{ps}$, cioè «non conviene più» (soglia $L^*=206\ \mu\text{m}$): attribuisce però $C_b$ a **ogni** ripetitore. Da confermare col docente quale ragionamento si aspetta.
+
 ### Punto 4 — lunghezza critica
 $$
 \begin{aligned}
