@@ -71,7 +71,7 @@ Il segnale attraversa un invertitore **4×** (taglia fissa), una NAND2 e una NOR
 2. *Dimensionamento bloccato:* la NOR2 ha taglia fissata a **30×**. Spezza il cammino in sotto-percorsi, ricalcola e dì di quanto peggiora.
 3. *Capacità di filo:* fra NAND2 e NOR2 c'è un filo di capacità $C_w=20\,C_{go}$ (resistenza trascurabile). Scrivi $t_p/t_{p0}$ in funzione delle taglie. Quanto vale con le taglie del punto 1? E con quelle ottime (ricavate numericamente)?
 4. *Percorso multiplo:* all'uscita della NAND2 si collega anche un invertitore **12×**. Mantenendo le taglie del punto 1, di quanto cambia il ritardo? Vale ancora la produttoria?
-5. *Domanda inversa:* con il dimensionamento ottimo del punto 1, qual è il massimo $C_L$ per cui il ritardo resta $\le 30\ \text{ps}$? *(Circuito base del punto 1: senza il filo del punto 3 e senza l'invertitore 12× del punto 4.)*
+5. *Domanda inversa* (circuito base del punto 1: senza il filo del punto 3 e senza l'invertitore 12× del punto 4): qual è il massimo $C_L$ per cui il ritardo resta $\le 30\ \text{ps}$ (a) se le taglie vengono **riottimizzate** per ogni $C_L$? (b) se le taglie restano **quelle del punto 1** (NAND2 15×, NOR2 45×)? Perché i due risultati sono diversi?
 
 ## Esercizio 5 — Convenienza dei ripetitori (tipologia E)
 
@@ -359,7 +359,7 @@ $$
 **Non vale più la produttoria**: l'invertitore 12× è un ramo fuori dal cammino e $H\neq C_L/C_{in}$ (come in [[Lez005-effort.pdf#page=33]]); per riottimizzare si scrive il ritardo con il carico in più e lo si minimizza numericamente.
 
 ### Punto 5 — domanda inversa su $C_L$
-Con l'ottimo del punto 1, $T_p=3\,F^{1/3}t_{p0}\le30\ \text{ps}=12\,t_{p0}$:
+**(a) Taglie riottimizzate per ogni $C_L$.** Vale $T_p=3\,F^{1/3}t_{p0}\le30\ \text{ps}=12\,t_{p0}$:
 $$
 \begin{aligned}
 F^{1/3}&\le4\ \Rightarrow\ F\le64\\
@@ -368,6 +368,18 @@ F&=G\,\frac{C_L}{C_{in,inv}}=\tfrac{20}{9}\cdot\frac{C_L}{4\,C_{go}}=\tfrac59\fr
 \end{aligned}
 $$
 (🧩 usa $C_{go}$ dell'Es. 1.) **Sanity check:** a $C_L=225\,C_{go}$ si ha $37.5\ \text{ps}$; dimezzando quasi il carico il ritardo scende a $30\ \text{ps}$, perché dipende dalla **radice cubica** di $F$: $(225/115.2)^{1/3}=1.25=37.5/30$ ✓.
+
+**(b) Taglie fisse del punto 1** (inv 4×, NAND2 15×, NOR2 45×, ottime solo per $C_L=225\,C_{go}$). I primi due stadi non vedono $C_L$, il terzo sì:
+$$
+\begin{aligned}
+f_1+f_2&=5+5=10 && \text{punto 1, indipendenti da } C_L\\
+f_3&=g_{NOR2}\frac{C_L}{C_{in,NOR2}}=\tfrac53\cdot\frac{C_L}{75\,C_{go}}=\frac{C_L}{45\,C_{go}} && C_{in,NOR2}=\tfrac53\cdot45\,C_{go}=75\,C_{go}\\
+10+\frac{C_L}{45\,C_{go}}&\le12\ \Rightarrow\ \frac{C_L}{C_{go}}\le90\ \Rightarrow\ C_L\le90\cdot0.36\ \text{fF}=32.4\ \text{fF}
+\end{aligned}
+$$
+**Sanity check:** a $C_L=225\,C_{go}$ si ha $10+5=15\,t_{p0}=37.5\ \text{ps}$ ✓ (punto 1).
+
+**Perché (a) e (b) differiscono.** Le taglie del punto 1 sono ottime solo per $C_L=225\,C_{go}$. Con le taglie fisse il carico in più ricade tutto sull'ultimo stadio, mentre riottimizzando lo si ripartisce sui tre stadi con $f=F^{1/3}$ uguale. Per questo $90\,C_{go}<115.2\,C_{go}$, cioè $32.4\ \text{fF}<41.5\ \text{fF}$; controllo: con le taglie fisse a $115.2\,C_{go}$ si avrebbe $10+2.56=12.56\,t_{p0}=31.4\ \text{ps}>30\ \text{ps}$.
 
 **Ipotesi:** $g$ costante, taglie libere salvo dove indicato, fili senza resistenza al punto 3.
 
