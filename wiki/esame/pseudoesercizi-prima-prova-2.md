@@ -75,7 +75,7 @@ Il segnale attraversa un invertitore **4×** (taglia fissa), una NAND2 e una NOR
 
 ## Esercizio 5 — Convenienza dei ripetitori (tipologia E)
 
-Un invertitore **20×** ($R_o=10\ \text{k}\Omega$) pilota, con un filo di lunghezza $L$, un altro invertitore **20×**. Dati: $C_{go}=0.3\ \text{fF}$ (qui diverso dall'Es. 1), $R_\square=0.1\ \Omega/\square$, $W=40\ \text{nm}$, $c=0.15\ \text{fF}/\mu\text{m}$.
+Un invertitore **20×** ($R_o=10\ \text{k}\Omega$) pilota, con un filo di lunghezza $L$, un altro invertitore **20×**. Dati: $C_{go}=0.3\ \text{fF}$ (qui diverso dall'Es. 1), $R_\square=0.1\ \Omega/\square$, $W=40\ \text{nm}$, $c=0.15\ \text{fF}/\mu\text{m}$. I eventuali ripetitori sono **invertitori 20×, uguali al driver** (stessa $R_{DR}$ e stessa capacità di ingresso del carico).
 
 1. Per $L=400\ \mu\text{m}$ conviene inserire ripetitori? Quanti? Calcola $\tau$ senza e con ripetitori.
 2. Per $L=200\ \mu\text{m}$ conviene? Di quanto migliora $\tau$?
@@ -397,7 +397,7 @@ R_{DR}&=\frac{R_o}{20}=500\ \Omega, & C_L&=20\cdot0.3=6\ \text{fF}\\
 2\,R_{DR}\,C_L&=2\cdot500\ \Omega\cdot6\ \text{fF}=6\ \text{ps}
 \end{aligned}
 $$
-(il carico è uguale al driver, quindi i ripetitori uguali al driver hanno la stessa $C_L$.)
+(i ripetitori sono uguali al driver, cioè 20×: ognuno ha resistenza $R_{DR}=500\ \Omega$ e capacità di ingresso $C_L=6\ \text{fF}$, la stessa del carico finale. La formula di $\tau(K)$ lo assume, quindi non serve scegliere una taglia.)
 
 ### Punto 1 — $L=400\ \mu\text{m}$
 $$
