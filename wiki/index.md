@@ -33,6 +33,7 @@
 - [[prima-prova-intercorso]] — esercitazione del 05/11/2026 (prima prova intercorso): 5 esercizi spiegati uno ad uno, con le tipologie (porte complesse, ritardo di un cammino, Elmore, dimensionamento ottimo, ripetitori)
 
 - [[pseudoesercizi-prima-prova]] — cinque pseudoesercizi (uno per tipologia A–E) sul modello della prima prova, con tracce e soluzioni complete
+- [[pseudoesercizi-prima-prova-2]] — seconda serie di cinque pseudoesercizi (A–E) con porte diverse, variabile ripetuta, capacità di filo con minimizzazione numerica e ripetitori con $K^*$ non intero
 
 ## Altro
 
@@ -44,3 +45,4 @@ _Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomerig
 _Aggiornato: 2026-11-03 — aggiunte Lez009-clock e Lez010-timing_
 _Aggiornato: 2026-11-05 — aggiunta la pagina sulla prima prova intercorso_
 _Aggiornato: 2026-11-06 — aggiunti gli pseudoesercizi sul modello della prima prova_
+_Aggiornato: 2026-11-08 — aggiunta la serie 2 degli pseudoesercizi_

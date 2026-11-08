@@ -252,3 +252,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - `output/registro-sense-amplifier.html`: schema con i due stadi evidenziati (sense-amplifier e latch SR a NAND), simulatore con clk e D (transistor accesi/spenti, valori dei fili, percorso di scarica) e diagramma temporale che si costruisce con gli eventi
 - spiegati precarica, valutazione, blocco, tabella del latch SR e perché è un registro edge-triggered pur non essendo due latch in cascata
 - 🧩 marcati: collegamenti incrociati dei PMOS interni, lettura dell'elemento con Vdd fra i nodi interni, stato S̄ = R̄ = 0 mai prodotto, motivo plausibile del setup piccolo
+
+## [2026-11-08] esame | Pseudoesercizi della prima prova, serie 2 | nessuna nuova fonte
+- nuovo file [[pseudoesercizi-prima-prova-2]]: cinque esercizi inventati (🧩) uno per tipologia A–E, con tracce e soluzioni passo-passo; Es. 2 e 3 riusano le porte dell'Es. 1 come nella prova
+- novità: AOI21, porta a 3 NMOS in serie, variabile ripetuta (forma espansa $g_B=4$ contro fattorizzata $g_B=4/3$, effetto sul ritardo del cammino), Elmore a due uscite con domanda inversa su $L_3$ (≈273 µm), capacità di filo nel dimensionamento ottimo con minimizzazione numerica e domanda inversa su $C_L$, ripetitori con $K^*$ non intero (tabella $\tau(K)$) e soglia con diramazione
+- tutti i risultati numerici ricalcolati con uno script
