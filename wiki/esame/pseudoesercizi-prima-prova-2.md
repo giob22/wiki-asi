@@ -71,7 +71,7 @@ Il segnale attraversa un invertitore **4×** (taglia fissa), una NAND2 e una NOR
 2. *Dimensionamento bloccato:* la NOR2 ha taglia fissata a **30×**. Spezza il cammino in sotto-percorsi, ricalcola e dì di quanto peggiora.
 3. *Capacità di filo:* fra NAND2 e NOR2 c'è un filo di capacità $C_w=20\,C_{go}$ (resistenza trascurabile). Scrivi $t_p/t_{p0}$ in funzione delle taglie. Quanto vale con le taglie del punto 1? E con quelle ottime (ricavate numericamente)?
 4. *Percorso multiplo:* all'uscita della NAND2 si collega anche un invertitore **12×**. Mantenendo le taglie del punto 1, di quanto cambia il ritardo? Vale ancora la produttoria?
-5. *Domanda inversa:* con il dimensionamento ottimo del punto 1, qual è il massimo $C_L$ per cui il ritardo resta $\le 30\ \text{ps}$?
+5. *Domanda inversa:* con il dimensionamento ottimo del punto 1, qual è il massimo $C_L$ per cui il ritardo resta $\le 30\ \text{ps}$? *(Circuito base del punto 1: senza il filo del punto 3 e senza l'invertitore 12× del punto 4.)*
 
 ## Esercizio 5 — Convenienza dei ripetitori (tipologia E)
 
