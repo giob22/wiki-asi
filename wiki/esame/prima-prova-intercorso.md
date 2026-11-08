@@ -339,15 +339,9 @@ $$
 $$25\ \text{ps} > 6\ \text{ps} \;\Rightarrow\; \text{conviene aggiungere un ripetitore}$$
 
 ### Calcolo — caso particolare 🧩
-Il ramo $L_2 = 2\ \mu\text{m} \ll L_1$ ha resistenza trascurabile ($R_\square\cdot 2\ \mu\text{m}/50\ \text{nm} = 4\ \Omega$), ma la sua **capacità** si somma al carico alla fine della linea:
-$$
-\begin{aligned}
-C_{L,tot} &= C_{in,inv} + c_{unit}\,L_2 + C_{in,1\times} && \text{ingresso 10×} + \text{filo di } L_2 + \text{invertitore 1×}\\
-&= 3\ \text{fF} + 0.2\ \text{fF} + 0.3\ \text{fF} = 3.5\ \text{fF}\\
-2\,R_{DR}\,C_{L,tot} &= 2\cdot 1\ \text{k}\Omega\cdot 3.5\ \text{fF} = 7\ \text{ps}
-\end{aligned}
-$$
-$25\ \text{ps} > 7\ \text{ps}$: la conclusione non cambia, ma il margine si riduce. **Sanity check:** l'ordine di grandezza (decine di ps contro pochi ps) è quello degli esempi della Lezione 8 (p.60).
+Il ramo $L_2 = 2\ \mu\text{m} \ll L_1$ ha resistenza trascurabile ($R_\square\cdot 2\ \mu\text{m}/50\ \text{nm} = 4\ \Omega$), ma la sua **capacità** è in fondo alla linea:
+$$C_b = c_{unit}\,L_2 + C_{in,1\times} = 0.2\ \text{fF} + 0.3\ \text{fF} = 0.5\ \text{fF}$$
+Se la si somma al carico nel criterio, $2\,R_{DR}(C_{in,inv}+C_b)=2\cdot1\ \text{k}\Omega\cdot3.5\ \text{fF}=7\ \text{ps}<25\ \text{ps}$: la conclusione non cambia. 🧩 Attenzione però: $C_b$ sta solo **in fondo**, mentre il ripetitore ha ancora ingresso $C_{in,inv}=3\ \text{fF}$. Con Elmore stadio per stadio il guadagno di un ripetitore è $\tfrac{R_TC_T}{4}+\tfrac{R_TC_b}{2}-R_{DR}C_{in,inv}=12.5+0.25-3=9.75\ \text{ps}$ (caso base $9.5\ \text{ps}$): la diramazione **aumenta** leggermente la convenienza, non la riduce. **Sanity check:** l'ordine di grandezza (decine di ps contro pochi ps) è quello degli esempi della Lezione 8 (p.60).
 
 > ❓ Il valore di $R_{inv,driver}$ negli appunti non è chiaro: se fosse la resistenza del **driver 10×** stesso (10 kΩ), allora $2R_{DR}C_{in,inv} = 60$ ps $> 25$ ps e il ripetitore **non** converrebbe. Il risultato dipende da questa lettura, quindi va verificata sulla traccia.
 

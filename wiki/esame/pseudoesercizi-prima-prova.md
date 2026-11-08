@@ -375,14 +375,13 @@ $$R_T=300\ \Omega,\quad C_T=30\ \text{fF},\quad R_TC_T=9\ \text{ps},\quad \tfrac
 $4.5\ \text{ps}>4\ \text{ps}\Rightarrow$ **conviene, ma per poco** (margine $0.5\ \text{ps}$).
 
 ### Punto 3 — con la diramazione
-La diramazione ha $R_b=2\cdot10=20\ \Omega\ll R_{DR}$ (2 %): resistenza trascurabile. La sua **capacità** si somma al carico:
-$$
-\begin{aligned}
-C_{L,tot}&=C_L+c\,L_2+C_{in,1\times}=2+0.2\cdot10+0.25=4.25\ \text{fF}\\
-2\,R_{DR}\,C_{L,tot}&=2\cdot1\ \text{k}\Omega\cdot4.25\ \text{fF}=8.5\ \text{ps}
-\end{aligned}
-$$
-$4.5\ \text{ps}<8.5\ \text{ps}\Rightarrow$ **non conviene più**. La decisione cambia perché il carico finale più grande rende il driver più «costoso» da duplicare, mentre il ritardo intrinseco della linea resta lo stesso.
+La diramazione ha $R_b=2\cdot10=20\ \Omega\ll R_{DR}$ (2 %): resistenza trascurabile. La sua **capacità** è $C_b=c\,L_2+C_{in,1\times}=0.2\cdot10+0.25=2.25\ \text{fF}$ e sta **solo in fondo alla linea**: i ripetitori restano uguali al driver (ingresso $C_L=2\ \text{fF}$), quindi $C_b$ **non** si somma a $C_L$ nel termine $K\,R_{DR}C_L$.
+
+🧩 Elmore stadio per stadio (carico $C_L$ per ogni stadio, $C_L+C_b$ per l'ultimo; $\sum C_{next}=K\,C_L+C_b$):
+$$\tau(K)=R_{DR}C_T+R_TC_L+K\,R_{DR}C_L+\frac{R_TC_T}{2K}+R_{DR}C_b+\frac{R_TC_b}{K}=32.85+2K+\frac{5.175}{K}\ \text{ps}$$
+($R_{DR}C_T=30$, $R_TC_L=0.6$, $R_{DR}C_b=2.25$; $\tfrac{R_TC_T}{2}+R_TC_b=4.5+0.675$, in ps). $\tau(1)=40.0\ \text{ps}$ (era $37.1$), $\tau(2)=39.4\ \text{ps}$. La diramazione **alza il ritardo**, ma il ripetitore conviene **di più**:
+$$\tau(1)-\tau(2)=\frac{R_TC_T}{4}+\frac{R_TC_b}{2}-R_{DR}C_L=2.25+0.34-2=0.59\ \text{ps}\quad(\text{caso base: }0.25\ \text{ps})$$
+Il termine $R_TC_b/2$ è positivo perché con un ripetitore a metà l'ultimo tratto ha resistenza $R_T/2$ davanti a $C_b$ invece di $R_T$.
 
 ### Punto 4 — lunghezza critica
 $$
@@ -392,7 +391,7 @@ L^{*2}&=\frac{4R_{DR}C_L}{r\,c}=\frac{8\ \text{ps}}{0.4\ \text{fs/}\mu\text{m}^2
 L^*&\approx141\ \mu\text{m}
 \end{aligned}
 $$
-Per $L_1>141\ \mu\text{m}$ i ripetitori convengono nel caso base (coerente con il punto 2: 150 µm conviene, di poco). Con la diramazione la soglia sale a $L^*=\sqrt{4\cdot1000\cdot4.25\cdot10^{-15}/(0.4\cdot10^{-15})}=\sqrt{42\,500}\approx206\ \mu\text{m}$, perciò a 150 µm non conviene (coerente con il punto 3).
+Per $L_1>141\ \mu\text{m}$ i ripetitori convengono nel caso base (coerente con il punto 2: 150 µm conviene, di poco). 🧩 Con la diramazione la soglia $\tau(1)=\tau(2)$ è $\tfrac{rc}{4}L^2+\tfrac{rC_b}{2}L=R_{DR}C_L$, cioè $0.1\,L^2+2.25\,L-2000=0$ (in fs) $\Rightarrow L^*=\tfrac{-2.25+\sqrt{2.25^2+800}}{0.2}\approx131\ \mu\text{m}$: la diramazione **abbassa** la soglia, da $141$ a $131\ \mu\text{m}$, e a 150 µm i ripetitori convengono in entrambi i casi (coerente con il punto 3).
 
 **Ipotesi:** linea singola distribuita, ripetitori uguali al driver, $R_T$ confrontabile con $R_{DR}$ ($600\ \Omega$ contro $1000\ \Omega$ al punto 1); la condizione $\tfrac12R_TC_T>2R_{DR}C_L$ si usa come criterio di convenienza, non dà il ritardo esatto.
 

@@ -314,13 +314,13 @@ def fig_plot_tau5():
 
 
 def fig_plot5():
-    f = lambda L: 0.0001875 * L * L
-    return plot(f, 0, 420, 0, 33, "lunghezza del filo L (µm)", "½·R_T·C_T (ps)",
-                [(6.0, "2·R_{DR}·C_L = 6 ps  (caso base)", "mut"),
-                 (10.2, "2·R_{DR}·C_{L,tot} = 10.2 ps  (con la diramazione)", "amb")],
-                [(178.9, 6.0, "179"), (233.2, 10.2, "233")],
-                [(200, 7.5, "200 µm: 7.5 ps", "l"), (400, 30.0, "400 µm: 30 ps", "l")],
-                [0, 100, 200, 300, 400], [0, 6, 10.2, 20, 30])
+    # guadagno di un ripetitore, tau(1)-tau(2), con la diramazione in fondo (C_b = 4.2 fF)
+    f = lambda L: (0.09375 * L * L + 5.25 * L - 3000) / 1000.0
+    return plot(f, 0, 420, -4, 17, "lunghezza del filo L (µm)", "τ(1) − τ(2) (ps)",
+                [(0.0, "pareggio: sopra lo zero il ripetitore conviene", "mut")],
+                [(153.1, 0.0, "153")],
+                [(200, f(200), "200 µm: +1.8 ps", "l"), (400, f(400), "400 µm: +14.1 ps", "l")],
+                [0, 100, 200, 300, 400], [-3, 0, 5, 10, 15])
 
 
 FIGS = {
@@ -338,7 +338,7 @@ FIGS = {
     "BARS4": (fig_bars4(), "Confronto dei ritardi nei vari punti."),
     "WIRE5": (fig_wire5(), "Il filo da ripetere e la diramazione corta del punto 3."),
     "TAU5": (fig_plot_tau5(), "$\\tau(K)$ per $L=400\\ \\mu\\text{m}$: minimo piatto attorno a $K^*\\approx3.16$, quindi $K=3$ e $K=4$ quasi equivalenti."),
-    "PLOT5": (fig_plot5(), "$\\tfrac12R_TC_T$ in funzione di $L$: i ripetitori convengono sopra la retta orizzontale; la diramazione la alza e sposta la soglia da 179 a 233 µm."),
+    "PLOT5": (fig_plot5(), "Guadagno di un ripetitore $\\tau(1)-\\tau(2)$ con la diramazione in fondo: i ripetitori convengono sopra lo zero, cioè oltre 153 µm. Senza diramazione la soglia è a 179 µm (la diramazione la abbassa)."),
 }
 
 # Dove inserire le figure

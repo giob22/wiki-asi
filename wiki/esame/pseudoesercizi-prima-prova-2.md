@@ -422,14 +422,21 @@ $$R_T=500\ \Omega,\quad C_T=30\ \text{fF},\quad R_TC_T=15\ \text{ps},\quad \tfra
 $7.5\ \text{ps}>6\ \text{ps}\Rightarrow$ **conviene, ma per poco**. $K^*=\sqrt{15/6}=1.58\Rightarrow K=2$ (1 ripetitore). $\tau(K)=15+3+3K+\tfrac{7.5}{K}$: $\tau(1)=28.5\ \text{ps}$, $\tau(2)=27.75\ \text{ps}$ → guadagno **$0.75\ \text{ps}$** ($2.6\,\%$). Coerente con $\tau(2)-\tau(1)=R_{DR}C_L-\tfrac{R_TC_T}{4}=3-3.75=-0.75\ \text{ps}$.
 
 ### Punto 3 — con la diramazione
-$R_b=2.5\cdot20=50\ \Omega=10\,\%$ di $R_{DR}$: resistenza trascurabile. La sua **capacità** si somma al carico:
+$R_b=2.5\cdot20=50\ \Omega=10\,\%$ di $R_{DR}$: resistenza trascurabile. La sua **capacità** è
+$$C_b=c\,L_2+C_{in,4\times}=0.15\cdot20+4\cdot0.3=4.2\ \text{fF}$$
+e sta **solo in fondo alla linea**, non su ogni ripetitore: i ripetitori restano 20× con ingresso $C_L=6\ \text{fF}$, e solo l'ultimo tratto vede $C_L+C_b$. Per questo $C_b$ **non** si somma a $C_L$ nel termine $K\,R_{DR}C_L$. 🧩 Si rifà Elmore stadio per stadio ($K$ tratti da $R_T/K$ e $C_T/K$; il carico dello stadio $i$ è $C_L$, tranne l'ultimo che ha $C_L+C_b$):
 $$
 \begin{aligned}
-C_{L,tot}&=C_L+c\,L_2+C_{in,4\times}=6+0.15\cdot20+4\cdot0.3=10.2\ \text{fF}\\
-2\,R_{DR}\,C_{L,tot}&=2\cdot500\ \Omega\cdot10.2\ \text{fF}=10.2\ \text{ps}
+\tau_i&=R_{DR}\Bigl(\tfrac{C_T}{K}+C_{next,i}\Bigr)+\tfrac{R_T}{K}\Bigl(\tfrac{C_T}{2K}+C_{next,i}\Bigr) && \text{un tratto: driver e filo a }\pi\\
+\sum_iC_{next,i}&=K\,C_L+C_b && K-1 \text{ ingressi di ripetitore} + (C_L+C_b)\\
+\tau(K)&=R_{DR}C_T+R_TC_L+K\,R_{DR}C_L+\frac{R_TC_T}{2K}+\underbrace{R_{DR}C_b+\frac{R_TC_b}{K}}_{\text{termini nuovi}} && \text{somma sui } K \text{ stadi}
 \end{aligned}
 $$
-$7.5\ \text{ps}<10.2\ \text{ps}\Rightarrow$ **non conviene più**. Verifica: $\tau(1)=32.7\ \text{ps}$, $\tau(2)=34.05\ \text{ps}$ (peggiora di $R_{DR}C_{L,tot}-\tfrac{R_TC_T}{4}=5.1-3.75=1.35\ \text{ps}$).
+Con $R_{DR}C_b=500\cdot4.2\ \text{fs}=2.1\ \text{ps}$ e $R_TC_b=500\cdot4.2\ \text{fs}=2.1\ \text{ps}$:
+$$\tau(K)=15+3+2.1+3K+\frac{7.5+2.1}{K}=20.1+3K+\frac{9.6}{K}\ \text{ps}$$
+$\tau(1)=32.7\ \text{ps}$ (era $28.5$), $\tau(2)=30.9\ \text{ps}$, $\tau(3)=32.3\ \text{ps}$. La diramazione **alza il ritardo** ($+4.2\ \text{ps}$ senza ripetitori), ma i ripetitori **convengono di più**:
+$$\tau(1)-\tau(2)=\frac{R_TC_T}{4}+\frac{R_TC_b}{2}-R_{DR}C_L=3.75+1.05-3=1.8\ \text{ps}\quad(5.5\,\%)$$
+contro $0.75\ \text{ps}$ del caso base. Il motivo è il termine $R_TC_b/K$: con un ripetitore a metà l'ultimo tratto ha resistenza $R_T/2$ davanti a $C_b$ invece di $R_T$. Il costo di un ripetitore ($R_{DR}C_L=3\ \text{ps}$) resta lo stesso, perché la diramazione non è duplicata. **Sanity check:** $\tau(1)$ coincide con il calcolo diretto $R_{DR}(C_T+C_L+C_b)+R_T(\tfrac{C_T}{2}+C_L+C_b)=20.1+12.6=32.7\ \text{ps}$ ✓.
 
 ### Punto 4 — lunghezza critica
 $$
@@ -439,9 +446,17 @@ L^{*2}&=\frac{4R_{DR}C_L}{r\,c}=\frac{12\ \text{ps}}{0.375\ \text{fs/}\mu\text{m
 L^*&\approx179\ \mu\text{m}
 \end{aligned}
 $$
-Con la diramazione: $L^{*2}=\dfrac{4\cdot500\cdot10.2\cdot10^{-15}}{0.375\cdot10^{-15}}=54\,400\ \mu\text{m}^2\Rightarrow L^*\approx233\ \mu\text{m}$. **Controllo:** $200\ \mu\text{m}$ sta fra $179$ e $233\ \mu\text{m}$, quindi conviene nel caso base e non con la diramazione ✓ (punti 2 e 3). Per le unità: $\Omega\cdot\text{fF}=\text{fs}$.
+🧩 Con la diramazione la soglia $\tau(1)=\tau(2)$ diventa $\tfrac{R_TC_T}{4}+\tfrac{R_TC_b}{2}=R_{DR}C_L$, cioè (con $R_T=rL$, $C_T=cL$):
+$$
+\begin{aligned}
+\frac{rc}{4}L^2+\frac{rC_b}{2}L&=R_{DR}C_L\\
+0.09375\,L^2+5.25\,L-3000&=0 && \tfrac{0.375}{4},\ \tfrac{2.5\cdot4.2}{2},\ R_{DR}C_L=3000\ \text{fs}\\
+L^*&=\frac{-5.25+\sqrt{5.25^2+4\cdot0.09375\cdot3000}}{2\cdot0.09375}=\frac{-5.25+33.95}{0.1875}\approx153\ \mu\text{m}
+\end{aligned}
+$$
+La diramazione **abbassa** la soglia, da $179$ a $153\ \mu\text{m}$. **Controllo:** $200\ \mu\text{m}$ è sopra entrambe, quindi i ripetitori convengono nel caso base e con la diramazione ✓ (punti 2 e 3); con la diramazione $K^*=\sqrt{9.6/3}=1.79\Rightarrow K=2$. Per le unità: $\Omega\cdot\text{fF}=\text{fs}$.
 
-**Ipotesi:** linea singola distribuita, ripetitori uguali al driver, $R_T$ confrontabile con $R_{DR}$ ($1000\ \Omega$ contro $500\ \Omega$ al punto 1); la condizione $\tfrac12R_TC_T>2R_{DR}C_L$ è un criterio di convenienza, non dà il ritardo esatto.
+**Ipotesi:** linea singola distribuita, ripetitori uguali al driver, $R_T$ confrontabile con $R_{DR}$ ($1000\ \Omega$ contro $500\ \Omega$ al punto 1); la condizione $\tfrac12R_TC_T>2R_{DR}C_L$ è un criterio di convenienza, non dà il ritardo esatto, ed è ricavata per carico finale uguale all'ingresso dei ripetitori; una capacità in più **solo in fondo** va aggiunta con i termini $R_{DR}C_b+R_TC_b/K$ (punto 3).
 
 ---
 

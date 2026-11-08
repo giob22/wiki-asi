@@ -261,3 +261,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-11-08] esame | Versione HTML della serie 2 degli pseudoesercizi | nessuna nuova fonte
 - nuovo file `output/pseudoesercizi-prima-prova-2.html` (autonomo, formule con KaTeX da CDN): tracce e soluzioni di [[pseudoesercizi-prima-prova-2]], 15 figure SVG (schemi a transistor di y1, y2, y3 espansa e fattorizzata, cammino, barre dei ritardi, rete e π, grafico di L₃, catene di taglie, τ(K), soglia dei ripetitori), soluzioni apribili e pulsante «Apri tutte»
 - script generatore: `output/grafici/genera_pseudoesercizi_prima_prova_2.py` (legge il .md e riusa le primitive della serie 1)
+
+## [2026-11-08] correzione | Ripetitori con diramazione in fondo alla linea | nessuna nuova fonte
+- errore trovato in [[pseudoesercizi-prima-prova-2]] (Es. 5), [[pseudoesercizi-prima-prova]] (Es. 5) e [[prima-prova-intercorso]] (Es. 5): la capacità della diramazione $C_b$ era sommata a $C_L$ nel criterio $\tfrac12R_TC_T>2R_{DR}C_L$, cioè su ogni ripetitore, con la conclusione «non conviene più»
+- corretto: $C_b$ sta solo in fondo, $\tau(K)=R_{DR}C_T+R_TC_L+K\,R_{DR}C_L+\tfrac{R_TC_T}{2K}+R_{DR}C_b+\tfrac{R_TC_b}{K}$; il ritardo aumenta ma il ripetitore conviene di più, e la soglia $L^*$ scende (serie 2: da 179 a 153 µm; serie 1: da 141 a 131 µm); verificato con Elmore stadio per stadio
+- grafici della soglia sostituiti con il guadagno $\tau(1)-\tau(2)$ in funzione di $L$; HTML di entrambe le serie rigenerati

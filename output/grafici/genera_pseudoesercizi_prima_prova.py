@@ -386,13 +386,13 @@ def plot(f, xmin, xmax, ymin, ymax, xlabel, ylabel, hlines, marks, points,
 
 
 def fig_plot_es5():
-    f = lambda L: 0.0002 * L * L
-    return plot(f, 0, 320, 0, 21, "lunghezza del filo L (µm)", "½·R_T·C_T (ps)",
-                [(4.0, "2·R_{DR}·C_L = 4 ps  (caso base)", "mut"),
-                 (8.5, "2·R_{DR}·C_{L,tot} = 8.5 ps  (con la diramazione)", "amb")],
-                [(141.4, 4.0, "141"), (206.2, 8.5, "206")],
-                [(150, 4.5, "150 µm: 4.5 ps", "l"), (300, 18.0, "300 µm: 18 ps", "l")],
-                [0, 50, 100, 150, 200, 250, 300], [0, 4, 8.5, 12, 16, 20])
+    # guadagno di un ripetitore, tau(1)-tau(2), con la diramazione in fondo (C_b = 2.25 fF)
+    f = lambda L: (0.1 * L * L + 2.25 * L - 2000) / 1000.0
+    return plot(f, 0, 320, -3, 10, "lunghezza del filo L (µm)", "τ(1) − τ(2) (ps)",
+                [(0.0, "pareggio: sopra lo zero il ripetitore conviene", "mut")],
+                [(130.6, 0.0, "131")],
+                [(150, f(150), "150 µm: +0.59 ps", "l"), (300, f(300), "300 µm: +7.7 ps", "l")],
+                [0, 50, 100, 150, 200, 250, 300], [-2, 0, 2, 4, 6, 8])
 
 
 def fig_plot_es3():
@@ -891,14 +891,12 @@ ES5 = r"""
   <div class="eq">$$R_T=300\ \Omega,\quad C_T=30\ \text{fF},\quad R_TC_T=9\ \text{ps},\quad \tfrac12R_TC_T=4.5\ \text{ps}$$</div>
   <p>$4.5\ \text{ps}>4\ \text{ps}\Rightarrow$ <strong>conviene, ma per poco</strong> (margine $0.5\ \text{ps}$).</p>
   <h4>Punto 3 — con la diramazione</h4>
-  <p>La diramazione ha $R_b=2\cdot10=20\ \Omega\ll R_{DR}$ (2 %): resistenza trascurabile. La sua <strong>capacità</strong> si somma al carico:</p>
-  <div class="eq">$$
-  \begin{aligned}
-  C_{L,tot}&=C_L+c\,L_2+C_{in,1\times}=2+0.2\cdot10+0.25=4.25\ \text{fF}\\
-  2\,R_{DR}\,C_{L,tot}&=2\cdot1\ \text{k}\Omega\cdot4.25\ \text{fF}=8.5\ \text{ps}
-  \end{aligned}
-  $$</div>
-  <p>$4.5\ \text{ps}<8.5\ \text{ps}\Rightarrow$ <strong>non conviene più</strong>. La decisione cambia perché il carico finale più grande rende il driver più «costoso» da duplicare, mentre il ritardo intrinseco della linea resta lo stesso.</p>
+  <p>La diramazione ha $R_b=2\cdot10=20\ \Omega\ll R_{DR}$ (2 %): resistenza trascurabile. La sua <strong>capacità</strong> è $C_b=c\,L_2+C_{in,1\times}=0.2\cdot10+0.25=2.25\ \text{fF}$ e sta <strong>solo in fondo alla linea</strong>: i ripetitori restano uguali al driver (ingresso $C_L=2\ \text{fF}$), quindi $C_b$ <strong>non</strong> si somma a $C_L$ nel termine $K\,R_{DR}C_L$.</p>
+  <p>🧩 Elmore stadio per stadio (carico $C_L$ per ogni stadio, $C_L+C_b$ per l'ultimo; $\sum C_{next}=K\,C_L+C_b$):</p>
+  <div class="eq">$$\tau(K)=R_{DR}C_T+R_TC_L+K\,R_{DR}C_L+\frac{R_TC_T}{2K}+R_{DR}C_b+\frac{R_TC_b}{K}=32.85+2K+\frac{5.175}{K}\ \text{ps}$$</div>
+  <p>($R_{DR}C_T=30$, $R_TC_L=0.6$, $R_{DR}C_b=2.25$; $\tfrac{R_TC_T}{2}+R_TC_b=4.5+0.675$, in ps.) $\tau(1)=40.0\ \text{ps}$ (era $37.1$), $\tau(2)=39.4\ \text{ps}$. La diramazione <strong>alza il ritardo</strong>, ma il ripetitore conviene <strong>di più</strong>:</p>
+  <div class="eq">$$\tau(1)-\tau(2)=\frac{R_TC_T}{4}+\frac{R_TC_b}{2}-R_{DR}C_L=2.25+0.34-2=0.59\ \text{ps}\quad(\text{caso base: }0.25\ \text{ps})$$</div>
+  <p>Il termine $R_TC_b/2$ è positivo perché con un ripetitore a metà l'ultimo tratto ha resistenza $R_T/2$ davanti a $C_b$ invece di $R_T$.</p>
   <h4>Punto 4 — lunghezza critica</h4>
   <div class="eq">$$
   \begin{aligned}
@@ -907,8 +905,8 @@ ES5 = r"""
   L^*&\approx141\ \mu\text{m}
   \end{aligned}
   $$</div>
-  <figure>@@PLOT5@@<figcaption>$\tfrac12R_TC_T$ cresce con $L^2$. Le due rette orizzontali sono le soglie $2R_{DR}C_L$ senza e con la diramazione: i ripetitori convengono dove la parabola sta sopra la soglia, cioè oltre 141 µm (caso base) e oltre 206 µm (con diramazione). Il punto a 150 µm cade tra le due: conviene nel caso base, non conviene con la diramazione.</figcaption></figure>
-  <p>Per $L_1>141\ \mu\text{m}$ i ripetitori convengono nel caso base (coerente con il punto 2: 150 µm conviene, di poco). Con la diramazione la soglia sale a $L^*=\sqrt{4\cdot1000\cdot4.25\cdot10^{-15}/(0.4\cdot10^{-15})}=\sqrt{42\,500}\approx206\ \mu\text{m}$, perciò a 150 µm non conviene (coerente con il punto 3).</p>
+  <figure>@@PLOT5@@<figcaption>Guadagno di un ripetitore $\tau(1)-\tau(2)$ con la diramazione in fondo: i ripetitori convengono sopra lo zero, cioè oltre 131 µm. Senza diramazione la soglia è a 141 µm (la diramazione la abbassa); a 150 µm conviene in entrambi i casi.</figcaption></figure>
+  <p>Per $L_1>141\ \mu\text{m}$ i ripetitori convengono nel caso base (coerente con il punto 2: 150 µm conviene, di poco). 🧩 Con la diramazione la soglia $\tau(1)=\tau(2)$ è $\tfrac{rc}{4}L^2+\tfrac{rC_b}{2}L=R_{DR}C_L$, cioè $0.1\,L^2+2.25\,L-2000=0$ (in fs) $\Rightarrow L^*=\tfrac{-2.25+\sqrt{2.25^2+800}}{0.2}\approx131\ \mu\text{m}$: la diramazione <strong>abbassa</strong> la soglia, e a 150 µm i ripetitori convengono in entrambi i casi (coerente con il punto 3).</p>
   <p class="chk"><strong>Ipotesi:</strong> linea singola distribuita, ripetitori uguali al driver, $R_T$ confrontabile con $R_{DR}$ ($600\ \Omega$ contro $1000\ \Omega$ al punto 1); la condizione $\tfrac12R_TC_T>2R_{DR}C_L$ è un criterio di convenienza, non dà il ritardo esatto.</p>
 </div></details>
 
