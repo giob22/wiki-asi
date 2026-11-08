@@ -257,3 +257,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuovo file [[pseudoesercizi-prima-prova-2]]: cinque esercizi inventati (🧩) uno per tipologia A–E, con tracce e soluzioni passo-passo; Es. 2 e 3 riusano le porte dell'Es. 1 come nella prova
 - novità: AOI21, porta a 3 NMOS in serie, variabile ripetuta (forma espansa $g_B=4$ contro fattorizzata $g_B=4/3$, effetto sul ritardo del cammino), Elmore a due uscite con domanda inversa su $L_3$ (≈273 µm), capacità di filo nel dimensionamento ottimo con minimizzazione numerica e domanda inversa su $C_L$, ripetitori con $K^*$ non intero (tabella $\tau(K)$) e soglia con diramazione
 - tutti i risultati numerici ricalcolati con uno script
+
+## [2026-11-08] esame | Versione HTML della serie 2 degli pseudoesercizi | nessuna nuova fonte
+- nuovo file `output/pseudoesercizi-prima-prova-2.html` (autonomo, formule con KaTeX da CDN): tracce e soluzioni di [[pseudoesercizi-prima-prova-2]], 15 figure SVG (schemi a transistor di y1, y2, y3 espansa e fattorizzata, cammino, barre dei ritardi, rete e π, grafico di L₃, catene di taglie, τ(K), soglia dei ripetitori), soluzioni apribili e pulsante «Apri tutte»
+- script generatore: `output/grafici/genera_pseudoesercizi_prima_prova_2.py` (legge il .md e riusa le primitive della serie 1)

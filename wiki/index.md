@@ -39,6 +39,7 @@
 
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).
 - `output/pseudoesercizi-prima-prova.html` — i cinque pseudoesercizi in un unico file HTML, con figure (schemi a transistor, cammini, reti RC, grafici) e soluzioni apribili; generato da `output/grafici/genera_pseudoesercizi_prima_prova.py`.
+- `output/pseudoesercizi-prima-prova-2.html` — la serie 2 degli pseudoesercizi in HTML con 15 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_2.py` a partire dal .md.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomeriggio)_
@@ -46,3 +47,4 @@ _Aggiornato: 2026-11-03 — aggiunte Lez009-clock e Lez010-timing_
 _Aggiornato: 2026-11-05 — aggiunta la pagina sulla prima prova intercorso_
 _Aggiornato: 2026-11-06 — aggiunti gli pseudoesercizi sul modello della prima prova_
 _Aggiornato: 2026-11-08 — aggiunta la serie 2 degli pseudoesercizi_
+_Aggiornato: 2026-11-08 — aggiunta la versione HTML della serie 2_
