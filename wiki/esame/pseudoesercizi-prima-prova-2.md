@@ -56,7 +56,7 @@ Utilizzando le porte dell'Es. 1 si analizzi il ritardo del cammino che va dal se
 
 Utilizzando i risultati degli esercizi precedenti si consideri la porta $y_1$ **8×** ($R_o$ del punto 2 dell'Es. 2, approssimato a $10\ \text{k}\Omega$) che pilota un filo $L_1$. Il filo si divide in due rami: $L_2$ verso l'ingresso $A_3$ della porta $y_3$ **3×** (forma fattorizzata) e $L_3$ verso un invertitore **4×**. Dati: $R_\square=0.08\ \Omega/\square$, $W=40\ \text{nm}$, $c=0.15\ \text{fF}/\mu\text{m}$, $C_{go}$ dell'Es. 1, $L_1=30\ \mu\text{m}$, $L_2=150\ \mu\text{m}$, $L_3=250\ \mu\text{m}$.
 
-1. Calcola $R_i$ e $C_i$ di ogni segmento e le capacità dei due carichi.
+1. Calcola $R_i$ e $C_i$ di ogni segmento e le capacità di ingresso dei due carichi (non sono date: si ricavano dalla taglia, $C_{in}=k\cdot g\cdot C_{go}$, con $g$ della porta $y_3$ nella forma fattorizzata).
 2. Quali resistenze si possono trascurare rispetto a quella del driver? (soglia 20 %)
 3. Disegna il circuito equivalente con i modelli a π e la capacità di ogni nodo.
 4. Calcola con Elmore $\tau$ e $t_p$ fino all'ingresso della porta e fino all'invertitore. Quale uscita è più lenta?
