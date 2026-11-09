@@ -519,6 +519,8 @@ Senza ripetitori a $1200\ \mu\text{m}$: $\tau(1)=150+15.36+4+288=457.4\ \text{ps
 
 > ❓ Non ho dettagli sulle slide su come ottenere $q$ più veloce: la pagina dice solo «un circuito più efficace».
 
+Approfondimento interattivo (simulatore e diagramma temporale): `output/registro-sense-amplifier.html`.
+
 ---
 
 _Aggiornato: 2026-11-09 — creata la serie 3 degli pseudoesercizi con la domanda di teoria sul sense-amplifier_

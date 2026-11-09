@@ -271,3 +271,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuovo file [[pseudoesercizi-prima-prova-3]]: cinque esercizi (A–E) con tracce e soluzioni complete più una domanda di teoria sul registro sense-amplifier ([[Lez006-latch-registri.pdf#page=39]]–[[Lez006-latch-registri.pdf#page=42]])
 - novità: rapporto $I_{sat,n}/I_{sat,p}=3$ con dimostrazione del PMOS $3W_o$; resistenze trascurate solo in parte con calcolo dell'errore; quattro stadi con invertitore bloccato, filo e ramo extra; domanda inversa con taglie riottimizzate o fisse; ripetitori con fasce di $L$, due strati e $\tau$ in forma chiusa
 - tutti i risultati numerici ricalcolati con uno script
+
+## [2026-11-09] esame | Versione HTML della serie 3 degli pseudoesercizi | nessuna nuova fonte
+- nuovo file `output/pseudoesercizi-prima-prova-3.html` (autonomo, formule con KaTeX da CDN): tracce e soluzioni di [[pseudoesercizi-prima-prova-3]], 17 figure SVG (schemi a transistor di y1, y2, y3 espansa e fattorizzata con PMOS $3W_o$, cammino, barre dei ritardi, rete e π, grafico di $L_2$, catene di taglie, $\tau(K)$, fasce di $L$ per i ripetitori, registro sense-amplifier a due stadi e diagramma temporale), soluzioni apribili e pulsante «Apri tutte»
+- script generatore: `output/grafici/genera_pseudoesercizi_prima_prova_3.py` (legge il .md e riusa le primitive delle serie 1 e 2)
+- regola da ora in poi: ogni serie di esercizi esce sempre con md e HTML con figure
