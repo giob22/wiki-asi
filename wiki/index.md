@@ -35,6 +35,8 @@
 - [[pseudoesercizi-prima-prova]] — cinque pseudoesercizi (uno per tipologia A–E) sul modello della prima prova, con tracce e soluzioni complete
 - [[pseudoesercizi-prima-prova-2]] — seconda serie di cinque pseudoesercizi (A–E) con porte diverse, variabile ripetuta, capacità di filo con minimizzazione numerica e ripetitori con $K^*$ non intero
 
+- [[pseudoesercizi-prima-prova-3]] — terza serie di cinque pseudoesercizi (A–E): rapporto NMOS/PMOS 3 con dimostrazione del PMOS $3W_o$, ritardo di un cammino, Elmore con resistenze trascurate in parte, dimensionamento ottimo a quattro stadi, ripetitori con fasce di $L$ e due strati; più una domanda di teoria sul registro sense-amplifier
+
 ## Altro
 
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).
@@ -48,3 +50,4 @@ _Aggiornato: 2026-11-05 — aggiunta la pagina sulla prima prova intercorso_
 _Aggiornato: 2026-11-06 — aggiunti gli pseudoesercizi sul modello della prima prova_
 _Aggiornato: 2026-11-08 — aggiunta la serie 2 degli pseudoesercizi_
 _Aggiornato: 2026-11-08 — aggiunta la versione HTML della serie 2_
+_Aggiornato: 2026-11-09 — aggiunta la serie 3 degli pseudoesercizi con la domanda di teoria_

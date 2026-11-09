@@ -266,3 +266,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - errore trovato in [[pseudoesercizi-prima-prova-2]] (Es. 5), [[pseudoesercizi-prima-prova]] (Es. 5) e [[prima-prova-intercorso]] (Es. 5): la capacità della diramazione $C_b$ era sommata a $C_L$ nel criterio $\tfrac12R_TC_T>2R_{DR}C_L$, cioè su ogni ripetitore, con la conclusione «non conviene più»
 - corretto: $C_b$ sta solo in fondo, $\tau(K)=R_{DR}C_T+R_TC_L+K\,R_{DR}C_L+\tfrac{R_TC_T}{2K}+R_{DR}C_b+\tfrac{R_TC_b}{K}$; il ritardo aumenta ma il ripetitore conviene di più, e la soglia $L^*$ scende (serie 2: da 179 a 153 µm; serie 1: da 141 a 131 µm); verificato con Elmore stadio per stadio
 - grafici della soglia sostituiti con il guadagno $\tau(1)-\tau(2)$ in funzione di $L$; HTML di entrambe le serie rigenerati
+
+## [2026-11-09] esame | Serie 3 degli pseudoesercizi della prima prova | nessuna nuova fonte
+- nuovo file [[pseudoesercizi-prima-prova-3]]: cinque esercizi (A–E) con tracce e soluzioni complete più una domanda di teoria sul registro sense-amplifier ([[Lez006-latch-registri.pdf#page=39]]–[[Lez006-latch-registri.pdf#page=42]])
+- novità: rapporto $I_{sat,n}/I_{sat,p}=3$ con dimostrazione del PMOS $3W_o$; resistenze trascurate solo in parte con calcolo dell'errore; quattro stadi con invertitore bloccato, filo e ramo extra; domanda inversa con taglie riottimizzate o fisse; ripetitori con fasce di $L$, due strati e $\tau$ in forma chiusa
+- tutti i risultati numerici ricalcolati con uno script
