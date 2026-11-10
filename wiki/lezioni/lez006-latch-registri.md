@@ -357,23 +357,23 @@ Nei latch si può **inserire logica**: per esempio un latch con una funzione AND
 ## 12. Il registro sense-amplifier (pp. 39–42 e appunti p.6)
 
 **Struttura (p.39):** due stadi in cascata:
-1. un **sense-amplifier**, che produce i segnali S e R;
+1. un **sense-amplifier**, che produce i segnali $\bar S$ e $\bar R$ (con la sbarra: sono gli ingressi **attivi bassi** del latch a NAND, [[Lez006-latch-registri.pdf#page=39]]);
 2. un **latch SR** fatto con due porte **NAND**, che li memorizza.
 
 ![[lez006-latch-p39-sense-amplifier.png]]
 *p.39: il registro sense-amplifier.*
 
 **clk = 0, precarica (p.40):**
-- i due PMOS del sense-amplifier conducono e portano **S e R a 1**;
+- i due PMOS del sense-amplifier conducono e portano **$\bar S$ e $\bar R$ a 1**;
 - il latch SR a NAND, con entrambi gli ingressi a 1, è in **memorizzazione**: tiene l'uscita precedente.
 
 ![[lez006-latch-p40-sa-precarica.png]]
 *p.40: la precarica.*
 
 **Fronte clk 0 → 1, valutazione (p.41):**
-- all'inizio S e R valgono entrambi 1;
-- se **D = 1**, S va a 0 mentre R resta a 1, e il latch SR scrive il nuovo valore;
-- l'NMOS pilotato da S si spegne: **ogni successiva commutazione di D non altera più lo stato** del sense-amplifier, fino alla prossima precarica.
+- all'inizio $\bar S$ e $\bar R$ valgono entrambi 1;
+- se **D = 1**, $\bar S$ va a 0 mentre $\bar R$ resta a 1, e il latch SR scrive il nuovo valore (con gli ingressi attivi bassi, $\bar S=0$ imposta $Q=1$);
+- l'NMOS pilotato da $\bar S$ si spegne: **ogni successiva commutazione di D non altera più lo stato** del sense-amplifier, fino alla prossima precarica.
 
 ![[lez006-latch-p41-sa-valutazione.png]]
 *p.41: la valutazione.*

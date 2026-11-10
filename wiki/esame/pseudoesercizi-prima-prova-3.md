@@ -505,13 +505,13 @@ Senza ripetitori a $1200\ \mu\text{m}$: $\tau(1)=150+15.36+4+288=457.4\ \text{ps
 
 > 📄 Fonte: struttura → [[Lez006-latch-registri.pdf#page=39]]; precarica → [[Lez006-latch-registri.pdf#page=40]]; valutazione → [[Lez006-latch-registri.pdf#page=41]]; caratteristiche → [[Lez006-latch-registri.pdf#page=42]]; spiegazione estesa in [[lez006-latch-registri]] §12. 🎯 Argomento che il docente non ha spiegato a lezione: potrebbe non essere materia d'esame.
 
-**1. I due stadi.** Il registro è fatto da due stadi in cascata: (1) un **sense-amplifier** (con due PMOS di precarica) che produce i segnali $S$ e $R$; (2) un **latch SR a due porte NAND** che memorizza il risultato e fornisce $Q$.
+**1. I due stadi.** Il registro è fatto da due stadi in cascata: (1) un **sense-amplifier** (con due PMOS di precarica) che produce i segnali $\bar S$ e $\bar R$; (2) un **latch SR a due porte NAND**, con ingressi $\bar S$ e $\bar R$ **attivi bassi**, che memorizza il risultato e fornisce $Q$.
 
 **2. Precarica e valutazione.**
-- Con $clk=0$ (**precarica**) i due PMOS del sense-amplifier conducono e portano $S$ e $R$ a $1$. Il latch a NAND con $S=R=1$ è in **memorizzazione**: tiene l'uscita precedente.
-- Al fronte $clk:0\to1$ (**valutazione**), con $D=1$: all'inizio $S=R=1$; $S$ va a $0$ mentre $R$ resta a $1$, e il latch SR scrive il nuovo valore ($Q=1$). 🧩 Con $D=0$ è simmetrico: $R$ va a $0$, $S$ resta a $1$ e il latch si azzera.
+- Con $clk=0$ (**precarica**) i due PMOS del sense-amplifier conducono e portano $\bar S$ e $\bar R$ a $1$. Il latch a NAND con $\bar S=\bar R=1$ (ingressi attivi bassi, quindi nessun comando) è in **memorizzazione**: tiene l'uscita precedente.
+- Al fronte $clk:0\to1$ (**valutazione**), con $D=1$: all'inizio $\bar S=\bar R=1$; $\bar S$ va a $0$ mentre $\bar R$ resta a $1$, e il latch SR scrive il nuovo valore ($\bar S=0$ imposta $Q=1$). 🧩 Con $D=0$ è simmetrico: $\bar R$ va a $0$, $\bar S$ resta a $1$ e il latch si azzera.
 
-**3. $D$ cambia dopo il fronte.** L'NMOS pilotato da $S$ si spegne quando $S$ scende a $0$: **ogni successiva commutazione di $D$ non altera più lo stato** del sense-amplifier, fino alla prossima precarica. Il circuito «decide» una volta sola.
+**3. $D$ cambia dopo il fronte.** L'NMOS pilotato da $\bar S$ si spegne quando $\bar S$ scende a $0$: **ogni successiva commutazione di $D$ non altera più lo stato** del sense-amplifier, fino alla prossima precarica. Il circuito «decide» una volta sola.
 
 **4. Perché è edge-triggered senza essere master–slave.** Un master–slave sono due latch in cascata, ciascuno **trasparente** per una fase del clock. Qui il secondo stadio è un latch, ma **il primo non lo è**: il sense-amplifier non è trasparente per una fase intera, campiona $D$ **solo al fronte di salita** e poi si blocca fino alla precarica successiva. Quindi l'uscita può cambiare solo in corrispondenza del fronte: è edge-triggered, ma non ha l'architettura a due latch in cascata ([[Lez006-latch-registri.pdf#page=42]]).
 

@@ -599,7 +599,7 @@ Master e slave possono essere trasparenti contemporaneamente. L'overlap va **min
 | **Registro SRAM-based** (p.33) | latch SRAM e latch duale in master-slave | non richiede di invertire il clock: **TSPC**, niente overlap |
 | **Latch SRIS** (pp. 34–37) | rete di PMOS in serie all'alimentazione | **non è a rapporto**: in scrittura il lato da scrivere non è alimentato; in memorizzazione il PMOS di clock alimenta il bistabile. Registro in master-slave con un SRIS duale |
 | **Logica embedded** (p.38) | un latch che incorpora una funzione (AND/NAND) | — |
-| **Sense-amplifier** (pp. 39–42) | sense-amplifier più latch SR a NAND. clk = 0: precarica (S = R = 1). Fronte 0 → 1: valutazione, una delle due uscite va a 0, poi ogni variazione di D è ignorata | edge-triggered **senza** essere due latch in cascata; **molto veloce**, setup molto piccolo; il clock-to-q si migliora cambiando il latch a NAND |
+| **Sense-amplifier** (pp. 39–42) | sense-amplifier più latch SR a NAND. clk = 0: precarica ($\bar S=\bar R=1$). Fronte 0 → 1: valutazione, una delle due uscite va a 0, poi ogni variazione di D è ignorata | edge-triggered **senza** essere due latch in cascata; **molto veloce**, setup molto piccolo; il clock-to-q si migliora cambiando il latch a NAND |
 | **Latch impulsati** (pp. 43–44) | un solo latch, trasparente per un brevissimo impulso generato sul fronte | la finestra di trasparenza dura quanto il ritardo di **tre invertitori** |
 
 ![[lez006-latch-p41-sa-valutazione.png]]

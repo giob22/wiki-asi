@@ -22,6 +22,11 @@ from genera_pseudoesercizi_prima_prova import (  # noqa: E402
     rails_label,
 )
 
+def ov(c):
+    """Lettera con la sbarra (segnale negato) dentro un testo SVG."""
+    return f'<tspan text-decoration="overline">{c}</tspan>'
+
+
 ROOT = HERE.parents[1]
 MD = ROOT / "wiki" / "esame" / "pseudoesercizi-prima-prova-3.md"
 OUT = ROOT / "output" / "pseudoesercizi-prima-prova-3.html"
@@ -344,17 +349,17 @@ def fig_sa():
     b.append(T(215, 114, "(due PMOS di precarica)", "tm", "middle")); b.append(T(215, 134, "non è un latch", "tw", "middle"))
     b.append(rect(440, 40, 190, 110, "bx am"))
     b.append(T(535, 70, "Stadio 2", "t tb", "middle")); b.append(T(535, 92, "latch SR a 2 NAND", "t tb", "middle"))
-    b.append(T(535, 114, "S, R attivi bassi", "tm", "middle")); b.append(T(535, 134, "memorizza", "tw", "middle"))
+    b.append(T(535, 114, f"{ov('S')}, {ov('R')} attivi bassi", "tm", "middle")); b.append(T(535, 134, "memorizza", "tw", "middle"))
     # ingressi e uscite
     b.append(arrow(30, 75, 120, 75)); b.append(T(24, 79, "D", "t tb", "end"))
     b.append(arrow(30, 115, 120, 115)); b.append(T(24, 119, "clk", "t tb", "end"))
-    b.append(arrow(310, 75, 440, 75)); b.append(T(375, 66, "S", "t tb", "middle"))
-    b.append(arrow(310, 115, 440, 115)); b.append(T(375, 106, "R", "t tb", "middle"))
+    b.append(arrow(310, 75, 440, 75)); b.append(T(375, 66, ov("S"), "t tb", "middle"))
+    b.append(arrow(310, 115, 440, 115)); b.append(T(375, 106, ov("R"), "t tb", "middle"))
     b.append(arrow(630, 95, 720, 95)); b.append(T(726, 99, "Q", "t tb"))
     # fasi
-    phases = [(40, "clk = 0 · precarica", "S = R = 1", "il latch memorizza"),
-              (285, "fronte 0 → 1 · valutazione (D = 1)", "S → 0, R resta 1", "il latch scrive Q = 1"),
-              (530, "dopo il fronte", "l'NMOS di S si spegne", "D non conta più")]
+    phases = [(40, "clk = 0 · precarica", f"{ov('S')} = {ov('R')} = 1", "il latch memorizza"),
+              (285, "fronte 0 → 1 · valutazione (D = 1)", f"{ov('S')} → 0, {ov('R')} resta 1", "il latch scrive Q = 1"),
+              (530, "dopo il fronte", f"l'NMOS di {ov('S')} si spegne", "D non conta più")]
     for x, a, a2, a3 in phases:
         b.append(rect(x, 190, 215, 78, "bx gr"))
         b.append(T(x + 107, 212, a, "t tb", "middle"))
@@ -380,8 +385,9 @@ def fig_timing():
     b = []
     x0, W = 90, 660
     rows = [("clk", 40), ("D", 100), ("S", 160), ("R", 220), ("Q", 280)]
+    lab = {"S": ov("S"), "R": ov("R")}
     for name, y in rows:
-        b.append(T(x0 - 12, y + 18, name, "t tb", "end"))
+        b.append(T(x0 - 12, y + 18, lab.get(name, name), "t tb", "end"))
         b.append(line(x0, y + 24, x0 + W, y + 24, "grid"))
     end = 600
     sig = {
@@ -398,11 +404,11 @@ def fig_timing():
     # fronte e annotazioni
     b.append(line(x0 + 150, 30, x0 + 150, 310, "ln dash amb"))
     b.append(T(x0 + 150, 26, "fronte di salita", "tw", "middle"))
-    b.append(T(x0 + 75, 332, "precarica: S = R = 1", "ta", "middle"))
-    b.append(T(x0 + 275, 332, "valutazione: S cade, poi si blocca", "ta", "middle"))
+    b.append(T(x0 + 75, 332, f"precarica: {ov('S')} = {ov('R')} = 1", "ta", "middle"))
+    b.append(T(x0 + 275, 332, f"valutazione: {ov('S')} cade, poi si blocca", "ta", "middle"))
     b.append(T(x0 + 500, 332, "precarica", "ta", "middle"))
     b.append(T(x0 + 265, 140, "D cambia dopo il fronte:", "tw", "start"))
-    b.append(T(x0 + 265, 154, "nessun effetto su S, R, Q", "tw", "start"))
+    b.append(T(x0 + 265, 154, f"nessun effetto su {ov('S')}, {ov('R')}, Q", "tw", "start"))
     b.append(T(x0 + 182, 292, "Q = 1 (scritto dal latch)", "tm", "start"))
     return svg(790, 350, "".join(b), "Diagramma temporale del registro sense-amplifier con D = 1 al fronte")
 
@@ -424,7 +430,7 @@ FIGS = {
     "TAU5": (fig_plot_tau5(), "$\\tau(K)$ per $L=600\\ \\mu\\text{m}$: minimo piatto attorno a $K^*\\approx4.24$, quindi $K=4$ e $K=5$ quasi equivalenti."),
     "PLOT5": (fig_plot5(), "Il rapporto $a=\\tfrac12R_TC_T/(R_{DR}C_L)$ cresce con $L^2$: quando supera $K(K+1)$ conviene passare a $K+1$ tratti. Le soglie in lunghezza sono 200, 346, 490 e 632 µm."),
     "SA2": (fig_sa(), "I due stadi del registro e le tre fasi di funzionamento (caso $D=1$)."),
-    "TIM6": (fig_timing(), "Diagramma temporale con $D=1$ al fronte: $S$ cade subito dopo il fronte e poi si blocca, quindi la successiva commutazione di $D$ non ha effetto; $Q$ viene scritto una volta sola."),
+    "TIM6": (fig_timing(), "Diagramma temporale con $D=1$ al fronte: $\bar S$ cade subito dopo il fronte e poi si blocca, quindi la successiva commutazione di $D$ non ha effetto; $Q$ viene scritto una volta sola."),
 }
 
 TRACE_FIGS = {1: [], 2: ["PATH2"], 3: ["NET3"], 4: ["CHAIN4"], 5: ["WIRE5"], 6: []}  # Es. 6: le figure sono nella soluzione

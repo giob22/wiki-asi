@@ -276,3 +276,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - nuovo file `output/pseudoesercizi-prima-prova-3.html` (autonomo, formule con KaTeX da CDN): tracce e soluzioni di [[pseudoesercizi-prima-prova-3]], 17 figure SVG (schemi a transistor di y1, y2, y3 espansa e fattorizzata con PMOS $3W_o$, cammino, barre dei ritardi, rete e π, grafico di $L_2$, catene di taglie, $\tau(K)$, fasce di $L$ per i ripetitori, registro sense-amplifier a due stadi e diagramma temporale), soluzioni apribili e pulsante «Apri tutte»
 - script generatore: `output/grafici/genera_pseudoesercizi_prima_prova_3.py` (legge il .md e riusa le primitive delle serie 1 e 2)
 - regola da ora in poi: ogni serie di esercizi esce sempre con md e HTML con figure
+
+## [2026-11-10] correzione | Sense-amplifier: segnali negati $\bar S$ e $\bar R$ | nessuna nuova fonte
+- nelle slide Lez006 pp. 39–41 le uscite del sense-amplifier sono $\bar S$ e $\bar R$ (con la sbarra: ingressi attivi bassi del latch a NAND); le sbarre erano state perse in [[lez006-latch-registri]] §12, nel ripasso (tabella dei registri) e nell'Es. 6 di [[pseudoesercizi-prima-prova-3]] (md e HTML, figure comprese)
+- la pagina interattiva `output/registro-sense-amplifier.html` aveva già le sbarre
