@@ -280,3 +280,8 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 ## [2026-11-10] correzione | Sense-amplifier: segnali negati $\bar S$ e $\bar R$ | nessuna nuova fonte
 - nelle slide Lez006 pp. 39–41 le uscite del sense-amplifier sono $\bar S$ e $\bar R$ (con la sbarra: ingressi attivi bassi del latch a NAND); le sbarre erano state perse in [[lez006-latch-registri]] §12, nel ripasso (tabella dei registri) e nell'Es. 6 di [[pseudoesercizi-prima-prova-3]] (md e HTML, figure comprese)
 - la pagina interattiva `output/registro-sense-amplifier.html` aveva già le sbarre
+
+## [2026-11-11] esame | Pseudoesercizio mix da 15 minuti (md e HTML) | nessuna nuova fonte
+- nuova pagina [[pseudoesercizio-mix-15-minuti]]: un solo esercizio facile in quattro punti con tempi (3 + 5 + 4 + 3 min): porta $y=\overline{A+BC}$ con logical effort (rapporto 2), cammino inv 1× → $y$ → inv con dimensionamento ottimo ($F=64$, $f=4$, 24.84 ps contro 72.45 ps con porte minime), filo di 80 µm con Elmore e i quattro termini di $\tau_{eq}$ (trascurare $R_T$ costa l'8.1 % su $\tau$), ripetitori su 600 µm con inverter 8× ($a=24$, $K=5$, 182.3 ps contro 227.9 ps)
+- HTML con 7 figure: `output/pseudoesercizio-mix-15-minuti.html`, generato da `output/grafici/genera_pseudoesercizio_mix_15_minuti.py`
+- numeri ricalcolati con uno script; le citazioni di pagina seguono quelle delle serie precedenti

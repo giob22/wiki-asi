@@ -37,12 +37,15 @@
 
 - [[pseudoesercizi-prima-prova-3]] — terza serie di cinque pseudoesercizi (A–E): rapporto NMOS/PMOS 3 con dimostrazione del PMOS $3W_o$, ritardo di un cammino, Elmore con resistenze trascurate in parte, dimensionamento ottimo a quattro stadi, ripetitori con fasce di $L$ e due strati; più una domanda di teoria sul registro sense-amplifier
 
+- [[pseudoesercizio-mix-15-minuti]] — un solo pseudoesercizio da 15 minuti, facile, che mescola le tipologie A–E: porta $y=\overline{A+BC}$ con logical effort, cammino con dimensionamento ottimo, filo con Elmore e $\tau_{eq}$, ripetitori; per riprendere le formule
+
 ## Altro
 
 - `output/` — script delle figure e animazioni (*Dal codice al chip*, fabbricazione CMOS).
 - `output/pseudoesercizi-prima-prova.html` — i cinque pseudoesercizi in un unico file HTML, con figure (schemi a transistor, cammini, reti RC, grafici) e soluzioni apribili; generato da `output/grafici/genera_pseudoesercizi_prima_prova.py`.
 - `output/pseudoesercizi-prima-prova-2.html` — la serie 2 degli pseudoesercizi in HTML con 15 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_2.py` a partire dal .md.
 - `output/pseudoesercizi-prima-prova-3.html` — la serie 3 (cinque esercizi e la domanda di teoria) in HTML con 17 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_3.py` a partire dal .md.
+- `output/pseudoesercizio-mix-15-minuti.html` — lo pseudoesercizio mix da 15 minuti in HTML con 7 figure; generato da `output/grafici/genera_pseudoesercizio_mix_15_minuti.py` a partire dal .md.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-01 — aggiunto il ripasso in esame/ (riscritto nel pomeriggio)_
@@ -53,3 +56,4 @@ _Aggiornato: 2026-11-08 — aggiunta la serie 2 degli pseudoesercizi_
 _Aggiornato: 2026-11-08 — aggiunta la versione HTML della serie 2_
 _Aggiornato: 2026-11-09 — aggiunta la serie 3 degli pseudoesercizi con la domanda di teoria_
 _Aggiornato: 2026-11-09 — aggiunta la versione HTML della serie 3_
+_Aggiornato: 2026-11-11 — aggiunto lo pseudoesercizio mix da 15 minuti (md e HTML)_
