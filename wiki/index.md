@@ -39,6 +39,8 @@
 
 - [[pseudoesercizio-mix-15-minuti]] — un solo pseudoesercizio da 15 minuti, facile, che mescola le tipologie A–E: porta $y=\overline{A+BC}$ con logical effort, cammino con dimensionamento ottimo, filo con Elmore e $\tau_{eq}$, ripetitori; per riprendere le formule
 
+- [[pseudoesercizi-prima-prova-4]] — quarta serie nel formato dell'intercorso (cinque esercizi A–E con molte domande inverse: porte con larghezze diverse nella stessa rete e dai $g$ alla funzione, cammino con taglia ottima di uno stadio, Elmore con inverse su $L_2$ e sulla taglia del driver, dimensionamento ottimo con celle bloccate/ramo extra/filo, ripetitori con soglie e criterio indipendente dalla taglia) più tre blocchi di teoria: porte ed effort, interconnessioni e ripetitori, latch/registri e timing
+
 - [[esercizi-brevi-tutti-gli-argomenti]] — sedici esercizi brevi (3–6 minuti) su tutte le lezioni, con molte domande inverse: costi e resa, channel routing, α-power e sottosoglia, FO4 e logical effort, cammini, ripetitori, crosstalk e scaling, latch e flip-flop, `=`/`<=`, FSM Moore/Mealy, setup/hold/skew/jitter, skew del clock; più dodici affermazioni vero/falso
 
 ## Altro
@@ -48,6 +50,7 @@
 - `output/pseudoesercizi-prima-prova-2.html` — la serie 2 degli pseudoesercizi in HTML con 15 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_2.py` a partire dal .md.
 - `output/pseudoesercizi-prima-prova-3.html` — la serie 3 (cinque esercizi e la domanda di teoria) in HTML con 17 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_3.py` a partire dal .md.
 - `output/pseudoesercizio-mix-15-minuti.html` — lo pseudoesercizio mix da 15 minuti in HTML con 7 figure; generato da `output/grafici/genera_pseudoesercizio_mix_15_minuti.py` a partire dal .md.
+- `output/pseudoesercizi-prima-prova-4.html` — la serie 4 (cinque esercizi e tre blocchi di teoria) in HTML con 16 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_4.py` a partire dal .md.
 - `output/esercizi-brevi-tutti-gli-argomenti.html` — i sedici esercizi brevi in HTML con 22 figure (grafici di costo e resa, canale di routing, α-power, sottosoglia, cammino, τ(K), crosstalk, forme d'onda latch/flip-flop, grafi FSM, bilancio del periodo, albero di clock); generato da `output/grafici/genera_esercizi_brevi_tutti_gli_argomenti.py` a partire dal .md.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
