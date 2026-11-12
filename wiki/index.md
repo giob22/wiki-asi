@@ -50,6 +50,7 @@
 - `output/pseudoesercizi-prima-prova-2.html` — la serie 2 degli pseudoesercizi in HTML con 15 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_2.py` a partire dal .md.
 - `output/pseudoesercizi-prima-prova-3.html` — la serie 3 (cinque esercizi e la domanda di teoria) in HTML con 17 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_3.py` a partire dal .md.
 - `output/pseudoesercizio-mix-15-minuti.html` — lo pseudoesercizio mix da 15 minuti in HTML con 7 figure; generato da `output/grafici/genera_pseudoesercizio_mix_15_minuti.py` a partire dal .md.
+- `output/circuito-mostro-intercorso.html` — il circuito «mostro» da prima prova: porta complessa a 6 ingressi a transistor e cammino R1 → logica → filo con ripetitori → R2 con diramazioni, ramo RC e skew, 2 figure e 8 domande senza soluzione; generato da `output/grafici/genera_circuito_mostro.py`.
 - `output/pseudoesercizi-prima-prova-4.html` — la serie 4 (cinque esercizi e tre blocchi di teoria) in HTML con 16 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_4.py` a partire dal .md.
 - `output/esercizi-brevi-tutti-gli-argomenti.html` — i sedici esercizi brevi in HTML con 22 figure (grafici di costo e resa, canale di routing, α-power, sottosoglia, cammino, τ(K), crosstalk, forme d'onda latch/flip-flop, grafi FSM, bilancio del periodo, albero di clock); generato da `output/grafici/genera_esercizi_brevi_tutti_gli_argomenti.py` a partire dal .md.
 
@@ -63,3 +64,4 @@ _Aggiornato: 2026-11-08 — aggiunta la versione HTML della serie 2_
 _Aggiornato: 2026-11-09 — aggiunta la serie 3 degli pseudoesercizi con la domanda di teoria_
 _Aggiornato: 2026-11-09 — aggiunta la versione HTML della serie 3_
 _Aggiornato: 2026-11-11 — aggiunto lo pseudoesercizio mix da 15 minuti (md e HTML)_
+_Aggiornato: 2026-11-12 — aggiunto il circuito mostro dell'intercorso (HTML con 2 figure)_

@@ -297,3 +297,6 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - novità: larghezze diverse nella stessa rete (OAI32), variabile ripetuta con $g_{A_3}$ da 13/3 a 5/3, dai $g$ alla funzione, ordine dei MOS per privilegiare un ingresso; taglia ottima di uno stadio; Elmore con inverse su $L_2$ (≈192 µm) e sul driver (≥10×); ottimo con NOR2 bloccata, ramo extra e filo (minimizzazione numerica), inversa su $C_L$ con taglie riottimizzate o fisse; ripetitori con soglie 155/268/379/490 µm, $R_{DR}C_L$ indipendente dalla taglia, diramazione in fondo, $L$ massimo con e senza ripetitori
 - tre blocchi di teoria (Es. 6–8): porte, effort e percorsi multipli; interconnessioni, crosstalk, scaling e ripetitori; latch, master-slave, SRAM/SRIS, reset, enable, timing con skew e jitter
 - HTML con 16 figure: `output/pseudoesercizi-prima-prova-4.html`, generato da `output/grafici/genera_pseudoesercizi_prima_prova_4.py`; numeri ricalcolati con uno script
+
+## [2026-11-12] output | Circuito mostro dell'intercorso (HTML con 2 figure, senza soluzione)
+- `output/circuito-mostro-intercorso.html`: porta Y = ¬[A(B+C)+DEF] a transistor (NMOS 3W_o, PMOS 6W_o) e cammino completo R1 → inv → Y → diramazione (NAND2, ramo RC) → inv 16× → filo 800 µm con ripetitori incogniti → NOR2 → R2 con skew; generato da `output/grafici/genera_circuito_mostro.py`.

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuito mostro intercorso</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b1f24; --muted:#5b6470; --line:#d7dce3;
+  --accent:#0b6bcb; --accent2:#b45309; --soft:#eaf2fc; --softamb:#fdf1e1; --ok:#0f7b45;
+  --code:#eef0f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151a; --card:#1a1f26; --ink:#e8ebef; --muted:#9aa4b2; --line:#2b333d;
+    --accent:#6cb2ff; --accent2:#f2b45b; --soft:#1b2a3a; --softamb:#33281a; --ok:#5fd49a;
+    --code:#222a33;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151a; --card:#1a1f26; --ink:#e8ebef; --muted:#9aa4b2; --line:#2b333d;
+  --accent:#6cb2ff; --accent2:#f2b45b; --soft:#1b2a3a; --softamb:#33281a; --ok:#5fd49a;
+  --code:#222a33;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+header.top{padding:36px 0 12px}
+header.top h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px}
+header.top p{margin:4px 0;color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+nav.toc a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+  text-decoration:none;font-size:.9rem;background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+nav.toc button{margin-left:auto}
+button{font:inherit;font-size:.88rem;padding:5px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.note{border-left:4px solid var(--accent2);background:var(--softamb);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem}
+.info{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem}
+h2{font-size:1.45rem;margin:40px 0 4px;scroll-margin-top:70px}
+h3{font-size:1.1rem;margin:22px 0 6px}
+h4{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px;
+  background:var(--soft);color:var(--accent);border:1px solid var(--accent);vertical-align:middle;margin-left:8px}
+ol.q{padding-left:1.3rem}
+ol.q li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+figure{margin:16px 0;text-align:center}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:4px}
+svg.fig{width:100%;height:auto;max-width:760px;display:block;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+details.sol{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:14px 0}
+details.sol>summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--ok);list-style:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";}
+details.sol[open]>summary::before{content:"▾ ";}
+details.sol .body{padding:2px 20px 14px;border-top:1px solid var(--line)}
+.eq{overflow-x:auto;margin:6px 0}
+.src{font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+.chk{font-size:.93rem;color:var(--muted)}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.9em}
+.katex{font-size:1.04em}
+.katex-display{margin:.7em 0}
+/* SVG */
+svg.fig .ln{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.fig .ln.thin{stroke-width:1.1}
+svg.fig .ln.thick{stroke-width:3}
+svg.fig .ln.dash{stroke-dasharray:6 4}
+svg.fig .ln.acc{stroke:var(--accent)}
+svg.fig .ln.amb{stroke:var(--accent2)}
+svg.fig .ln.mut{stroke:var(--muted)}
+svg.fig .arw{fill:var(--ink)}
+svg.fig .bx{fill:var(--soft);stroke:var(--accent);stroke-width:1.4}
+svg.fig .bx.gr{fill:var(--card);stroke:var(--muted);stroke-dasharray:5 4}
+svg.fig .bx.am{fill:var(--softamb);stroke:var(--accent2)}
+svg.fig .dot{fill:var(--ink)}
+svg.fig .gt{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+svg.fig .t,svg.fig .tm,svg.fig .ta,svg.fig .tw{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+svg.fig .t{fill:var(--ink)} svg.fig .tm{fill:var(--muted);font-size:12px}
+svg.fig .ta{fill:var(--accent)} svg.fig .tw{fill:var(--accent2)}
+svg.fig .tb{font-weight:600}
+svg.fig .bar{fill:var(--accent)} svg.fig .bar.hi{fill:var(--accent2)}
+svg.fig .grid{stroke:var(--line);stroke-width:1}
+svg.fig .ax{stroke:var(--muted);stroke-width:1.4}
+svg.fig .curve{stroke:var(--accent);stroke-width:2.4;fill:none}
+svg.fig .mk{fill:var(--accent2);stroke:var(--card);stroke-width:1.5}
+svg.fig .pt{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
+@media print{
+  nav.toc,.noprint{display:none}
+  details.sol{break-inside:avoid}
+  body{background:#fff}
+}
+
+svg.fig.wide{max-width:none;min-width:760px}
+.scrollx{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Il circuito mostro dell'intercorso</h1>
+  <p>Architettura dei Sistemi Integrati — LM Ingegneria Informatica, UNINA</p>
+  <p>Un solo circuito che mette insieme <b>tutta</b> la prima prova: porta complessa a transistor, sizing con branching, filo RC con ripetitori, ramo RC da Elmore, registri con setup, hold e skew. Volutamente più difficile di qualunque traccia reale.</p>
+</header>
+<div class="note">🧩 Figure e dati inventati sul modello della prima prova: serve come «caso limite» per allenarsi, non è una traccia ufficiale.</div>
+
+<h2>Figura 1 — La porta complessa a transistor</h2>
+<div class="card">
+<div class="scrollx"><svg class="fig wide" viewBox="0 0 820 565" role="img" aria-label="Porta complessa a sei ingressi y = NOT(A(B+C)+DEF) a livello di transistor, con le larghezze" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="15" x2="720" y2="15" class="ln"/><text x="56" y="19" class="tm" text-anchor="end" >V<tspan dy="3" font-size="75%">DD</tspan></text><line x1="120" y1="15" x2="120" y2="30" class="ln"/><line x1="106" y1="40" x2="106" y2="80" class="ln"/><polyline points="106,40 120,40 120,30" class="ln"/><polyline points="106,80 120,80 120,90" class="ln"/><line x1="99" y1="44" x2="99" y2="76" class="ln"/><circle cx="95" cy="60" r="3.5" class="gt"/><line x1="91.5" y1="60" x2="70" y2="60" class="ln"/><text x="64" y="64" class="t tb" text-anchor="end" >A</text><text x="129" y="64" class="ta tb" text-anchor="start" >6W<tspan dy="3" font-size="75%">o</tspan></text><line x1="270" y1="15" x2="270" y2="30" class="ln"/><line x1="256" y1="40" x2="256" y2="80" class="ln"/><polyline points="256,40 270,40 270,30" class="ln"/><polyline points="256,80 270,80 270,90" class="ln"/><line x1="249" y1="44" x2="249" y2="76" class="ln"/><circle cx="245" cy="60" r="3.5" class="gt"/><line x1="241.5" y1="60" x2="220" y2="60" class="ln"/><text x="214" y="64" class="t tb" text-anchor="end" >B</text><text x="279" y="64" class="ta tb" text-anchor="start" >6W<tspan dy="3" font-size="75%">o</tspan></text><line x1="270" y1="90" x2="270" y2="105" class="ln"/><line x1="256" y1="115" x2="256" y2="155" class="ln"/><polyline points="256,115 270,115 270,105" class="ln"/><polyline points="256,155 270,155 270,165" class="ln"/><line x1="249" y1="119" x2="249" y2="151" class="ln"/><circle cx="245" cy="135" r="3.5" class="gt"/><line x1="241.5" y1="135" x2="220" y2="135" class="ln"/><text x="214" y="139" class="t tb" text-anchor="end" >C</text><text x="279" y="139" class="ta tb" text-anchor="start" >6W<tspan dy="3" font-size="75%">o</tspan></text><line x1="120" y1="90" x2="120" y2="180" class="ln"/><line x1="270" y1="165" x2="270" y2="180" class="ln"/><line x1="120" y1="180" x2="660" y2="180" class="ln"/><circle cx="270" cy="180" r="3" class="dot"/><text x="126" y="172" class="tm" text-anchor="start" >nodo interno</text><line x1="420" y1="180" x2="420" y2="195" class="ln"/><line x1="406" y1="205" x2="406" y2="245" class="ln"/><polyline points="406,205 420,205 420,195" class="ln"/><polyline points="406,245 420,245 420,255" class="ln"/><line x1="399" y1="209" x2="399" y2="241" class="ln"/><circle cx="395" cy="225" r="3.5" class="gt"/><line x1="391.5" y1="225" x2="370" y2="225" class="ln"/><text x="364" y="229" class="t tb" text-anchor="end" >D</text><text x="429" y="229" class="ta tb" text-anchor="start" >6W<tspan dy="3" font-size="75%">o</tspan></text><line x1="420" y1="255" x2="420" y2="270" class="ln"/><line x1="540" y1="180" x2="540" y2="195" class="ln"/><line x1="526" y1="205" x2="526" y2="245" class="ln"/><polyline points="526,205 540,205 540,195" class="ln"/><polyline points="526,245 540,245 540,255" class="ln"/><line x1="519" y1="209" x2="519" y2="241" class="ln"/><circle cx="515" cy="225" r="3.5" class="gt"/><line x1="511.5" y1="225" x2="490" y2="225" class="ln"/><text x="484" y="229" class="t tb" text-anchor="end" >E</text><text x="549" y="229" class="ta tb" text-anchor="start" >6W<tspan dy="3" font-size="75%">o</tspan></text><line x1="540" y1="255" x2="540" y2="270" class="ln"/><line x1="660" y1="180" x2="660" y2="195" class="ln"/><line x1="646" y1="205" x2="646" y2="245" class="ln"/><polyline points="646,205 660,205 660,195" class="ln"/><polyline points="646,245 660,245 660,255" class="ln"/><line x1="639" y1="209" x2="639" y2="241" class="ln"/><circle cx="635" cy="225" r="3.5" class="gt"/><line x1="631.5" y1="225" x2="610" y2="225" class="ln"/><text x="604" y="229" class="t tb" text-anchor="end" >F</text><text x="669" y="229" class="ta tb" text-anchor="start" >6W<tspan dy="3" font-size="75%">o</tspan></text><line x1="660" y1="255" x2="660" y2="270" class="ln"/><circle cx="420" cy="180" r="3" class="dot"/><circle cx="540" cy="180" r="3" class="dot"/><line x1="120" y1="270" x2="740" y2="270" class="ln"/><circle cx="420" cy="270" r="3" class="dot"/><circle cx="540" cy="270" r="3" class="dot"/><circle cx="660" cy="270" r="3" class="dot"/><line x1="700" y1="270" x2="760" y2="270" class="ln"/><polygon points="760,270 753.7,273.0 753.7,267.0" class="arw"/><text x="768" y="274" class="t tb" text-anchor="start" >y</text><circle cx="120" cy="270" r="3" class="dot"/><line x1="120" y1="270" x2="120" y2="285" class="ln"/><line x1="106" y1="295" x2="106" y2="335" class="ln"/><polyline points="106,295 120,295 120,285" class="ln"/><polyline points="106,335 120,335 120,345" class="ln"/><line x1="99" y1="299" x2="99" y2="331" class="ln"/><line x1="99" y1="315" x2="70" y2="315" class="ln"/><text x="64" y="319" class="t tb" text-anchor="end" >A</text><text x="129" y="319" class="ta tb" text-anchor="start" >3W<tspan dy="3" font-size="75%">o</tspan></text><line x1="120" y1="345" x2="120" y2="360" class="ln"/><line x1="120" y1="360" x2="320" y2="360" class="ln"/><circle cx="190" cy="360" r="3" class="dot"/><line x1="190" y1="360" x2="190" y2="375" class="ln"/><line x1="176" y1="385" x2="176" y2="425" class="ln"/><polyline points="176,385 190,385 190,375" class="ln"/><polyline points="176,425 190,425 190,435" class="ln"/><line x1="169" y1="389" x2="169" y2="421" class="ln"/><line x1="169" y1="405" x2="140" y2="405" class="ln"/><text x="134" y="409" class="t tb" text-anchor="end" >B</text><text x="199" y="409" class="ta tb" text-anchor="start" >3W<tspan dy="3" font-size="75%">o</tspan></text><line x1="320" y1="360" x2="320" y2="375" class="ln"/><line x1="306" y1="385" x2="306" y2="425" class="ln"/><polyline points="306,385 320,385 320,375" class="ln"/><polyline points="306,425 320,425 320,435" class="ln"/><line x1="299" y1="389" x2="299" y2="421" class="ln"/><line x1="299" y1="405" x2="270" y2="405" class="ln"/><text x="264" y="409" class="t tb" text-anchor="end" >C</text><text x="329" y="409" class="ta tb" text-anchor="start" >3W<tspan dy="3" font-size="75%">o</tspan></text><line x1="190" y1="435" x2="190" y2="450" class="ln"/><line x1="320" y1="435" x2="320" y2="450" class="ln"/><line x1="190" y1="450" x2="320" y2="450" class="ln"/><circle cx="255" cy="450" r="3" class="dot"/><line x1="255" y1="450" x2="255" y2="525" class="ln"/><circle cx="480" cy="270" r="3" class="dot"/><line x1="480" y1="270" x2="480" y2="285" class="ln"/><line x1="466" y1="295" x2="466" y2="335" class="ln"/><polyline points="466,295 480,295 480,285" class="ln"/><polyline points="466,335 480,335 480,345" class="ln"/><line x1="459" y1="299" x2="459" y2="331" class="ln"/><line x1="459" y1="315" x2="430" y2="315" class="ln"/><text x="424" y="319" class="t tb" text-anchor="end" >D</text><text x="489" y="319" class="ta tb" text-anchor="start" >3W<tspan dy="3" font-size="75%">o</tspan></text><line x1="480" y1="345" x2="480" y2="360" class="ln"/><line x1="466" y1="370" x2="466" y2="410" class="ln"/><polyline points="466,370 480,370 480,360" class="ln"/><polyline points="466,410 480,410 480,420" class="ln"/><line x1="459" y1="374" x2="459" y2="406" class="ln"/><line x1="459" y1="390" x2="430" y2="390" class="ln"/><text x="424" y="394" class="t tb" text-anchor="end" >E</text><text x="489" y="394" class="ta tb" text-anchor="start" >3W<tspan dy="3" font-size="75%">o</tspan></text><line x1="480" y1="420" x2="480" y2="435" class="ln"/><line x1="466" y1="445" x2="466" y2="485" class="ln"/><polyline points="466,445 480,445 480,435" class="ln"/><polyline points="466,485 480,485 480,495" class="ln"/><line x1="459" y1="449" x2="459" y2="481" class="ln"/><line x1="459" y1="465" x2="430" y2="465" class="ln"/><text x="424" y="469" class="t tb" text-anchor="end" >F</text><text x="489" y="469" class="ta tb" text-anchor="start" >3W<tspan dy="3" font-size="75%">o</tspan></text><line x1="480" y1="495" x2="480" y2="525" class="ln"/><line x1="255" y1="525" x2="480" y2="525" class="ln"/><circle cx="255" cy="525" r="3" class="dot"/><circle cx="480" cy="525" r="3" class="dot"/><line x1="367" y1="525" x2="367" y2="533" class="ln"/><line x1="367" y1="533" x2="367" y2="537" class="ln"/><line x1="358" y1="537" x2="376" y2="537" class="ln"/><line x1="361" y1="541" x2="373" y2="541" class="ln"/><line x1="364" y1="545" x2="370" y2="545" class="ln"/><text x="385" y="552" class="tm" text-anchor="start" >GND</text><text x="560" y="120" class="tm" text-anchor="start" >pull-up (PMOS)</text><text x="700" y="292" class="tm" text-anchor="end" >pull-down (NMOS)</text><text x="560" y="330" class="ta tb" text-anchor="start" >Y = ¬[ A·(B + C) + D·E·F ]</text><text x="560" y="350" class="tm" text-anchor="start" >Dimensionamento a cammino peggiore:</text><text x="560" y="370" class="tm" text-anchor="start" >• PDN: D-E-F in serie (3) → tutti gli NMOS 3W<tspan dy="3" font-size="75%">o</tspan></text><text x="560" y="390" class="tm" text-anchor="start" >• PUN: B-C-D / B-C-E / B-C-F in serie (3)</text><text x="560" y="410" class="tm" text-anchor="start" >  → tutti i PMOS 2·3 = 6W<tspan dy="3" font-size="75%">o</tspan><tspan dy="-3"> (μ</tspan><tspan dy="3" font-size="75%">n</tspan><tspan dy="-3">/μ</tspan><tspan dy="3" font-size="75%">p</tspan><tspan dy="-3"> = 2)</tspan></text><text x="560" y="430" class="tm" text-anchor="start" >• inverter 1×: NMOS W<tspan dy="3" font-size="75%">o</tspan><tspan dy="-3">, PMOS 2W</tspan><tspan dy="3" font-size="75%">o</tspan><tspan dy="-3"> → C</tspan><tspan dy="3" font-size="75%">go</tspan></text></svg></div>
+<p class="chk">La porta è $y=\overline{A\,(B+C)+D\,E\,F}$: il pull-down ha due rami ($A$ in serie a $B\parallel C$, e $D$-$E$-$F$ in serie), il pull-up è il duale. Larghezze già fissate con la regola del cammino peggiore, così ogni ingresso ha $g=3$.</p>
+</div>
+
+<h2>Figura 2 — Il cammino completo</h2>
+<div class="card">
+<div class="scrollx"><svg class="fig wide" viewBox="0 0 990 470" role="img" aria-label="Cammino completo dal registro R1 al registro R2 con porta complessa, diramazioni, filo con ripetitori e skew di clock" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="62" r="15" class="bx"/><text x="24" y="66" class="tm" text-anchor="middle" >CLK</text><line x1="39" y1="62" x2="66" y2="62" class="ln"/><rect x="66" y="40" width="56" height="44" rx="7" class="bx"/><text x="94" y="66" class="t tb" text-anchor="middle" >BUF</text><line x1="122" y1="62" x2="150" y2="62" class="ln"/><circle cx="150" cy="62" r="3" class="dot"/><polyline points="150,62 150,110 60,110 60,226" class="ln"/><line x1="60" y1="226" x2="60" y2="250" class="ln"/><polygon points="60,250 57.0,243.7 63.0,243.7" class="arw"/><text x="70" y="132" class="ta" text-anchor="start" >t<tspan dy="3" font-size="75%">CLK1</tspan><tspan dy="-3"> = 0</tspan></text><line x1="150" y1="62" x2="200" y2="62" class="ln"/><rect x="200" y="40" width="56" height="44" rx="7" class="bx am"/><text x="228" y="66" class="t tb" text-anchor="middle" >BUF</text><polyline points="256,62 266,62 272.6666666666667,56 286.0,68 299.3333333333333,56 312.6666666666667,68 326.0,56 339.33333333333337,68 346.0,62 356,62" class="ln"/><text x="306" y="46" class="tw" text-anchor="middle" >filo di clock</text><polyline points="356,62 922,62 922,226" class="ln"/><line x1="922" y1="226" x2="922" y2="250" class="ln"/><polygon points="922,250 919.0,243.7 925.0,243.7" class="arw"/><text x="640" y="50" class="tw" text-anchor="middle" >t<tspan dy="3" font-size="75%">CLK2</tspan><tspan dy="-3"> = δ = 60 ps  (R2 riceve il clock in ritardo: skew)</tspan></text><rect x="10" y="250" width="100" height="52" rx="7" class="bx"/><text x="60.0" y="272" class="t tb" text-anchor="middle" >R1</text><text x="60.0" y="290" class="tm" text-anchor="middle" >flip-flop m-s</text><rect x="135" y="250" width="62" height="52" rx="7" class="bx"/><text x="166.0" y="272" class="t tb" text-anchor="middle" >Inv</text><text x="166.0" y="290" class="tm" text-anchor="middle" >1×</text><rect x="222" y="250" width="130" height="52" rx="7" class="bx am"/><text x="287.0" y="272" class="t tb" text-anchor="middle" >porta Y</text><text x="287.0" y="290" class="tm" text-anchor="middle" >g = 3 (ingresso D)</text><text x="287.0" y="320" class="ta" text-anchor="middle" >Y = ¬[A(B+C)+DEF]</text><rect x="392" y="250" width="60" height="52" rx="7" class="bx"/><text x="422.0" y="272" class="t tb" text-anchor="middle" >Inv</text><text x="422.0" y="290" class="tm" text-anchor="middle" >16×</text><rect x="786" y="250" width="64" height="52" rx="7" class="bx"/><text x="818.0" y="272" class="t tb" text-anchor="middle" >NOR2</text><text x="818.0" y="290" class="tm" text-anchor="middle" >16×</text><rect x="872" y="250" width="100" height="52" rx="7" class="bx"/><text x="922.0" y="272" class="t tb" text-anchor="middle" >R2</text><text x="922.0" y="290" class="tm" text-anchor="middle" >flip-flop m-s</text><line x1="110" y1="276" x2="135" y2="276" class="ln"/><polygon points="135,276 128.7,279.0 128.7,273.0" class="arw"/><line x1="197" y1="276" x2="222" y2="276" class="ln"/><polygon points="222,276 215.7,279.0 215.7,273.0" class="arw"/><line x1="352" y1="276" x2="372" y2="276" class="ln"/><circle cx="372" cy="276" r="4" class="dot"/><text x="360" y="266" class="t tb" text-anchor="end" >N</text><line x1="372" y1="276" x2="392" y2="276" class="ln"/><polygon points="392,276 385.7,279.0 385.7,273.0" class="arw"/><polyline points="452,276 462,276 465.1666666666667,270 471.5,282 477.8333333333333,270 484.1666666666667,282 490.5,270 496.8333333333333,282 500.0,276 510,276" class="ln acc thick"/><rect x="510" y="254" width="34" height="44" rx="7" class="bx gr"/><text x="527" y="281" class="t tb" text-anchor="middle" >?×</text><rect x="602" y="254" width="34" height="44" rx="7" class="bx gr"/><text x="619" y="281" class="t tb" text-anchor="middle" >?×</text><rect x="694" y="254" width="34" height="44" rx="7" class="bx gr"/><text x="711" y="281" class="t tb" text-anchor="middle" >?×</text><polyline points="544,276 554,276 557.1666666666666,270 563.5,282 569.8333333333334,270 576.1666666666666,282 582.5,270 588.8333333333334,282 592.0,276 602,276" class="ln acc thick"/><polyline points="636,276 646,276 649.1666666666666,270 655.5,282 661.8333333333334,270 668.1666666666666,282 674.5,270 680.8333333333334,282 684.0,276 694,276" class="ln acc thick"/><polyline points="728,276 738,276 741.1666666666666,270 747.5,282 753.8333333333334,270 760.1666666666666,282 766.5,270 772.8333333333334,282 776.0,276 786,276" class="ln acc thick"/><line x1="850" y1="276" x2="872" y2="276" class="ln"/><polygon points="872,276 865.7,279.0 865.7,273.0" class="arw"/><text x="619" y="232" class="ta tb" text-anchor="middle" >filo L = 800 µm   (r = 2 Ω/µm,  c = 0.2 fF/µm)</text><text x="619" y="318" class="tw" text-anchor="middle" >ripetitori uguali al driver: quanti e di che taglia? (K = ?)</text><polyline points="372,276 372,150" class="ln"/><line x1="372" y1="150" x2="400" y2="150" class="ln"/><polygon points="400,150 393.7,153.0 393.7,147.0" class="arw"/><rect x="400" y="124" width="90" height="52" rx="7" class="bx"/><text x="445" y="146" class="t tb" text-anchor="middle" >NAND2</text><text x="445" y="164" class="tm" text-anchor="middle" >4×</text><line x1="490" y1="150" x2="540" y2="150" class="ln"/><polygon points="540,150 533.7,153.0 533.7,147.0" class="arw"/><rect x="540" y="124" width="130" height="52" rx="7" class="bx gr"/><text x="605" y="146" class="t tb" text-anchor="middle" >carico</text><text x="605" y="164" class="tm" text-anchor="middle" >C_β = 24·C<tspan dy="3" font-size="75%">go</tspan></text><line x1="372" y1="276" x2="372" y2="345" class="ln"/><circle cx="372" cy="345" r="3" class="dot"/><polyline points="372,345 382,345 387.8333333333333,339 399.5,351 411.1666666666667,339 422.8333333333333,351 434.5,339 446.16666666666663,351 452.0,345 462,345" class="ln"/><text x="417" y="330" class="ta" text-anchor="middle" >R_γ = 400 Ω</text><line x1="462" y1="345" x2="462" y2="372" class="ln"/><line x1="452" y1="372" x2="472" y2="372" class="ln"/><line x1="452" y1="378" x2="472" y2="378" class="ln"/><line x1="462" y1="378" x2="462" y2="408" class="ln"/><line x1="462" y1="408" x2="462" y2="412" class="ln"/><line x1="453" y1="412" x2="471" y2="412" class="ln"/><line x1="456" y1="416" x2="468" y2="416" class="ln"/><line x1="459" y1="420" x2="465" y2="420" class="ln"/><text x="478" y="394" class="ta" text-anchor="start" >C_γ = 30 fF</text><text x="10" y="320" class="ta" text-anchor="start" >t<tspan dy="3" font-size="75%">cq</tspan><tspan dy="-3"> = 45 ps</tspan></text><text x="10" y="338" class="ta" text-anchor="start" >t<tspan dy="3" font-size="75%">su</tspan><tspan dy="-3"> = 30 ps</tspan></text><text x="10" y="356" class="ta" text-anchor="start" >t<tspan dy="3" font-size="75%">h</tspan><tspan dy="-3"> = 20 ps</tspan></text><text x="872" y="320" class="ta" text-anchor="start" >t<tspan dy="3" font-size="75%">su</tspan><tspan dy="-3"> = 30 ps</tspan></text><text x="872" y="338" class="ta" text-anchor="start" >t<tspan dy="3" font-size="75%">h</tspan><tspan dy="-3"> = 20 ps</tspan></text><line x1="135" y1="432" x2="850" y2="432" class="ln dash mut"/><line x1="135" y1="426" x2="135" y2="438" class="ln dash mut"/><line x1="850" y1="426" x2="850" y2="438" class="ln dash mut"/><text x="492" y="454" class="tm" text-anchor="middle" >logica combinatoria da R1.Q a R2.D: T<tspan dy="3" font-size="75%">clk,min</tspan><tspan dy="-3"> = ?    verifica di hold = ?</tspan></text></svg></div>
+<p class="chk">Il segnale parte da $R_1$, attraversa un inverter minimo e la porta $Y$ (ingresso $D$), arriva al nodo $N$ dove si <b>dirama</b> in tre: il ramo critico (inverter 16×, filo da 800 µm con ripetitori da dimensionare, NOR2, $R_2$), il ramo $\beta$ (NAND2 che pilota un carico) e il ramo $\gamma$ (resistenza e capacità a terra). Il clock di $R_2$ arriva con uno skew $\delta$.</p>
+</div>
+
+<h2>Dati</h2>
+<div class="card">
+<table>
+<tr><th>Grandezza</th><th>Valore</th></tr>
+<tr><td>Inverter 1×</td><td>NMOS $W_o$, PMOS $2W_o$; $C_{go}=0.3\ \text{fF}$, $R_o=10\ \text{k}\Omega$, $t_{p0}=0.69\,R_oC_{go}=2.07\ \text{ps}$</td></tr>
+<tr><td>Filo di segnale</td><td>$r=2\ \Omega/\mu\text{m}$, $c=0.2\ \text{fF}/\mu\text{m}$, $L=800\ \mu\text{m}$ dall'inverter 16× al NOR2</td></tr>
+<tr><td>Carico del ramo $\beta$</td><td>$C_\beta=24\,C_{go}$ dietro il NAND2 4×</td></tr>
+<tr><td>Ramo $\gamma$</td><td>$R_\gamma=400\ \Omega$ in serie a $C_\gamma=30\ \text{fF}$ verso massa</td></tr>
+<tr><td>Registri $R_1$ e $R_2$</td><td>$t_{cq}=45\ \text{ps}$, $t_{su}=30\ \text{ps}$, $t_h=20\ \text{ps}$</td></tr>
+<tr><td>Skew di clock</td><td>$\delta=t_{CLK2}-t_{CLK1}=60\ \text{ps}$</td></tr>
+<tr><td>Ricevitore</td><td>NOR2 16×; $C_{in}$ da ricavare con il suo $g$</td></tr>
+</table>
+</div>
+
+<h2>Domande</h2>
+<div class="card">
+<ol class="q">
+<li><b>Porta $Y$.</b> Verifica che il pull-up sia il duale del pull-down. Ricava $C_{in}$, $g$ e il parassita $p$ di ogni ingresso. Trova la combinazione degli ingressi che dà il ritardo peggiore in salita e quella in discesa.</li>
+<li><b>Sizing.</b> Scrivi $G$, $B$ (branching al nodo $N$: quanto carico vede il ramo critico rispetto al totale), $H$, $F=GBH$, il numero di stadi $n$ e lo sforzo ottimo $f$. Ricava le taglie dell'inverter finale e dell'inverter 16× verificando che siano coerenti.</li>
+<li><b>Ritardo logico.</b> Calcola il ritardo da $R_1.Q$ fino all'uscita dell'inverter 16× con $t_p=t_{p0}\sum f_i$. Confronta con il caso di tutte le porte minime.</li>
+<li><b>Elmore sul nodo $N$.</b> Il ramo $\gamma$ è una rete RC ad albero attaccata a $N$: scrivi $\tau_N$ con la regola della resistenza in comune e dì se $R_\gamma$ si può trascurare con il criterio del 20 %.</li>
+<li><b>Filo e ripetitori.</b> Con il driver 16× e il ricevitore NOR2 16×, calcola $R_T$, $C_T$, $\tau(K)$, $K^*$ e il numero intero di tratti. Quanti ripetitori servono? Verifica con $a>K(K+1)$.</li>
+<li><b>Setup.</b> Con lo skew $\delta$ e il ritardo del cammino trovato, scrivi la disuguaglianza di setup e ricava $T_{clk,min}$. Lo skew aiuta o peggiora?</li>
+<li><b>Hold.</b> Stima il ritardo minimo da $R_1$ a $R_2$ (porta $Y$ con l'ingresso più veloce, filo con i ripetitori trovati) e verifica $t_{cq}+t_{min}>t_h+\delta$ e, se fallisce, quanto ritardo minimo va aggiunto.</li>
+<li><b>Teoria.</b> Spiega perché con lo scaling il ritardo del filo globale sale mentre quello delle porte scende, e quale parte di questo circuito risente di più.</li>
+</ol>
+<p class="chk">Se vuoi la soluzione completa, passo per passo e con i numeri, chiedila: la preparo in md e HTML come per gli altri pseudoesercizi.</p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
+        throwOnError: false
+      });
+    }
+  });
+</script>
+</body>
+</html>
