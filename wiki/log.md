@@ -300,3 +300,9 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 
 ## [2026-11-12] output | Circuito mostro dell'intercorso (HTML con 2 figure, senza soluzione)
 - `output/circuito-mostro-intercorso.html`: porta Y = ¬[A(B+C)+DEF] a transistor (NMOS 3W_o, PMOS 6W_o) e cammino completo R1 → inv → Y → diramazione (NAND2, ramo RC) → inv 16× → filo 800 µm con ripetitori incogniti → NOR2 → R2 con skew; generato da `output/grafici/genera_circuito_mostro.py`.
+
+## [2026-11-12] esame | Serie 5 degli pseudoesercizi, un po' più difficile (md e HTML) | nessuna nuova fonte
+- nuova pagina [[pseudoesercizi-prima-prova-5]]: cinque esercizi A–E, uno per tipologia di [[prima-prova-intercorso]], più una domanda di teoria; stessa lunghezza delle serie 1–3 ma ogni esercizio con una trappola. Gli Es. 2 e 3 riusano le porte dell'Es. 1
+- novità: AOI221 e OAI221 duali con $g$ diversi (8/3, 7/3 contro 7/3, 5/3), $y_3$ espansa ($g=20/3$, 16 MOS) contro fattorizzata ($g=2$, 8 MOS); cammino con minimo di $y_2$ a 3.21× e forma espansa che costa +19.3 ps sullo stadio precedente; albero di Elmore con due giunti (errori 13.5/15.9/16.8 %, trappola del criterio del 20 % con la taglia del driver); ottimo con NAND2 bloccata e filo (F=1296, f=6, 49.7 ps); ripetitori su 450 µm ($K=5$, 155.7 → 107.0 ps, soglie 126/219/310/400 µm, metallo a resistenza dimezzata ×√2)
+- teoria (Es. 6): sottosoglia, $S$ e $I_{D0}/I_{OFF}$, perché il FinFET riduce $S$ (🧩 con $n=1+C_d/C_{ox}$ da fonte esterna), high-$k$ nel gate contro low-$k$ fra i fili, dipendenza dalla temperatura
+- HTML con 15 figure: `output/pseudoesercizi-prima-prova-5.html`, generato da `output/grafici/genera_pseudoesercizi_prima_prova_5.py`; numeri ricalcolati con uno script; figure controllate con un controllo geometrico (il browser non disegnava la pagina)

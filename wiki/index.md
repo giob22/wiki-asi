@@ -40,6 +40,7 @@
 - [[pseudoesercizio-mix-15-minuti]] — un solo pseudoesercizio da 15 minuti, facile, che mescola le tipologie A–E: porta $y=\overline{A+BC}$ con logical effort, cammino con dimensionamento ottimo, filo con Elmore e $\tau_{eq}$, ripetitori; per riprendere le formule
 
 - [[pseudoesercizi-prima-prova-4]] — quarta serie nel formato dell'intercorso (cinque esercizi A–E con molte domande inverse: porte con larghezze diverse nella stessa rete e dai $g$ alla funzione, cammino con taglia ottima di uno stadio, Elmore con inverse su $L_2$ e sulla taglia del driver, dimensionamento ottimo con celle bloccate/ramo extra/filo, ripetitori con soglie e criterio indipendente dalla taglia) più tre blocchi di teoria: porte ed effort, interconnessioni e ripetitori, latch/registri e timing
+- [[pseudoesercizi-prima-prova-5]] — quinta serie, un po' più difficile e della stessa lunghezza: due porte duali a 5 ingressi e forma espansa contro fattorizzata, cammino con la porta finale espansa che fa pagare lo stadio prima, albero di Elmore a due giunti con trappola del criterio del 20 %, ottimo con NAND2 bloccata e filo, ripetitori con soglie e metallo a resistenza dimezzata; una domanda di teoria su leakage, FinFET, high-$k$ e low-$k$
 
 - [[esercizi-brevi-tutti-gli-argomenti]] — sedici esercizi brevi (3–6 minuti) su tutte le lezioni, con molte domande inverse: costi e resa, channel routing, α-power e sottosoglia, FO4 e logical effort, cammini, ripetitori, crosstalk e scaling, latch e flip-flop, `=`/`<=`, FSM Moore/Mealy, setup/hold/skew/jitter, skew del clock; più dodici affermazioni vero/falso
 
@@ -52,6 +53,7 @@
 - `output/pseudoesercizio-mix-15-minuti.html` — lo pseudoesercizio mix da 15 minuti in HTML con 7 figure; generato da `output/grafici/genera_pseudoesercizio_mix_15_minuti.py` a partire dal .md.
 - `output/circuito-mostro-intercorso.html` — il circuito «mostro» da prima prova: porta complessa a 6 ingressi a transistor e cammino R1 → logica → filo con ripetitori → R2 con diramazioni, ramo RC e skew, 2 figure e 8 domande senza soluzione; generato da `output/grafici/genera_circuito_mostro.py`.
 - `output/pseudoesercizi-prima-prova-4.html` — la serie 4 (cinque esercizi e tre blocchi di teoria) in HTML con 16 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_4.py` a partire dal .md.
+- `output/pseudoesercizi-prima-prova-5.html` — la serie 5 (cinque esercizi e una domanda di teoria) in HTML con 15 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_5.py` a partire dal .md.
 - `output/esercizi-brevi-tutti-gli-argomenti.html` — i sedici esercizi brevi in HTML con 22 figure (grafici di costo e resa, canale di routing, α-power, sottosoglia, cammino, τ(K), crosstalk, forme d'onda latch/flip-flop, grafi FSM, bilancio del periodo, albero di clock); generato da `output/grafici/genera_esercizi_brevi_tutti_gli_argomenti.py` a partire dal .md.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
@@ -65,3 +67,4 @@ _Aggiornato: 2026-11-09 — aggiunta la serie 3 degli pseudoesercizi con la doma
 _Aggiornato: 2026-11-09 — aggiunta la versione HTML della serie 3_
 _Aggiornato: 2026-11-11 — aggiunto lo pseudoesercizio mix da 15 minuti (md e HTML)_
 _Aggiornato: 2026-11-12 — aggiunto il circuito mostro dell'intercorso (HTML con 2 figure)_
+_Aggiornato: 2026-11-12 — aggiunta la serie 5 degli pseudoesercizi (md e HTML)_
