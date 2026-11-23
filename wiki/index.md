@@ -54,6 +54,7 @@
 - `output/circuito-mostro-intercorso.html` — il circuito «mostro» da prima prova: porta complessa a 6 ingressi a transistor e cammino R1 → logica → filo con ripetitori → R2 con diramazioni, ramo RC e skew, 2 figure e 8 domande senza soluzione; generato da `output/grafici/genera_circuito_mostro.py`.
 - `output/pseudoesercizi-prima-prova-4.html` — la serie 4 (cinque esercizi e tre blocchi di teoria) in HTML con 16 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_4.py` a partire dal .md.
 - `output/pseudoesercizi-prima-prova-5.html` — la serie 5 (cinque esercizi e una domanda di teoria) in HTML con 15 figure; generato da `output/grafici/genera_pseudoesercizi_prima_prova_5.py` a partire dal .md.
+- `output/cerca-nel-corso.html` — barra di ricerca su tutto il corso: si scrive un argomento (es. assegnazione, ripple carry, setup hold) e compaiono le sezioni di tutte le lezioni con lezione, titolo, estratto evidenziato e, al clic, il testo completo con formule, immagini e link alla pagina del PDF; tollera refusi e conosce qualche sinonimo inglese/italiano; generato da `output/grafici/genera_cerca_nel_corso.py` a partire da `wiki/lezioni/` (da rigenerare dopo ogni nuovo ingest).
 - `output/esercizi-brevi-tutti-gli-argomenti.html` — i sedici esercizi brevi in HTML con 22 figure (grafici di costo e resa, canale di routing, α-power, sottosoglia, cammino, τ(K), crosstalk, forme d'onda latch/flip-flop, grafi FSM, bilancio del periodo, albero di clock); generato da `output/grafici/genera_esercizi_brevi_tutti_gli_argomenti.py` a partire dal .md.
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
@@ -68,3 +69,4 @@ _Aggiornato: 2026-11-09 — aggiunta la versione HTML della serie 3_
 _Aggiornato: 2026-11-11 — aggiunto lo pseudoesercizio mix da 15 minuti (md e HTML)_
 _Aggiornato: 2026-11-12 — aggiunto il circuito mostro dell'intercorso (HTML con 2 figure)_
 _Aggiornato: 2026-11-12 — aggiunta la serie 5 degli pseudoesercizi (md e HTML)_
+_Aggiornato: 2026-11-23 — aggiunta la pagina di ricerca sul corso_
