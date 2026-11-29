@@ -22,6 +22,7 @@
 | [[lez007-verilog-05]] | Lez007_Verilog05.pdf | macchine a stati finiti: Moore e Mealy, F e G, codifica degli stati, FSM in Verilog a 3 e 2 blocchi, tolleranza ai guasti |
 | [[lez009-clock]] | Lez009-clock.pdf | clock skew (sistematico, casuale, drift), albero ad hoc, skew dei fili, griglia, albero ad H, albero binario e dorsale, distribuzioni ibride |
 | [[lez010-timing]] | Lez010-timing.pdf | setup, hold e clock-to-q, vincoli di temporizzazione, pipelining, skew e jitter e il loro effetto sui vincoli |
+| [[lez011-adder]] | Lez011-adder.pdf | addizionatori: carry select (e migliorato), generazione e propagazione, carry skip (e migliorato), false path, parallel prefix (Sklansky, Kogge-Stone), confronto, multi-operando e carry-save |
 
 ## Esame
 
@@ -70,3 +71,4 @@ _Aggiornato: 2026-11-11 — aggiunto lo pseudoesercizio mix da 15 minuti (md e H
 _Aggiornato: 2026-11-12 — aggiunto il circuito mostro dell'intercorso (HTML con 2 figure)_
 _Aggiornato: 2026-11-12 — aggiunta la serie 5 degli pseudoesercizi (md e HTML)_
 _Aggiornato: 2026-11-23 — aggiunta la pagina di ricerca sul corso_
+_Aggiornato: 2026-11-29 — aggiunta Lez011-adder_

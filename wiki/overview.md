@@ -23,6 +23,7 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 8. **Le macchine a stati finiti** — [[lez007-verilog-05|Lezione 11]]. Moore e Mealy, registro di stato e funzioni F e G, codifica degli stati, descrizione in Verilog con due o tre blocchi procedurali.
 
 9. **Il clock e i tempi** — [[lez009-clock|Lezione 13]] e [[lez010-timing|Lezione 14]]. Il clock non arriva a tutti i registri nello stesso istante (skew) e il suo periodo fluttua (jitter). Lo skew si riduce con la struttura della distribuzione: albero ad hoc, griglia, albero ad H, dorsale. Il periodo minimo è $T > t_q + t_{c,max} + t_s + \Delta + 2T_J$, l'hold è $t_q + t_{c,min} > t_h + 2T_J + \Delta$, e il pipelining accorcia il periodo spezzando il cammino critico.
+10. **Gli addizionatori** — [[lez011-adder|Lezione 15]]. Il carry ripple ha ritardo proporzionale a $N$. Il carry select (due adder per blocco e un mux) e il carry skip (il riporto salta i blocchi che propagano) lo portano a $\sqrt N$, con blocchi di dimensioni diverse per sfruttare il ritardo dei mux. Il carry lookahead nella forma parallel prefix (Sklansky, Kogge-Stone) lo porta a $\log_2 N$ grazie all'associatività dell'operatore su $(g,p)$. Per più operandi si usa il carry-save con un addizionatore finale.
 
 ## Da completare
 
@@ -32,3 +33,4 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-03 — aggiunto il punto su clock e timing_
+_Aggiornato: 2026-11-29 — aggiunto il punto sugli addizionatori_
