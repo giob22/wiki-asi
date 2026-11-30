@@ -317,3 +317,6 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - il PDF contiene slide e pagine di appunti a mano (pp. 2-6 e 17, più annotazioni): il rapporto $i\,T_{MUX}/T_{FA}$ degli appunti è spiegato nel §3 con la regola $\lfloor i\,t_m/t_afloor$; la tabella di p.28 è commentata riga per riga
 - 31 immagini in `raw/assets/lez011-adder-p*`; derivazioni espanse (🧩) per $p^*$, $m^*$, $t^*$ del carry select e del carry skip e per gli esempi numerici
 - ❓ aperti: notazione dell'operatore $\Diamond$ a p.53 (apici scambiati rispetto a p.54), $m$/$n$ negli appunti, annotazione «se G è zero» a p.3; i moltiplicatori elencati a p.7 non sono in questo PDF
+
+## [2026-11-30] ingest | Lez011-adder.pdf, riscrittura del §7 | pagine coperte: 34-43
+- [[lez011-adder]] §7 (carry skip migliorato) rifatto: prima le regole per calcolare l'istante di ogni segnale (bit di somma e riporto uscente), poi la tabella della slide di p.34 spiegata (righe = istanti, colonne = blocchi 4, 3, 2), poi la formula $T=m_1t_a+(P-1)t_m+m_Pt_a$ da cui i blocchi centrali risultano assenti, le due condizioni A e B per allargare un blocco, la tabella delle sei modifiche con le colonne spiegate, la distribuzione triangolare $m_k=\min(m_1+(k-1)\tau,\ m_P+(P-k)\tau)$ con un esempio (4,5,6,6,5,4 = 30 bit a T=13)

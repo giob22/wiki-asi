@@ -328,11 +328,44 @@ Il cammino verde in figura è un false path: il cammino prevede, **per ogni bloc
 
 ## 7. Carry skip migliorato, blocchi di dimensioni diverse (pp. 34–43 e appunti pp. 4 e 43)
 
-### I ritardi interni di partenza (pp. 34–35, slide 28–29)
+**L'obiettivo.** Con blocchi tutti uguali, l'adder carry skip ha un ritardo fissato dalle dimensioni dei blocchi. Si vuole **far entrare più bit nello stesso ritardo** (oppure, a parità di bit, usare meno blocchi e quindi meno multiplexer). Per decidere **quali blocchi si possono allargare senza peggiorare il ritardo** bisogna sapere **a quale istante è pronto ogni segnale**. Questo è lo scopo delle tabelle di pp. 34–42. Qui prima si spiega **come si calcolano gli istanti**, poi si leggono le tabelle, poi si ricava la regola.
 
-Esempio con $t_m = t_a = 1$ e quattro blocchi da 4 bit. Ritardi dei riporti: $C_4=5$, $C_8=6$, $C_{12}=7$. Il ritardo della somma $S_k$ è il tempo di arrivo del riporto entrante nel blocco più la posizione del bit nel blocco:
+### 7.1 Come si calcola l'istante in cui è pronto ogni segnale (pp. 34–35, slide 28–29)
 
-| Ritardo | | | |
+**L'esempio di partenza.** $N=16$ bit in **quattro blocchi da 4 bit**, con $t_m = t_a = 1$ (l'unità di tempo è il ritardo di un full-adder). Ogni blocco è un adder ripple più un mux. Il tempo si misura da $t=0$, quando sono presenti gli ingressi e $C_{in}$. Il segnale di block propagate $BP$ di ogni blocco si considera già pronto (le slide non contano il tempo per calcolarlo).
+
+![[lez011-adder-p34-carry-skip-tabella-ritardi.png]]
+*p.34: in cerchio, gli istanti a cui sono pronti i riporti ($C_4=5$, $C_8=6$, $C_{12}=7$) e i bit di somma più lenti di ogni blocco ($S_7=9$, $S_{11}=10$, $S_{15}=11$); sotto, la tabella dei ritardi.*
+
+> 🧩 Le due regole che servono (le ricavo dai casi di pp. 24–28 e dalle slide 28–29):
+> 1. **Bit di somma.** In un blocco il riporto entrante attraversa i full-adder uno dopo l'altro. Il bit in posizione $j$ del blocco ($j=1$ è il primo bit) è pronto a
+> $$t(S) = (\text{istante in cui arriva il riporto entrante nel blocco}) + j\cdot t_a$$
+> 2. **Riporto uscente da un blocco** (quello che esce dal mux). Nel caso peggiore è il maggiore fra due percorsi: se $P=1$ il riporto entrante **salta** il blocco ($\text{riporto entrante} + t_m$); se $P=0$ il riporto si genera **dentro** il blocco, nel caso peggiore nel primo bit, e attraversa tutti gli $m$ full-adder partendo dall'istante 0 ($m\,t_a + t_m$). Quindi
+> $$C_{out} = \max\big(\text{riporto entrante},\ m\,t_a\big) + t_m$$
+
+**Applicazione, blocco per blocco:**
+- **Blocco 1** (riporto entrante $C_{in}$, a $t=0$). Le somme $S_0..S_3$ sono pronte a $1,2,3,4$. Il riporto del ripple è pronto a 4, il mux aggiunge 1: $C_4=\max(0,4)+1=5$.
+- **Blocco 2** (riporto entrante $C_4$, a 5). $S_4..S_7$ a $6,7,8,9$. Riporto uscente: $C_8=\max(5,4)+1=6$.
+- **Blocco 3** (riporto entrante $C_8$, a 6). $S_8..S_{11}$ a $7,8,9,10$. $C_{12}=\max(6,4)+1=7$.
+- **Blocco 4** (riporto entrante $C_{12}$, a 7). $S_{12}..S_{15}$ a $8,9,10,11$.
+
+La stessa informazione, **una riga per blocco**:
+
+| Blocco | Bit di somma | Riporto entrante pronto a | Istanti dei 4 bit di somma | Riporto uscente (dopo il mux) |
+|---|---|---|---|---|
+| 1 | $S_0\dots S_3$ | 0 ($C_{in}$) | 1, 2, 3, 4 | $C_4=5$ |
+| 2 | $S_4\dots S_7$ | 5 | 6, 7, 8, 9 | $C_8=6$ |
+| 3 | $S_8\dots S_{11}$ | 6 | 7, 8, 9, 10 | $C_{12}=7$ |
+| 4 | $S_{12}\dots S_{15}$ | 7 | 8, 9, 10, 11 | — |
+
+Il **ritardo massimo è 11**, per $S_{15}$ (la slide: «il ritardo max è 11 per il bit $S_{15}$; $S_{11}$ ha ritardo 10 ed $S_7$ ha ritardo 9»).
+
+**La tabella della slide (p.34) è la stessa informazione, ordinata per tempo.** Come si legge:
+- **ogni riga** è un **istante** («Ritardo 11», «Ritardo 10», … fino a «Ritardo 7»; sotto ci sono i puntini perché i bit pronti prima di 7 non servono alla discussione) e le celle della riga dicono **quali bit di somma sono pronti proprio a quell'istante**;
+- **le tre colonne** sono i **blocchi 4, 3 e 2, da sinistra a destra** (cioè in ordine inverso: la prima colonna contiene i bit più alti $S_{12}..S_{15}$, la seconda $S_8..S_{11}$, la terza $S_4..S_7$); il blocco 1 non compare perché i suoi bit sono pronti a 4 o prima;
+- una cella vuota vuol dire che quel blocco non ha un bit pronto in quell'istante.
+
+| Istante | Blocco 4 | Blocco 3 | Blocco 2 |
 |---|---|---|---|
 | 11 | $S_{15}$ | | |
 | 10 | $S_{14}$ | $S_{11}$ | |
@@ -340,37 +373,74 @@ Esempio con $t_m = t_a = 1$ e quattro blocchi da 4 bit. Ritardi dei riporti: $C_
 | 8 | $S_{12}$ | $S_9$ | $S_6$ |
 | 7 | | $S_8$ | $S_5$ |
 
-![[lez011-adder-p34-carry-skip-tabella-ritardi.png]]
-*p.34: i ritardi di tutte le uscite di somma.*
+Perché serve: la riga più bassa occupata da un blocco è il suo **primo** bit di somma e la riga più alta occupata è il suo **ultimo**. Ad esempio il blocco 2 va da 7 ($S_5$; $S_4$ è a 6, sotto la tabella) a 9 ($S_7$); il blocco 4 da 8 a 11. La distanza fra l'ultimo bit di un blocco e l'istante massimo (11) è il **margine** del blocco, cioè quanto tempo ha prima di diventare critico: blocco 2, $11-9=2$; blocco 3, $11-10=1$; blocco 4, $11-11=0$.
 
-Il ritardo massimo è **11 per $S_{15}$** ($S_{11}$ ha ritardo 10 ed $S_7$ ha ritardo 9). Anche qui è possibile ridurre il ritardo **eliminando il vincolo che tutti i blocchi siano della stessa dimensione**. Le slide 30–36 (pp. 36–42) esaminano le variazioni una alla volta.
+### 7.2 Da che cosa dipende il ritardo massimo
 
-### Le variazioni (pp. 36–42, slide 30–36)
+Il cammino critico è: ripple nel **primo** blocco, poi **un mux per ogni blocco** (i $P-1$ mux in cui il riporto salta), poi ripple nell'**ultimo** blocco:
 
-| Modifica | Effetto | Conclusione |
-|---|---|---|
-| **primo** blocco più grande (p.36) | aumentano i ritardi di **tutte** le uscite a partire da $S_5$, quindi anche il cammino critico | non conviene |
-| **ultimo** blocco più grande (p.37) | aumenta il ritardo di $S_{15}$, quindi il cammino critico | non conviene |
-| **secondo** blocco $+1$ bit (p.38) | la nuova uscita è pronta al tempo 10 (meno del massimo); il riporto $C_8$ **non aumenta**, quindi non cambiano i ritardi degli altri due blocchi | **conviene**: più bit senza peggiorare il ritardo |
-| **secondo** blocco $+2$ bit (p.39) | le nuove uscite sono pronte ai tempi 10 e 11, ma il riporto $C_8$ **aumenta**, quindi cresce il cammino critico | non conviene |
-| **terzo** blocco $+1$ bit (p.40) | la nuova uscita è pronta al tempo 11 (pari al massimo); il riporto $C_{12}$ non aumenta, quindi non cambiano i ritardi degli altri blocchi | **conviene** |
-| **terzo** blocco $+2$ bit (p.41) | le nuove uscite sono pronte ai tempi 11 e 12: si **incrementa** il cammino critico; $C_{12}$ non aumenta | non conviene |
+> 🧮 $$T = m_1\,t_a + (P-1)\,t_m + m_P\,t_a$$
+
+con $m_1$ e $m_P$ i bit del primo e dell'ultimo blocco. Nell'esempio: $4 + 3 + 4 = 11$. Per blocchi uguali è la formula $2M\,t_a+(P-1)\,t_m$ di p.29. ✍️ Sulla slide di p.43 l'autore scrive lo stesso, nel caso peggiore: «$P_0=0,\ P_1=P_2=\dots=1$ ⇒ $t = m\,T_A + (p-1)\,T_M + m\,T_A$» (ritardo della somma).
+
+**Osservazione chiave:** nella formula **non compaiono i blocchi centrali**. Finché un blocco centrale non diventa lui stesso critico, si può **allargare senza aumentare $T$**. Allargare i blocchi centrali permette di usare **meno blocchi** per lo stesso $N$, cioè un $P$ più piccolo e un termine $(P-1)\,t_m$ più piccolo, **tenendo piccoli il primo e l'ultimo**.
+
+### 7.3 Quanto può crescere un blocco centrale: due condizioni
+
+> 🧩 Derivazione mia (spiega le tabelle delle slide). Sia $t_{in}$ l'istante in cui arriva il riporto entrante nel blocco $k$ e $m_k$ i suoi bit.
+
+- **Condizione A: il riporto generato dentro il blocco non deve arrivare dopo quello che salta.** Il riporto interno è pronto a $m_k\,t_a$ (parte da 0). Il riporto che salta è pronto a $t_{in}$. Se $m_k\,t_a > t_{in}$ il riporto uscente diventa $m_k t_a + t_m$, **più tardi di prima**, e fa slittare **tutti** i blocchi dopo. Quindi: $\;m_k\,t_a \le t_{in}$.
+- **Condizione B: l'ultima somma del blocco non deve superare il ritardo massimo.** L'ultimo bit di somma è pronto a $t_{in} + m_k\,t_a$. Quindi: $\;t_{in} + m_k\,t_a \le T$.
+
+**Verifica sull'esempio** ($T=11$):
+
+| Blocco | $t_{in}$ | Condizione A: $m_k \le t_{in}/t_a$ | Condizione B: $m_k \le T - t_{in}$ | Massimo $m_k$ | Oggi ha |
+|---|---|---|---|---|---|
+| 2 | 5 | $m_2\le 5$ | $m_2\le 11-5=6$ | **5** | 4 |
+| 3 | 6 | $m_3\le 6$ | $m_3\le 11-6=5$ | **5** | 4 |
+| 4 (ultimo) | 7 | $m_4\le 7$ | $m_4\le 11-7=4$ | **4** | 4 |
+
+Quindi il secondo e il terzo blocco possono avere **1 bit in più**, l'ultimo no. Il **primo** blocco non ha un riporto entrante che arrivi in ritardo ($t_{in}=0$, nessun margine) e **tutto ciò che segue dipende da lui**: allargarlo ritarda tutto.
+
+**Perché la dimensione sale e poi scende.** Ogni mux aggiunge $t_m$ all'istante di arrivo del riporto: $t_{in}$ **cresce** di $t_m$ da un blocco al successivo. La condizione A concede **più** bit ai blocchi più lontani (il riporto interno ha più tempo prima di essere «raggiunto» da quello che salta). La condizione B concede **meno** bit ai blocchi più lontani (resta meno tempo fino a $T$). Il limite vero è il più stretto dei due: prima vince A e i blocchi crescono, poi vince B e decrescono.
+
+### 7.4 Le sei modifiche delle slide (pp. 36–42, slide 30–36)
+
+Le slide partono dalla struttura $4,4,4,4$ e modificano **un solo blocco per volta**; ogni slide riporta la tabella dei ritardi e dice se la modifica conviene. La tabella seguente mette insieme, con le formule del §7.1, gli stessi risultati. **Le colonne sono:** la modifica; $t_{in}$ = istante in cui arriva il riporto entrante nel blocco modificato; «ultimo bit» = $t_{in} + m$ = istante dell'ultimo bit di somma del blocco modificato; «riporto uscente» = $\max(t_{in},m)+1$, da confrontare con il valore originale; ritardo massimo risultante, da confrontare con 11.
+
+| Modifica (slide) | $t_{in}$ | Ultimo bit del blocco | Riporto uscente (prima → dopo) | Ritardo massimo | Conviene? |
+|---|---|---|---|---|---|
+| **primo** blocco da 5 bit (p.36) | 0 | 5 | $C$: $5\to 6$, e quindi $+1$ a tutto ciò che segue | 12 (le uscite dei blocchi 2–4 slittano di 1: «tutte le uscite a partire da $S_5$») | no |
+| **ultimo** blocco da 5 bit (p.37) | 7 | $7+5=12$ | — (è l'ultimo) | 12, perché $S_{15}$ (la nuova uscita più lenta) slitta | no |
+| **secondo** blocco da 5 bit (p.38) | 5 | $5+5=10$ | $C_8$: $\max(5,5)+1=6\to 6$ (invariato) | 11 | **sì** |
+| **secondo** blocco da 6 bit (p.39) | 5 | $5+6=11$ | $C_8$: $\max(5,6)+1=7$ ($6\to7$) | 12: $C_8$ slitta e con lui $C_{12}$ ($8$) ed $S_{15}$ | no |
+| **terzo** blocco da 5 bit (p.40) | 6 | $6+5=11$ | $C_{12}$: $\max(6,5)+1=7\to7$ (invariato) | 11 | **sì** |
+| **terzo** blocco da 6 bit (p.41) | 6 | $6+6=12$ | $C_{12}$: $\max(6,6)+1=7$ (invariato) | 12, per l'ultimo bit del terzo blocco | no |
+
+I **tempi delle nuove uscite** che le slide citano coincidono: la prima modifica che conviene (p.38) aggiunge un'uscita pronta a 10; la seconda (p.39) due uscite pronte a 10 e 11; la terza (p.40) una a 11; la quarta (p.41) due a 11 e 12.
+
+**Come si leggono le righe delle due modifiche «no» sul secondo e sul terzo blocco.** Sul secondo blocco il guaio è il **riporto** (condizione A: 6 bit > $t_{in}=5$), anche se l'ultimo bit andrebbe bene (11). Sul terzo blocco è l'**ultimo bit** (condizione B: $6+6=12>11$), anche se il riporto non cambia.
 
 ![[lez011-adder-p38-carry-skip-secondo-blocco-un-bit.png]]
-*p.38: il secondo blocco da 5 bit; la nuova uscita arriva al tempo 10.*
+*p.38: il secondo blocco da 5 bit; la nuova uscita arriva al tempo 10 e $C_8$ resta a 6.*
 
-In definitiva (p.42, slide 36): è possibile aumentare **di un bit** le dimensioni del **secondo e del terzo blocco**, senza aumentare il ritardo.
+**Conclusione di p.42 (slide 36):** si può aumentare **di un bit** il secondo e il terzo blocco, senza aumentare il ritardo. Il risultato è $4,5,5,4$: **18 bit con ritardo 11**, invece di 16.
 
-> 🧩 Perché un bit sì e due no (verifica con i numeri): con $t_m=t_a=1$ il riporto $C_8$ vale 6 perché è fissato dal mux, $C_4 + t_m = 5 + 1$. Un secondo blocco da 5 bit ha il riporto generato nel primo bit e propagato fino all'uscita in $5\,t_a + t_m = 6$, uguale a 6 e quindi invariato; con 6 bit diventa 7 e fa salire $C_8$ e tutto ciò che segue.
+### 7.5 La distribuzione ottima (p.43, slide 37)
 
-### La distribuzione ottima (p.43, slide 37)
+Le due condizioni, scritte per il blocco $k$ ($2\le k\le P-1$) con $\tau = t_m/t_a$, e con $t_{in}(k)=m_1t_a+(k-1)\,t_m$ (perché ogni mux aggiunge $t_m$ e $C_4$ esce a $m_1 t_a + t_m$), danno:
 
-Si può dimostrare che in generale è possibile **aumentare le dimensioni dei blocchi compresi fra il secondo e il penultimo**. I blocchi di dimensione massima sono quelli **al centro** dell'addizionatore: la distribuzione delle lunghezze è triangolare (cresce, poi decresce) e **la pendenza delle due rette dipende da $t_m/t_a$**.
+> 🧩 $$m_k \le m_1 + (k-1)\,\tau\quad(\text{A}),\qquad m_k \le m_P + (P-k)\,\tau\quad(\text{B}),\qquad\text{quindi}\quad m_k=\min\big(m_1+(k-1)\tau,\ m_P+(P-k)\tau\big)$$
+
+(La B segue da $t_{in}(k)+m_kt_a\le T=(m_1+m_P)t_a+(P-1)t_m$.) Il minimo fra una retta crescente e una decrescente è una **forma a triangolo**, con **le due pendenze uguali a $\tau=t_m/t_a$**: è esattamente il grafico della slide.
 
 ![[lez011-adder-p43-carry-skip-distribuzione-blocchi.png]]
-*p.43: dimensione dei blocchi in funzione dell'indice del blocco, e l'annotazione a penna sul caso peggiore.*
+*p.43: sull'asse orizzontale il blocco ($p$), su quello verticale il numero di bit del blocco ($m$); il primo e l'ultimo blocco stanno al livello tratteggiato, i blocchi centrali salgono e poi scendono, con una pendenza che dipende da $t_m/t_a$.*
 
-✍️ Annotazione a penna: «sempre mettendoci nel caso peggiore: $P_0=0,\ P_1=P_2=\dots=P_p=1$ ⇒ $t = m\,T_A + (p-1)\,T_M + m\,T_A$», con l'ultimo termine indicato come **ritardo della somma**.
+Quindi: **i blocchi di dimensione massima sono quelli al centro**, e **non si possono aumentare il primo e l'ultimo** (la slide: «è possibile aumentare le dimensioni dei blocchi compresi fra il secondo ed il penultimo»).
+
+> 🧩 Esempio numerico (mio). $t_m=t_a$ ($\tau=1$), $m_1=m_P=4$, $P=6$ blocchi. Le dimensioni sono $m_k=\min(4+(k-1),\ 4+(6-k))$ per $k=2..5$: $\;5,\ 6,\ 6,\ 5$. La struttura $4,5,6,6,5,4$ somma **30 bit** con $T=(4+4)\,t_a+5\,t_m=13$. Con blocchi tutti uguali da 4 bit servirebbero 8 blocchi per coprire 30 bit, con $T=2\cdot4+7=15$ (e l'ottimo continuo di p.30 per $N=30$ è $2\sqrt{2\cdot30}-1\approx14.5$).
+
 ✍️ p.4 (parte bassa): «una cosa analoga possiamo fare per le carry skip. Non posso aumentare il numero di bit degli stadi esterni; invece posso pensare di aumentare i bit negli stadi centrali», con il disegno di un triangolo.
 
 ---
@@ -552,8 +622,9 @@ Utilizzando **un unico VMA veloce** si può ridurre il ritardo complessivo.
 - **$p$ e $g$:** $C_{out}=g+p\,C_{in}$, $p\cdot g=0$, block generate e block propagate, quando il riporto di un blocco dipende da $C_{in}$.
 - **Carry skip:** idea, struttura, la tabella dei ritardi di $C_{12}$ (otto casi), caso peggiore $M t_a + (P-1)t_m$ per il riporto e $2Mt_a + (P-1)t_m$ per la somma, ottimo $p^*,m^*,t^*$, confronto con il carry select.
 - **False path** e ridondanza logica del carry skip (testing).
-- **Carry skip migliorato:** perché primo e ultimo blocco non crescono, secondo e terzo sì di un bit, la distribuzione triangolare.
+- **Carry skip migliorato:** come si calcola l'istante di ogni segnale (regole sui bit di somma e sul riporto uscente), la formula $T=m_1t_a+(P-1)t_m+m_Pt_a$ e perché i blocchi centrali non compaiono, le due condizioni A e B, perché primo e ultimo blocco non crescono e secondo e terzo sì di un bit (struttura $4,5,5,4$), la distribuzione triangolare con pendenza $t_m/t_a$.
 - **Parallel prefix:** i tre blocchi, l'operatore $\Diamond$ e la sua associatività, perché la forma ad albero dà $\log_2N$; Sklansky (layout regolare) e Kogge-Stone (fanout 2, area elevata).
 - **Confronto** dei quattro adder (ritardo, area, regolarità) e carry-save per più operandi: ritardo $2\,t_a + T_{VMA}$.
 
 _Aggiornato: 2026-11-29 — ingest di Lez011-adder.pdf_
+_Aggiornato: 2026-11-30 — riscritto il §7 (carry skip migliorato) con le regole dei tempi, il significato di righe e colonne delle tabelle e le condizioni A e B_
