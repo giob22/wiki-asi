@@ -100,6 +100,9 @@ Esistono **più cammini con il medesimo ritardo**.
 
 ### Un'analisi più accurata (p.7, slide 7)
 
+![[lez012-multiplier-p7-array-multiplier-semplificato.png]]
+*p.7: la stessa matrice di p.6 con il cammino evidenziato.*
+
 La slide osserva che l'analisi precedente è **semplificata**:
 - nella **prima riga non si genera alcun riporto** (non serve nessun full-adder);
 - in altre celle si sommano **solo due contributi**, e si possono usare **half-adder**.
