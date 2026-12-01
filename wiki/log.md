@@ -320,3 +320,10 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 
 ## [2026-11-30] ingest | Lez011-adder.pdf, riscrittura del §7 | pagine coperte: 34-43
 - [[lez011-adder]] §7 (carry skip migliorato) rifatto: prima le regole per calcolare l'istante di ogni segnale (bit di somma e riporto uscente), poi la tabella della slide di p.34 spiegata (righe = istanti, colonne = blocchi 4, 3, 2), poi la formula $T=m_1t_a+(P-1)t_m+m_Pt_a$ da cui i blocchi centrali risultano assenti, le due condizioni A e B per allargare un blocco, la tabella delle sei modifiche con le colonne spiegate, la distribuzione triangolare $m_k=\min(m_1+(k-1)\tau,\ m_P+(P-k)\tau)$ con un esempio (4,5,6,6,5,4 = 30 bit a T=13)
+
+## [2026-12-01] ingest | Lez012-multiplier.pdf | pagine coperte: 1-48
+- Creata [[lez012-multiplier]] (lezione 16): moltiplicazione binaria, array multiplier e carry-save, MAC, pipelined, numeri con segno (costante correttiva 101000, celle NAND), alberi di Wallace e Dadda (conteggio per colonne: Wallace 9 FA + 12 HA, Dadda 9 FA + 3 HA), confronto, recoding di Booth con esempio 10·(-18) = -180
+- 38 immagini in `raw/assets/lez012-multiplier-p*`; grafico 🧩 `grafico-moltiplicatori-livelli-riduzione.svg` (script `output/grafici/genera_grafici_moltiplicatori.py`)
+- Derivazioni 🧩: $(3N-2)t_B$ contando le celle, conteggio FA/HA sull'array 4×4, costante $101000$ e due verifiche numeriche del moltiplicatore con segno, livelli di Wallace e Dadda colonna per colonna (coincidono con p.35 e p.36), tabella di Booth, verifica $-180$
+- ❓ aperti: motivo del grigio nell'array a p.8; conciliazione delle due stime del carry-save (p.10 e p.36)
+- Aggiunto in [[lez011-adder]] il rimando ai moltiplicatori; aggiornati lezioni, index, overview e pagina di ricerca

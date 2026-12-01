@@ -19,7 +19,9 @@ Ogni PDF del corso ha **un solo file** nella cartella `lezioni/`. Si leggono in 
 | 13 | Distribuzione del clock | [[lez009-clock]] |
 | 14 | Temporizzazione dei sistemi sequenziali | [[lez010-timing]] |
 | 15 | Addizionatori (circuiti aritmetici) | [[lez011-adder]] |
+| 16 | Moltiplicatori | [[lez012-multiplier]] |
 
 _Aggiornato: 2026-10-10 — un file per PDF_
 _Aggiornato: 2026-11-03 — aggiunte le lezioni 13 e 14 (clock e timing)_
 _Aggiornato: 2026-11-29 — aggiunta la lezione 15 (addizionatori)_
+_Aggiornato: 2026-12-01 — aggiunta la lezione 16 (moltiplicatori)_

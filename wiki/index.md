@@ -23,6 +23,7 @@
 | [[lez009-clock]] | Lez009-clock.pdf | clock skew (sistematico, casuale, drift), albero ad hoc, skew dei fili, griglia, albero ad H, albero binario e dorsale, distribuzioni ibride |
 | [[lez010-timing]] | Lez010-timing.pdf | setup, hold e clock-to-q, vincoli di temporizzazione, pipelining, skew e jitter e il loro effetto sui vincoli |
 | [[lez011-adder]] | Lez011-adder.pdf | addizionatori: carry select (e migliorato), generazione e propagazione, carry skip (e migliorato), false path, parallel prefix (Sklansky, Kogge-Stone), confronto, multi-operando e carry-save |
+| [[lez012-multiplier]] | Lez012-multiplier.pdf | moltiplicatori: array multiplier e carry-save, MAC, pipelined, numeri con segno, alberi di Wallace e di Dadda, recoding di Booth |
 
 ## Esame
 

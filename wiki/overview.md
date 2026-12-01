@@ -24,6 +24,7 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 
 9. **Il clock e i tempi** — [[lez009-clock|Lezione 13]] e [[lez010-timing|Lezione 14]]. Il clock non arriva a tutti i registri nello stesso istante (skew) e il suo periodo fluttua (jitter). Lo skew si riduce con la struttura della distribuzione: albero ad hoc, griglia, albero ad H, dorsale. Il periodo minimo è $T > t_q + t_{c,max} + t_s + \Delta + 2T_J$, l'hold è $t_q + t_{c,min} > t_h + 2T_J + \Delta$, e il pipelining accorcia il periodo spezzando il cammino critico.
 10. **Gli addizionatori** — [[lez011-adder|Lezione 15]]. Il carry ripple ha ritardo proporzionale a $N$. Il carry select (due adder per blocco e un mux) e il carry skip (il riporto salta i blocchi che propagano) lo portano a $\sqrt N$, con blocchi di dimensioni diverse per sfruttare il ritardo dei mux. Il carry lookahead nella forma parallel prefix (Sklansky, Kogge-Stone) lo porta a $\log_2 N$ grazie all'associatività dell'operatore su $(g,p)$. Per più operandi si usa il carry-save con un addizionatore finale.
+11. **I moltiplicatori** — [[lez012-multiplier|Lezione 16]]. Moltiplicare vuol dire sommare prodotti parziali. L'array multiplier ha ritardo $(3N-2)\,t_B$; con la tecnica carry-save il riporto scende alla riga sotto e il ritardo diventa $N\,t_B+t_{VMA}$. Per i numeri con segno si complementano a 2 le righe negative e si aggiunge una costante. Gli alberi di Wallace e di Dadda comprimono le colonne con full-adder (compressori 3→2) in $\log_{3/2}N$ livelli, e il recoding di Booth dimezza i prodotti parziali.
 
 ## Da completare
 
@@ -34,3 +35,4 @@ Il wiki ha **un file per ogni PDF** del corso, nella cartella `lezioni/`. Elenco
 _Aggiornato: 2026-10-10 — nuova struttura, un file per PDF_
 _Aggiornato: 2026-11-03 — aggiunto il punto su clock e timing_
 _Aggiornato: 2026-11-29 — aggiunto il punto sugli addizionatori_
+_Aggiornato: 2026-12-01 — aggiunto il punto sui moltiplicatori_

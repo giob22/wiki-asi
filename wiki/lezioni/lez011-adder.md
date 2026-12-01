@@ -16,7 +16,7 @@ La lezione affronta **quanto può essere veloce un addizionatore a $N$ bit**. Il
 
 Nelle slide i ritardi sono $t_a$ (full-adder) e $t_m$ (multiplexer); negli appunti a mano gli stessi si chiamano $T_{FA}$ e $T_{MUX}$ (o $T_M$). Il numero totale di bit è $N$ (o $n$), il numero di bit per blocco $M$, il numero di blocchi $P$, con $N = P\cdot M$.
 
-**Argomenti dichiarati a p.7 (slide 2).** Addizionatori: carry ripple (ritardo $\propto N$), carry select ($\propto\sqrt N$), carry skip ($\propto\sqrt N$), carry lookahead ($\propto\log N$), multi-operando (carry-save). Moltiplicatori: a matrice (*array multipliers*) carry-ripple e carry-save, pipelined, veloci ad albero (Wallace, Dadda). **I moltiplicatori non sono trattati in questo PDF.**
+**Argomenti dichiarati a p.7 (slide 2).** Addizionatori: carry ripple (ritardo $\propto N$), carry select ($\propto\sqrt N$), carry skip ($\propto\sqrt N$), carry lookahead ($\propto\log N$), multi-operando (carry-save). Moltiplicatori: a matrice (*array multipliers*) carry-ripple e carry-save, pipelined, veloci ad albero (Wallace, Dadda). **I moltiplicatori non sono trattati in questo PDF**: sono nella Lezione 16, [[lez012-multiplier]].
 
 ---
 
@@ -611,7 +611,7 @@ Utilizzando **un unico VMA veloce** si può ridurre il ritardo complessivo.
 - ❓ Negli appunti, $m$ e $n$ sono scritti in modo simile e il rapporto dei tempi compare in due forme ($T_{FA}/T_{MUX}$ a p.17 in alto, $i\,T_{MUX}/T_{FA}$ più sotto): v. §3.
 - ❓ Annotazione a p.3 «se $G$ è zero devo aspettare Carry»: lettura data nel §5.
 - Esercizio proposto a p.50: disegnare la porta CMOS che implementa $G_{6:0}$ (non svolto nelle slide).
-- I **moltiplicatori** elencati a p.7 non compaiono in questo PDF.
+- I **moltiplicatori** elencati a p.7 non compaiono in questo PDF: sono trattati in [[lez012-multiplier]] (Lezione 16).
 
 ---
 
