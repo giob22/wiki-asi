@@ -40,6 +40,7 @@ SOURCES = [
     ("lez007-verilog-05", "lezioni/lez007-verilog-05.md", "11", "Verilog 5: macchine a stati finiti"),
     ("ripasso-porte-ritardi-memorie-interconnessioni", "esame/ripasso-porte-ritardi-memorie-interconnessioni.md",
      "12", "Interconnessioni (dal ripasso)"),
+    ("lez008-interconnessioni", "lezioni/lez008-interconnessioni.md", "12", "Interconnessioni"),
     ("lez009-clock", "lezioni/lez009-clock.md", "13", "Distribuzione del clock"),
     ("lez010-timing", "lezioni/lez010-timing.md", "14", "Temporizzazione dei sistemi sequenziali"),
     ("lez011-adder", "lezioni/lez011-adder.md", "15", "Addizionatori"),

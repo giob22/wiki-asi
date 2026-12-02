@@ -11,7 +11,7 @@ descrizione = "LM Ingegneria Informatica, UNINA; docente, testo di riferimento e
 
 [sito]
 # Testo introduttivo dell'indice (Markdown, formule ammesse).
-intro = "Appunti del corso Architettura dei Sistemi Integrati, lezione per lezione. Ogni pagina riporta ciò che c'è nei PDF delle lezioni, nell'ordine delle slide. La lezione 12 (Interconnessioni) usa provvisoriamente il testo di ripasso del wiki: il PDF non è ancora stato ingerito."
+intro = "Appunti del corso Architettura dei Sistemi Integrati, lezione per lezione. Ogni pagina riporta ciò che c'è nei PDF delle lezioni, nell'ordine delle slide."
 # Etichetta del primo elemento delle «briciole» (es. "Intercorso", "Esame", "Corso").
 briciola = "Corso"
 # Lezioni da pubblicare: "tutte", oppure un elenco di numeri (es. [3, 4, 5, 7] per un sito d'intercorso).
@@ -158,7 +158,7 @@ domande = false
 
 [[lezioni]]
 n = 12
-breve = "Interconnessioni (testo provvisorio dal ripasso del wiki)"
+breve = "Interconnessioni: capacità e resistenze parassite, Elmore, ripetitori, crosstalk e scaling"
 concetti = []
 esercizi = []
 fonte = ""

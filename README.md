@@ -20,9 +20,10 @@ sul template [`giob22/wiki-template`](https://github.com/giob22/wiki-template) (
 
 ## Il sito di studio
 
+Pubblicato su GitHub Pages: https://giob22.github.io/wiki-asi/
+
 Una pagina per ogni lezione di `wiki/corso-completo.md`, con formule KaTeX, figure, tema chiaro/scuro. Contiene il contenuto dei PDF
-(più le marcature ✍️ 🧩 📚 ❓ 🎯 delle lezioni). La lezione 12 (Interconnessioni) usa provvisoriamente il ripasso del wiki, perché il PDF
-non è ancora stato ingerito come lezione.
+(più le marcature ✍️ 🧩 📚 ❓ 🎯 delle lezioni).
 
 ```powershell
 pip install -r requirements.txt
