@@ -65,6 +65,8 @@ for i, r in enumerate(righe, 1):
     if r.strip() == "$$":
         in_math = not in_math
         continue
+    if not in_math:
+        r = re.sub(r"`[^`]*`", "``", r)               # il codice in linea (es. `$display`) non è matematica
     if in_math or r.strip().startswith("$$"):
         continue
     for mm in INLINE.finditer(r):
