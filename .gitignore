@@ -2,3 +2,11 @@
 .obsidian/workspace.json
 .DS_Store
 .trash/
+
+# Dal template
+.obsidian/workspace-*.json
+_site/
+__pycache__/
+*.pyc
+.venv/
+venv/
