@@ -327,3 +327,17 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - Derivazioni 🧩: $(3N-2)t_B$ contando le celle, conteggio FA/HA sull'array 4×4, costante $101000$ e due verifiche numeriche del moltiplicatore con segno, livelli di Wallace e Dadda colonna per colonna (coincidono con p.35 e p.36), tabella di Booth, verifica $-180$
 - ❓ aperti: motivo del grigio nell'array a p.8; conciliazione delle due stime del carry-save (p.10 e p.36)
 - Aggiunto in [[lez011-adder]] il rimando ai moltiplicatori; aggiornati lezioni, index, overview e pagina di ricerca
+
+## [2026-12-02] porting | wiki asi sul template wiki-template
+- branch `porting-template` (non unito a main): copiati dal template `output/*.py`, `modelli/`, `.github/workflows/sito.yml`, `requirements.txt`, `corso.toml`, README adattato; `.gitignore` unito; cartelle `wiki/concetti`, `entità`, `fonti`, `esercizi` con `.gitkeep` (nessuna pagina creata)
+- `CLAUDE.md` fuso con lo schema del template (operazione SITO, «Il testo di studio», «Sito di studio»), mantenute le regole di asi
+- nuovo `output/genera_corso_completo.py`: genera `wiki/corso-completo.md` (16 lezioni) da `wiki/lezioni/*.md` seguendo `wiki/lezioni.md`; la lezione 5 unisce slide e appunti a mano; la lezione 12 è **provvisoria** (dal ripasso `wiki/esame/ripasso-porte-ritardi-memorie-interconnessioni.md`, usa `lez008-interconnessioni.md` quando esisterà)
+- `corso.toml` compilato (16 `[[lezioni]]`, `[pdf_corti]`); `crea_sito.py` ora indicizza anche gli `.svg` (13 figure) ; `controlla_corso.py` ignora il codice in linea
+- sito: 16 pagine, 371 immagini, nessuna riga «attenzione»; `_site/` è in `.gitignore`
+- aperti: `controlla_corso.py` segnala ~29 avvisi di formato (es. `p^*` con asterisco in formula, `$fscanf` nei titoli) che non bloccano il sito; pagine PDF non citate nei titoli (Verilog01 pp. 39–47, Verilog02 pp. 1–5, adder pp. 3, 5, 7, 18); lezione 12 da ingerire; unire il branch a main quando si decide
+
+## [2026-12-02] ingest | Interconnessioni (Lez008-interconnessioni.pdf) | pagine coperte: 1-88
+- nuova lezione [[lez008-interconnessioni]] (lezione 12): capacità e resistenza dei fili, modelli, Elmore, linea distribuita, $	au_{eq}$, tre esempi numerici, ripetitori, crosstalk, scaling; sostituisce il testo provvisorio preso dal ripasso
+- fonte: il ripasso [[ripasso-porte-ritardi-memorie-interconnessioni]] (§19–24, già tracciato su Lez008) verificato sul testo di tutte le 88 pagine; aggiunte la capacità di gate (p.9), l'estrazione dei parametri (pp. 8, 14–17), l'introduzione a mano di pp. 2–3, il passo di Elmore di p.25 e la derivazione di $	au_{eq}$ di p.37, più verifiche 🧩 su $K^*$ e sulla convenienza del ripetitore
+- ❓ aperti: curve di confronto di pp. 34 e 39 senza valori scritti; annotazioni a mano delle pp. 38, 52, 54, 56, 60, 76, 78 non riletta sull'immagine (testo preso dal ripasso)
+- Le altre PDF di `raw/` (Lezione4, lezione5, Senza Titolo, Lezione Esercizio Teorico, Appunti Architetture Digitali e Testabilità, Lez011-adder 1) sono appunti a mano o copie annotate, già usati dal ripasso e dalle lezioni: nessuna nuova lezione

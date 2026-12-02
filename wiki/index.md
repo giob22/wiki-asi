@@ -3,6 +3,7 @@
 - [[overview]] — panoramica del corso e filo logico
 - [[lezioni]] — elenco delle lezioni in ordine
 - [[log]] — registro delle modifiche
+- `wiki/corso-completo.md` — testo di studio, generato da `wiki/lezioni/` (`output/genera_corso_completo.py`); sorgente del sito (`corso.toml`, `output/crea_sito.py`)
 
 ## Lezioni (un file per PDF)
 
@@ -20,6 +21,7 @@
 | [[lez007-verilog-03]] | Lez007_Verilog03.pdf | Verilog: if e case, task e funzioni, fork-join, funzioni di sistema, file, memorie |
 | [[lez007-verilog-04]] | Lez007_Verilog04.pdf | Verilog: assign-deassign, force-release, ritardi, `define e `ifdef, parametri, generate |
 | [[lez007-verilog-05]] | Lez007_Verilog05.pdf | macchine a stati finiti: Moore e Mealy, F e G, codifica degli stati, FSM in Verilog a 3 e 2 blocchi, tolleranza ai guasti |
+| [[lez008-interconnessioni]] | Lez008-interconnessioni.pdf | capacità d'area, di bordo e laterale, resistenza di strato, modelli del filo, Elmore delay, linea distribuita, $	au_{eq}$, esempi numerici, ripetitori e $K^*$, crosstalk (flottante e pilotato, schermatura, staggered repeaters, effetto sui ritardi), scaling delle interconnessioni |
 | [[lez009-clock]] | Lez009-clock.pdf | clock skew (sistematico, casuale, drift), albero ad hoc, skew dei fili, griglia, albero ad H, albero binario e dorsale, distribuzioni ibride |
 | [[lez010-timing]] | Lez010-timing.pdf | setup, hold e clock-to-q, vincoli di temporizzazione, pipelining, skew e jitter e il loro effetto sui vincoli |
 | [[lez011-adder]] | Lez011-adder.pdf | addizionatori: carry select (e migliorato), generazione e propagazione, carry skip (e migliorato), false path, parallel prefix (Sklansky, Kogge-Stone), confronto, multi-operando e carry-save |
@@ -27,7 +29,7 @@
 
 ## Esame
 
-- [[ripasso-porte-ritardi-memorie-interconnessioni]] — ripasso: ritardo di propagazione, electrical e logical effort, latch e flip-flop, interconnessioni (Elmore, ripetitori, scaling), crosstalk e glitch (Lez003–Lez006, Lez008, appunti)
+- [[ripasso-porte-ritardi-memorie-interconnessioni]] — (la parte sulle interconnessioni è ora la lezione [[lez008-interconnessioni]]) ripasso: ritardo di propagazione, electrical e logical effort, latch e flip-flop, interconnessioni (Elmore, ripetitori, scaling), crosstalk e glitch (Lez003–Lez006, Lez008, appunti)
 
 ## Esame
 
@@ -73,3 +75,5 @@ _Aggiornato: 2026-11-12 — aggiunto il circuito mostro dell'intercorso (HTML co
 _Aggiornato: 2026-11-12 — aggiunta la serie 5 degli pseudoesercizi (md e HTML)_
 _Aggiornato: 2026-11-23 — aggiunta la pagina di ricerca sul corso_
 _Aggiornato: 2026-11-29 — aggiunta Lez011-adder_
+_Aggiornato: 2026-12-02 — porting sul template wiki-template (corso-completo.md generato, corso.toml, sito)_
+_Aggiornato: 2026-12-02 — ingerita la lezione 12 (interconnessioni)_

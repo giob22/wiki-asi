@@ -15,7 +15,7 @@ Ogni PDF del corso ha **un solo file** nella cartella `lezioni/`. Si leggono in 
 | 9 | Verilog (parte 3) | [[lez007-verilog-03]] |
 | 10 | Verilog (parte 4) | [[lez007-verilog-04]] |
 | 11 | Verilog (parte 5): macchine a stati finiti | [[lez007-verilog-05]] |
-| 12 | Interconnessioni | non ancora ingerita (`raw/Lez008-interconnessioni.pdf`) |
+| 12 | Interconnessioni | [[lez008-interconnessioni]] |
 | 13 | Distribuzione del clock | [[lez009-clock]] |
 | 14 | Temporizzazione dei sistemi sequenziali | [[lez010-timing]] |
 | 15 | Addizionatori (circuiti aritmetici) | [[lez011-adder]] |
@@ -25,3 +25,5 @@ _Aggiornato: 2026-10-10 — un file per PDF_
 _Aggiornato: 2026-11-03 — aggiunte le lezioni 13 e 14 (clock e timing)_
 _Aggiornato: 2026-11-29 — aggiunta la lezione 15 (addizionatori)_
 _Aggiornato: 2026-12-01 — aggiunta la lezione 16 (moltiplicatori)_
+_Aggiornato: 2026-12-02 — nota sulla lezione 12 provvisoria nel corso completo_
+_Aggiornato: 2026-12-02 — ingerita la lezione 12 (interconnessioni)_
