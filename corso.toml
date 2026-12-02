@@ -5,13 +5,13 @@
 # qui sotto si aggiungono solo i dati in più (descrizione breve, approfondimenti, esclusioni).
 
 [corso]
-nome = "{{NOME_CORSO}}"           # es. "Trasmissione dei Segnali Digitali"
-sigla = "{{SIGLA}}"               # es. "tsd": nome della repo (wiki-tsd) e prefisso delle preferenze del sito
-descrizione = "{{DESCRIZIONE}}"   # es. "LM Ingegneria Informatica, UNINA, docente ..., esame orale"
+nome = "Architettura dei Sistemi Integrati"           # es. "Trasmissione dei Segnali Digitali"
+sigla = "asi"               # es. "tsd": nome della repo (wiki-tsd) e prefisso delle preferenze del sito
+descrizione = "LM Ingegneria Informatica, UNINA; docente, testo di riferimento e modalità d'esame da definire"   # es. "LM Ingegneria Informatica, UNINA, docente ..., esame orale"
 
 [sito]
 # Testo introduttivo dell'indice (Markdown, formule ammesse).
-intro = "Appunti del corso, lezione per lezione. Ogni pagina riporta solo ciò che c'è nei PDF delle lezioni, nell'ordine delle slide."
+intro = "Appunti del corso Architettura dei Sistemi Integrati, lezione per lezione. Ogni pagina riporta ciò che c'è nei PDF delle lezioni, nell'ordine delle slide. La lezione 12 (Interconnessioni) usa provvisoriamente il testo di ripasso del wiki: il PDF non è ancora stato ingerito."
 # Etichetta del primo elemento delle «briciole» (es. "Intercorso", "Esame", "Corso").
 briciola = "Corso"
 # Lezioni da pubblicare: "tutte", oppure un elenco di numeri (es. [3, 4, 5, 7] per un sito d'intercorso).
@@ -20,8 +20,30 @@ lezioni = "tutte"
 note = []
 
 # Nome corto di ogni PDF, usato nei titoli quando una sezione cita più file (riferimenti_nei_titoli.py).
-# [pdf_corti]
-# "Campionamento_AD_DA.pdf" = "Campionamento"
+[pdf_corti]
+"Lez001-introduzione.pdf" = "Introduzione"
+"Lez002-TecnicheDiProgetto.pdf" = "Tecniche di progetto"
+"Lez003-MOS.pdf" = "MOS"
+"Lez004-Richiami CMOS.pdf" = "Richiami CMOS"
+"Lez005-effort.pdf" = "Effort"
+"lezione5_appunti_a_mano.pdf" = "Appunti effort"
+"Lez006-latch-registri.pdf" = "Latch e registri"
+"Lez007_Verilog01.pdf" = "Verilog 1"
+"Lez007_Verilog02.pdf" = "Verilog 2"
+"Lez007_Verilog03.pdf" = "Verilog 3"
+"Lez007_Verilog04.pdf" = "Verilog 4"
+"Lez007_Verilog05.pdf" = "Verilog 5"
+"Lez008-interconnessioni.pdf" = "Interconnessioni"
+"Lez009-clock.pdf" = "Clock"
+"Lez010-timing.pdf" = "Timing"
+"Lez011-adder.pdf" = "Addizionatori"
+"Lez011-adder 1.pdf" = "Addizionatori (copia)"
+"Lez012-multiplier.pdf" = "Moltiplicatori"
+"Appunti Architetture Digitali e Testabilita.pdf" = "Appunti testabilità"
+"Lezione Esercizio Teorico.pdf" = "Esercizio teorico"
+"Lezione4.pdf" = "Lezione 4 (copia)"
+"lezione5.pdf" = "Lezione 5 (copia)"
+"Senza Titolo.pdf" = "Senza titolo"
 
 # ---------------------------------------------------------------------------------------------------------
 # Una voce [[lezioni]] per ogni lezione che ha dati in più. Tutti i campi tranne n sono facoltativi.
@@ -45,3 +67,131 @@ note = []
 # lezione = 3
 # sezione = "Quantizzazione ottima: Lloyd-Max"   # inizio del titolo della sezione (senza i riferimenti ai PDF)
 # disegni = ["esempio"]
+
+[[lezioni]]
+n = 1
+breve = "Introduzione al corso"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 2
+breve = "Tecniche di progetto dei sistemi VLSI"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 3
+breve = "Caratteristiche e modelli per il transistore MOS"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 4
+breve = "Richiami sulle logiche CMOS"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 5
+breve = "Sistemi combinatori: electrical & logical effort"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 6
+breve = "Latch e registri"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 7
+breve = "Verilog (parte 1)"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 8
+breve = "Verilog (parte 2)"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 9
+breve = "Verilog (parte 3)"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 10
+breve = "Verilog (parte 4)"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 11
+breve = "Verilog (parte 5): macchine a stati finiti"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 12
+breve = "Interconnessioni (testo provvisorio dal ripasso del wiki)"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 13
+breve = "Distribuzione del clock"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 14
+breve = "Temporizzazione dei sistemi sequenziali"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 15
+breve = "Addizionatori (circuiti aritmetici)"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 16
+breve = "Moltiplicatori"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false

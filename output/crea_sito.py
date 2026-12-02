@@ -69,7 +69,7 @@ def indice_immagini():
     nomi = {}
     for cartella in ("raw/assets", "output/grafici", "raw/scripts"):
         for p in (ROOT / cartella).rglob("*"):
-            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif"):
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif", ".svg"):
                 nomi[p.name] = p
     return nomi
 
