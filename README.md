@@ -1,46 +1,33 @@
-# wiki-template
+# wiki-asi — Architettura dei Sistemi Integrati
 
-Template per i wiki dei corsi (LLM wiki mantenuto da Claude Code, vault Obsidian, sito di studio su GitHub Pages).
-Ricavato da `wiki-tsd`: stesso schema `CLAUDE.md`, stessi file di indicizzazione, stesso sito.
+Wiki personale del corso *Architettura dei Sistemi Integrati* (LM Ingegneria Informatica, UNINA): vault Obsidian mantenuto con Claude Code,
+sul template [`giob22/wiki-template`](https://github.com/giob22/wiki-template) (stesso schema delle wiki sorelle).
 
-## Nuovo wiki in 4 passi
-
-1. Crea la repo dal template (pubblica se vuoi il sito su GitHub Pages col piano Free):
-
-   ```bash
-   gh repo create wiki-<sigla> --template giob22/wiki-template --public --clone
-   ```
-
-2. Copia i PDF del corso in `raw/` e apri la cartella con Claude Code.
-3. Scrivi `inizializza`: Claude chiede i dati del corso, lancia `output/inizializza.py`, compila i temi del
-   programma, sceglie con te i moduli opzionali, attiva GitHub Pages e fa il primo commit.
-4. Per ogni lezione: `ingestisci raw/<file>.pdf`. Claude aggiorna il wiki, aggiunge la lezione a
-   `wiki/corso-completo.md` e, al push, il sito si aggiorna da solo.
-
-## Cosa c'è dentro
+## Come è organizzato
 
 | Percorso | A cosa serve |
 |---|---|
-| `CLAUDE.md` | schema del wiki: ruolo, operazioni (INIZIALIZZA, INGEST, QUERY, ESERCIZIO, ESAME, SITO, LINT), formato delle pagine, espansione dei calcoli, tracciabilità sui PDF, convenzioni, moduli opzionali |
-| `wiki/index.md`, `log.md`, `overview.md`, `lezioni.md`, `corso-completo.md` | file di indicizzazione e testo di studio |
-| `wiki/concetti/`, `entità/`, `fonti/`, `esercizi/`, `esame/` | cartelle delle pagine |
-| `modelli/` | modelli delle pagine per Obsidian («Inserisci modello») |
+| `CLAUDE.md` | schema del wiki: ruolo, operazioni (INGEST, QUERY, ESERCIZIO, ESAME, SITO, LINT), tracciabilità sui PDF, espansione dei calcoli |
+| `raw/` | PDF delle lezioni e immagini estratte (`raw/assets/`): immutabili |
+| `wiki/lezioni/` | **sorgente dei contenuti**: un `.md` per ogni PDF (elenco e numeri in `wiki/lezioni.md`) |
+| `wiki/corso-completo.md` | testo di studio **generato** da `wiki/lezioni/` con `python output/genera_corso_completo.py` (non si modifica a mano) |
+| `wiki/index.md`, `log.md`, `overview.md`, `lezioni.md` | indicizzazione e registro |
+| `wiki/concetti/`, `entità/`, `fonti/`, `esercizi/`, `esame/` | pagine concetto, entità, fonte, esercizi, materiale d'esame |
+| `modelli/` | modelli delle pagine per Obsidian |
 | `corso.toml` | dati del corso e configurazione del sito |
-| `output/crea_sito.py`, `sito_disegni.py` | sito di studio (stile, tema chiaro/scuro, KaTeX, anteprima delle equazioni) |
-| `output/crea_pdf.py` | PDF di studio delle lezioni (Chrome/Edge headless) |
-| `output/controlla_corso.py`, `riferimenti_nei_titoli.py` | controlli di integrità e riferimenti ai PDF nei titoli |
-| `output/inizializza.py` | sostituisce i segnaposto `{{NOME_CORSO}}`, `{{SIGLA}}`, `{{DESCRIZIONE}}` |
-| `.github/workflows/sito.yml` | a ogni push su `main` ricostruisce il sito e lo pubblica su Pages (non parte nella repo template) |
-| `.obsidian/` | vault pronto: temi, plugin (Spaced Repetition, Mind Map, Code Files), modelli |
+| `output/` | script (sito, controlli, grafici), pagina di ricerca `cerca-nel-corso.html`, pseudoesercizi in HTML |
+| `.github/workflows/sito.yml` | a ogni push su `main` ricostruisce il sito di studio e lo pubblica su GitHub Pages |
 
-## Il sito
+## Il sito di studio
 
-Una pagina per ogni sezione `## Lezione N — titolo` di `wiki/corso-completo.md`, quindi **solo il contenuto dei
-PDF**. Spiegazioni e dimostrazioni passo-passo, domande da esame e disegni SVG si aggiungono per lezione in
-`corso.toml`, solo quando lo decidi. Per un sito d'intercorso basta `[sito] lezioni = [3, 4, 5]`.
+Una pagina per ogni lezione di `wiki/corso-completo.md`, con formule KaTeX, figure, tema chiaro/scuro. Contiene il contenuto dei PDF
+(più le marcature ✍️ 🧩 📚 ❓ 🎯 delle lezioni). La lezione 12 (Interconnessioni) usa provvisoriamente il ripasso del wiki, perché il PDF
+non è ancora stato ingerito come lezione.
 
-```bash
+```powershell
 pip install -r requirements.txt
-python output/crea_sito.py               # genera _site/
-python -m http.server -d _site 8000      # anteprima su http://localhost:8000
+python output/genera_corso_completo.py    # rigenera wiki/corso-completo.md da wiki/lezioni/
+python output/controlla_corso.py          # controlli di integrità
+python output/crea_sito.py                # genera _site/
+python -m http.server -d _site 8000       # anteprima su http://localhost:8000
 ```

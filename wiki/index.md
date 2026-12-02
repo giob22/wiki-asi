@@ -3,6 +3,7 @@
 - [[overview]] — panoramica del corso e filo logico
 - [[lezioni]] — elenco delle lezioni in ordine
 - [[log]] — registro delle modifiche
+- `wiki/corso-completo.md` — testo di studio, generato da `wiki/lezioni/` (`output/genera_corso_completo.py`); sorgente del sito (`corso.toml`, `output/crea_sito.py`)
 
 ## Lezioni (un file per PDF)
 
@@ -73,3 +74,4 @@ _Aggiornato: 2026-11-12 — aggiunto il circuito mostro dell'intercorso (HTML co
 _Aggiornato: 2026-11-12 — aggiunta la serie 5 degli pseudoesercizi (md e HTML)_
 _Aggiornato: 2026-11-23 — aggiunta la pagina di ricerca sul corso_
 _Aggiornato: 2026-11-29 — aggiunta Lez011-adder_
+_Aggiornato: 2026-12-02 — porting sul template wiki-template (corso-completo.md generato, corso.toml, sito)_
