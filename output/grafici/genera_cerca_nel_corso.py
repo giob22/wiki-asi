@@ -45,6 +45,7 @@ SOURCES = [
     ("lez010-timing", "lezioni/lez010-timing.md", "14", "Temporizzazione dei sistemi sequenziali"),
     ("lez011-adder", "lezioni/lez011-adder.md", "15", "Addizionatori"),
     ("lez012-multiplier", "lezioni/lez012-multiplier.md", "16", "Moltiplicatori"),
+    ("lez014-testing", "lezioni/lez014-testing.md", "17", "Testing"),
 ]
 KEYS = {k: (n, t) for k, _, n, t in SOURCES}
 

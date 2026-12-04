@@ -341,3 +341,11 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - fonte: il ripasso [[ripasso-porte-ritardi-memorie-interconnessioni]] (§19–24, già tracciato su Lez008) verificato sul testo di tutte le 88 pagine; aggiunte la capacità di gate (p.9), l'estrazione dei parametri (pp. 8, 14–17), l'introduzione a mano di pp. 2–3, il passo di Elmore di p.25 e la derivazione di $	au_{eq}$ di p.37, più verifiche 🧩 su $K^*$ e sulla convenienza del ripetitore
 - ❓ aperti: curve di confronto di pp. 34 e 39 senza valori scritti; annotazioni a mano delle pp. 38, 52, 54, 56, 60, 76, 78 non riletta sull'immagine (testo preso dal ripasso)
 - Le altre PDF di `raw/` (Lezione4, lezione5, Senza Titolo, Lezione Esercizio Teorico, Appunti Architetture Digitali e Testabilità, Lez011-adder 1) sono appunti a mano o copie annotate, già usati dal ripasso e dalle lezioni: nessuna nuova lezione
+
+## [2026-12-04] ingest | Testing (Lez014-testing.pdf) | pagine coperte: 1-95
+- nuova lezione [[lez014-testing]] (lezione 17): resa e regola del 10, test esaustivo, modelli di guasto, guasto singolo e fault coverage, fault simulation, algoritmo di generazione dei vettori (manifestazione, propagazione, consistenza), Test Example (16 guasti, 5 vettori), circuiti ridondanti, controllabilità/osservabilità, IDDQ, scan, BIST (LFSR, analizzatore di firma, aliasing)
+- 🧩 aggiunti: verifica numerica degli esempi (set di vettori, minimo di 3 vettori, 16 guasti coperti da 5 vettori, tabelle LFSR, firme 011/000, aliasing 15/127), due grafici (`output/grafici/genera_grafici_testing.py`: durata del test esaustivo e probabilità di aliasing)
+- ✍️ trascritte le annotazioni a mano di p.93–94
+- ⚠️ refusi delle slide: lista dei guasti SA0 di Y alle pp. 47–49; definizione di L a p.94 («numero di sequenze»)
+- ❓ aperti: ricostruite le ricorrenze del registro di firma dell'esempio di p.92 (R0'=IN⊕R0⊕R2, Z=B(C+¬A)); lettura incerta di alcune annotazioni a mano
+- collegamenti: carry-skip con BP stuck-at-0 (circuito ridondante) richiama [[lez011-adder]]

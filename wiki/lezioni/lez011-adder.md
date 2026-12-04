@@ -612,6 +612,7 @@ Utilizzando **un unico VMA veloce** si può ridurre il ritardo complessivo.
 - ❓ Annotazione a p.3 «se $G$ è zero devo aspettare Carry»: lettura data nel §5.
 - Esercizio proposto a p.50: disegnare la porta CMOS che implementa $G_{6:0}$ (non svolto nelle slide).
 - I **moltiplicatori** elencati a p.7 non compaiono in questo PDF: sono trattati in [[lez012-multiplier]] (Lezione 16).
+- Il carry-skip con il segnale BP bloccato a 0 è un esempio di circuito ridondante (non testabile): vedi [[lez014-testing]] (Lezione 17).
 
 ---
 

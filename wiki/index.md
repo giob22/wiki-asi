@@ -26,6 +26,7 @@
 | [[lez010-timing]] | Lez010-timing.pdf | setup, hold e clock-to-q, vincoli di temporizzazione, pipelining, skew e jitter e il loro effetto sui vincoli |
 | [[lez011-adder]] | Lez011-adder.pdf | addizionatori: carry select (e migliorato), generazione e propagazione, carry skip (e migliorato), false path, parallel prefix (Sklansky, Kogge-Stone), confronto, multi-operando e carry-save |
 | [[lez012-multiplier]] | Lez012-multiplier.pdf | moltiplicatori: array multiplier e carry-save, MAC, pipelined, numeri con segno, alberi di Wallace e di Dadda, recoding di Booth |
+| [[lez014-testing]] | Lez014-testing.pdf | testing: resa e costo dei difetti, modelli di guasto (stuck-at, stuck-off/on, bridge), test esaustivo, fault coverage e fault simulation, algoritmo manifestazione-propagazione-consistenza, circuiti ridondanti, controllabilità e osservabilità, IDDQ, scan, BIST (LFSR, firma, aliasing) |
 
 ## Esame
 

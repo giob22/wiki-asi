@@ -39,6 +39,7 @@ note = []
 "Lez011-adder.pdf" = "Addizionatori"
 "Lez011-adder 1.pdf" = "Addizionatori (copia)"
 "Lez012-multiplier.pdf" = "Moltiplicatori"
+"Lez014-testing.pdf" = "Testing"
 "Appunti Architetture Digitali e Testabilita.pdf" = "Appunti testabilità"
 "Lezione Esercizio Teorico.pdf" = "Esercizio teorico"
 "Lezione4.pdf" = "Lezione 4 (copia)"
@@ -191,6 +192,14 @@ domande = false
 [[lezioni]]
 n = 16
 breve = "Moltiplicatori"
+concetti = []
+esercizi = []
+fonte = ""
+domande = false
+
+[[lezioni]]
+n = 17
+breve = "Testing"
 concetti = []
 esercizi = []
 fonte = ""
