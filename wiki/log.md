@@ -349,3 +349,7 @@ Filtra ultimi 10: `grep "^## " wiki/log.md | tail -10`
 - ⚠️ refusi delle slide: lista dei guasti SA0 di Y alle pp. 47–49; definizione di L a p.94 («numero di sequenze»)
 - ❓ aperti: ricostruite le ricorrenze del registro di firma dell'esempio di p.92 (R0'=IN⊕R0⊕R2, Z=B(C+¬A)); lettura incerta di alcune annotazioni a mano
 - collegamenti: carry-skip con BP stuck-at-0 (circuito ridondante) richiama [[lez011-adder]]
+
+## [2026-12-06] aggiornamento | Lezione 17 (Testing): figure e chiarimenti
+- le figure della lezione non sono più slide intere: 37 ritagli della sola figura (le slide di solo testo, o con la stessa figura già mostrata, sono state tolte: 32 immagini rimosse)
+- aggiunte note 🧩: esempio di bridge (wired-AND/OR), che cosa significa «ridondante» (funzione con e senza inverter, h S-1 testabile), perché uno stuck-at fa passare corrente nell'IDDQ, perché pseudo-NMOS e blocchi analogici disturbano l'IDDQ, tabella di scan-out per il test del registro a p.71 (con l'ipotesi di stato iniziale 0)

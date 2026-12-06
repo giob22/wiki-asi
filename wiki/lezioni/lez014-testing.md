@@ -51,8 +51,6 @@ dove $A$ è l'area del chip e $D$ la densità di difetti per unità di area (cm�
 
 ### Che cos'è il testing (p.4, slide 4)
 
-![[lez014-testing-p4-testing-chip-difettosi.png]]
-
 - Il testing serve a **individuare e scartare i chip difettosi**.
 - Si cercano i difetti indotti dalla tecnologia costruttiva (difetti «tecnologici»); si dà **per scontato che non ci siano errori logici di progetto**.
 - Le macchine di testing verificano i chip **prima dell'incapsulamento**: scartare un chip incapsulato costa di più perché si perde anche il package.
@@ -96,8 +94,6 @@ I tester di produzione sono molto costosi: si deve **minimizzare il tempo passat
 ✍️ Appunti a mano di p.9: «non puntiamo a un testing esaustivo; ci interessa che la probabilità del difetto sia bassa».
 
 ### Difficoltà del testing e Design for Testability (p.10, slide 10)
-
-![[lez014-testing-p10-difficolta-design-for-testability.png]]
 
 - **(a)** I sistemi da testare sono estremamente complessi (milioni di transistor, milioni di interconnessioni, vie di collegamento ecc.): se uno solo di questi elementi è guasto, **l'intero chip è difettoso**.
 - **(b)** **Non è possibile accedere agli elementi interni** del circuito: si devono sfruttare solo i terminali di ingresso/uscita, in numero estremamente ridotto rispetto agli elementi da testare.
@@ -161,6 +157,8 @@ Se $n$ è elevato bisogna abbandonare il test esaustivo e passare a una tecnica 
 
 **Bridge (p.17).** Un **corto circuito fra due nodi** del circuito logico.
 
+> 🧩 Esempio (lo stesso circuito di p.63): $P=a\cdot b$ (AND) e $Q=b+c$ (OR) sono due nodi distinti, e un bridge li collega con un filo. Se $P=Q$ le due porte «vogliono» lo stesso livello e il guasto non si nota. Se $P\neq Q$ una porta spinge il filo a 1 e l'altra a 0 (**conflitto**), e il livello risultante dipende dalla forza relativa dei due driver; spesso lo si modella come **wired-AND** (vince lo 0) o **wired-OR** (vince l'1). Con $(c,b,a)=(0,1,0)$ si ha $P=0$, $Q=1$ e $y=\overline{P\cdot Q}=1$ nel circuito sano. Con wired-OR diventa $P=Q=1$ e $y=0$: il guasto si vede in uscita. Con wired-AND diventa $P=Q=0$ e $y=1$: l'uscita non cambia. In entrambi i casi il conflitto fa passare corrente fra $V_{dd}$ e massa, ed è ciò che sfrutta il test IDDQ (p.63).
+
 ### Come si comporta un sistema con un guasto (pp.18–21, slide 18–21)
 
 Domanda delle slide: come può un guasto alterare il funzionamento di un sistema combinatorio? Si prende una **NOR** con un guasto **stuck-off**: l'NMOS pilotato da $a$ è sempre in interdizione.
@@ -202,8 +200,6 @@ dove $y_{n-1}$ è l'uscita al passo precedente. Il guasto ha trasformato il sist
 | 0 | 1 | 0 |
 | 0 | 0 | 1 |
 
-![[lez014-testing-p20-nor-test-esaustivo.png]]
-
 > Non è detto che un testing esaustivo riesca a individuare al $100\%$ un guasto in un sistema combinatorio!
 
 **La sequenza che lo evidenzia (p.21).** Bisogna portare dapprima $y$ a $1$ e poi applicare $a=1,\ b=0$:
@@ -214,8 +210,6 @@ dove $y_{n-1}$ è l'uscita al passo precedente. Il guasto ha trasformato il sist
 | 1 | 0 | **1** ← guasto | 0 |
 | 1 | 1 | 0 | 0 |
 | 0 | 1 | 0 | 0 |
-
-![[lez014-testing-p21-nor-sequenza-rivelatrice.png]]
 
 > 🧩 Con la sequenza $00\to10$ il circuito guasto mantiene $y=1$, la NOR sana darebbe $0$: differenza visibile all'uscita. Conta quindi **l'ordine** dei vettori, non solo l'insieme: è l'effetto della memoria introdotta dal guasto.
 
@@ -231,23 +225,17 @@ Si considerano solo **alcuni** dei guasti possibili e si cercano i vettori per q
 
 ✍️ Appunti a mano di p.24: «se ho un guasto, allora non ho nessun altro guasto all'interno del circuito».
 
-![[lez014-testing-p24-guasto-singolo.png]]
-
 **Perché è accettabile (p.25).** Anche questa ipotesi è basata su motivazioni empiriche: un sistema che supera il test in questa ipotesi è con altissima probabilità privo di difetti. Inoltre in pratica la probabilità che il sistema abbia un guasto è limitata, quindi quella di averne due o più contemporaneamente è ancora più piccola. In ogni caso si **accetta** che un sistema con guasti non considerati superi il test anche se non funzionante.
 
 > 🧩 Con $K=3$ nodi: $3^{K}=27$ combinazioni contro $1+2K=7$. Per $K=100$ si passa da $3^{100}\approx5\cdot10^{47}$ a $201$ casi.
 
 ### Alcune definizioni (p.26, slide 26)
 
-![[lez014-testing-p26-definizioni-fault-coverage.png]]
-
 - **Vettori di test:** l'insieme degli ingressi applicati al sistema per evidenziare i possibili guasti. ✍️ «per minimo di vettori da fornire all'ingresso del circuito».
 - **Copertura dei guasti (fault coverage)** dei vettori di test: la **percentuale di guasti singoli S-0 o S-1 individuati** con i vettori di test. È una misura della «bontà» dei vettori.
 - In fase di definizione dei vettori il fault coverage è **la specifica da soddisfare**; è comune avere $99.9\%$ o $100\%$. Un fault coverage del $100\%$ richiede vettori che individuano **tutti** i guasti singoli S-0 o S-1.
 
 ### Simulazione di guasto (pp.27–28, slide 27–28)
-
-![[lez014-testing-p27-fault-simulation.png]]
 
 La **fault simulation** è una tecnica di simulazione che permette di trovare il fault coverage dei vettori di test (✍️ «in fase di simulazione o direttamente sul chip»). Operazioni:
 
@@ -262,7 +250,7 @@ La **fault simulation** è una tecnica di simulazione che permette di trovare il
 #### Il circuito e i casi da considerare (p.29, slide 29)
 
 ![[lez014-testing-p29-circuito-esempio-guasti.png]]
-*p.29: il circuito dell'esempio e la tabella dei 7 casi (OK; $e$, $f$, $g$ ciascuno S-0 o S-1).*
+*p.29: il circuito dell'esempio e la tabella dei 7 casi (OK; $e$, $f$, $g$ ciascuno S-0 o S-1). Le slide 30–38 e 43 ripropongono lo stesso circuito senza modifiche.*
 
 Il circuito ha quattro ingressi $a,b,c,d$ e uscita $y$:
 
@@ -278,15 +266,11 @@ I guasti considerati sono i guasti singoli stuck-0 (S-0) e stuck-1 (S-1) dei tre
 
 Si considera il guasto **$g$ stuck-0**. Per rilevarlo, gli ingressi $a,b,c,d$ devono essere tali da portare **$g=1$ nel circuito privo di guasti**: se applicassimo ingressi che comunque (anche nel sistema funzionante) portano $g$ a 0, non potremmo mai accorgerci del guasto $g$: S-0.
 
-![[lez014-testing-p30-manifestazione.png]]
-
 ✍️ Appunti a mano di p.30: «problema della controllabilità del sistema» (la manifestazione) e «problema che riguarda l'osservabilità del sistema» (la propagazione).
 
 #### Secondo passo: propagazione del guasto (pp.31–32, slide 31–32)
 
 Bisogna far sì che gli effetti del guasto siano **visibili all'uscita** del circuito (✍️ «portando le uscite in uno stato la cui uscita dipende esattamente da $g$»). Nell'esempio è necessario porre $d=1$: con $d=0$ l'uscita $y$ sarebbe comunque $0$ qualunque sia $g$, e il guasto non sarebbe visibile.
-
-![[lez014-testing-p31-propagazione.png]]
 
 **Regole di propagazione attraverso una porta (p.32):**
 
@@ -300,11 +284,7 @@ Bisogna far sì che gli effetti del guasto siano **visibili all'uscita** del cir
 
 Bisogna **trovare gli ingressi primari** che consentano **sia la manifestazione sia la propagazione** del guasto.
 
-![[lez014-testing-p33-consistenza.png]]
-
 #### Guasto $g$ S-0 (pp.34–35, slide 34–35)
-
-![[lez014-testing-p34-consistenza-g-s0.png]]
 
 - manifestazione: $g=1$; propagazione: $d=1$.
 - consistenza: la condizione $d=1$ è già un vincolo sugli ingressi primari. Per avere $g=1$ deve essere $e=1$ ed inoltre $f=1$. Per avere $e=1$ deve essere $a=0$. Per avere $f=1$ deve essere $b=1$ e/o $c=1$.
@@ -312,13 +292,9 @@ Bisogna **trovare gli ingressi primari** che consentano **sia la manifestazione 
 
 Ci sono **3 distinti vettori** di ingresso che evidenziano il guasto. Per esempio, applicando $(d,c,b,a)=(1,0,1,0)$ l'uscita $y$ **in assenza di guasto** vale $1$, **con il guasto** ($g$ S-0) vale $0$.
 
-![[lez014-testing-p35-vettori-g-s0.png]]
-
 > 🧩 Verifica con $(d,c,b,a)=(1,0,1,0)$: $e=\overline a=1$, $f=b+c=1$, $g=e f=1$, $y=g d=1$. Con $g$ bloccato a 0: $y=0\cdot d=0$ ✔.
 
 #### Guasto $g$ S-1 (pp.36–37, slide 36–37)
-
-![[lez014-testing-p36-vettori-g-s1.png]]
 
 - manifestazione: $g=0$; propagazione: $d=1$.
 - consistenza: $d=1$ è già un vincolo. Per avere $g=0$ deve essere $e=0$ **oppure** $f=0$; per avere $e=0$ deve essere $a=1$; per avere $f=0$ deve essere $b=0$ ed inoltre $c=0$.
@@ -329,8 +305,6 @@ Ci sono **5 distinti vettori**: $(1,0,0,1);\ (1,0,1,1);\ (1,1,0,1);\ (1,1,1,1);\
 > 🧩 Dove nascono i 5: con $a=1$ ($e=0$) restano liberi $b,c$: $(1,c,b,1)$, 4 combinazioni; con $b=c=0$ e $a$ libero restano $(1,0,0,1)$ (già contato) e $(1,0,0,0)$: totale $4+1=5$.
 
 #### Guasto $f$ S-1 (p.38, slide 38)
-
-![[lez014-testing-p38-vettori-f-s1.png]]
 
 - manifestazione: $f=0$; propagazione: $e=1$ ed inoltre $d=1$ (per attraversare la AND di $g$ serve $e=1$, per la AND di $y$ serve $d=1$).
 - consistenza: $d=1$ è già un vincolo; $e=1\Rightarrow a=0$; $f=0\Rightarrow b=0$ ed inoltre $c=0$.
@@ -348,8 +322,6 @@ Si procede analogamente per gli altri guasti. La tabella di p.39 elenca i vettor
 | $f$ S-1 | (1 0 0 0) |
 | $e$ S-0 | (1 1 0 0); (1 0 1 0); (1 1 1 0) |
 | $e$ S-1 | (1 1 0 1); (1 0 1 1); (1 1 1 1) |
-
-![[lez014-testing-p39-tabella-vettori.png]]
 
 > 🧩 Le righe $f$ S-0, $e$ S-0, $e$ S-1 non sono derivate nelle slide. Con le stesse tre regole:
 > - **$f$ S-0:** manifestazione $f=1\Rightarrow b+c=1$; propagazione attraverso $g$: $e=1\Rightarrow a=0$; attraverso $y$: $d=1$. Vettori: $a=0$, $d=1$, $(c,b)\in\{01,10,11\}$, cioè gli stessi 3 di $g$ S-0 ✔.
@@ -370,8 +342,6 @@ Si cerca la **sequenza di lunghezza minima** che individua tutti i guasti consid
 $$
 (d,c,b,a)=(1,0,0,0),\quad(1,1,1,0),\quad(1,1,1,1)
 $$
-
-![[lez014-testing-p43-test-minimo.png]]
 
 > 🧩 Verifica numerica dei tre vettori (uscita $y$ senza guasto e con i guasti che il vettore evidenzia):
 >
@@ -396,16 +366,7 @@ $$
 I vettori sono scritti come $\{A_3A_2A_1A_0\}$ e $N$ è il **numero di vettori che evidenziano** quel guasto. I nodi sono 8 ($A_3,A_2,A_1,A_0,n_1,n_2,n_3,Y$), quindi i guasti sono 16.
 
 ![[lez014-testing-p44-esempio-circuito-a3-a2.png]]
-*p.44: il circuito e i guasti di $A_3$ e $A_2$ (ciascuno evidenziato da un solo vettore).*
-
-![[lez014-testing-p45-esempio-a1-a0.png]]
-*p.45: guasti di $A_1$ e $A_0$ ($N=3$ ciascuno).*
-
-![[lez014-testing-p46-esempio-n1-n2.png]]
-*p.46: guasti di $n_1$ e $n_2$.*
-
-![[lez014-testing-p47-esempio-n3-y.png]]
-*p.47: guasti di $n_3$ e $Y$ ($N=9$ per $n_3$ SA1 e $N=13$ per $Y$ SA0).*
+*p.44: il circuito del «Test Example»; le slide 45–47 lo riportano uguale accanto ai guasti elencati nella tabella.*
 
 | Guasto | Vettori $\{A_3A_2A_1A_0\}$ | $N$ |
 |---|---|---|
@@ -488,9 +449,9 @@ Il guasto $f$ stuck-1 **non è testabile**.
 - Si può inoltre dimostrare che se un circuito **non** è ridondante, si può sempre trovare un insieme di vettori di test che garantisce il $100\%$ della copertura dei guasti.
 - È buona norma cercare di **evitare le logiche ridondanti**.
 
-![[lez014-testing-p51-ridondanza-y-zero.png]]
-
 > 🧩 Perché $y\equiv0$: $y=g\,h\,d=(e f)(\overline e)\,d=f\,d\,(e\,\overline e)=0$ qualunque siano $a,b,c,d$. Una porta che non cambia mai l'uscita rende ogni guasto *sul suo ramo* non osservabile: è il motivo per cui $f$ S-1 non si può evidenziare.
+
+> 🧩 Che cosa vuol dire «ridondante». Senza l'inverter la funzione sarebbe $y=e\,f\,d=\overline a\,(b+c)\,d$; con l'inverter è la costante $0$. L'inverter **cambia** quindi la funzione, e rispetto a $y\equiv0$ tutta la logica a monte è inutile (basterebbe un filo a massa). Il guasto $f$ S-1 non è testabile perché il circuito guasto realizza **la stessa funzione** del circuito sano: con $f=1$ si ha $y=1\cdot\overline e\cdot e\cdot d=0$, ancora $\equiv0$. Definizione operativa: **un guasto è non testabile se il circuito guasto realizza la stessa funzione del circuito sano** (nessun vettore dà uscite diverse), e un circuito è ridondante se ha almeno un guasto così. Non tutti i guasti di p.51 lo sono: $h$ S-1 trasforma $y\equiv0$ in $y=e\,f\,d$, che vale $1$ per $a=0,\ f=1,\ d=1$, quindi si vede. Nel carry-skip di p.52 la funzione è la somma e $BP$ S-0 la lascia invariata (cambiano solo i tempi).
 
 #### Esempio: il carry-skip (p.52, slide 52)
 
@@ -520,8 +481,6 @@ Per semplificare il testing può servire **hardware ad hoc** che migliori contro
 
 #### Due modalità di funzionamento (p.55, slide 55)
 
-![[lez014-testing-p55-test-mode-normal-mode.png]]
-
 - **Test-mode:** $t_1=1,\ t_2=0$: test del blocco $B$; $t_1=0,\ t_2=1$: test del blocco $A$; $t_1=1,\ t_2=1$: test dei multiplexer.
 - **Normal-mode:** $t_1=0,\ t_2=0$.
 - **Prezzo da pagare:** aumento dell'hardware (che si trova **sul cammino critico**, v. [[lez010-timing]]) e aumento del numero di pin di ingresso/uscita.
@@ -535,6 +494,8 @@ Per semplificare il testing può servire **hardware ad hoc** che migliori contro
 
 - Non si controlla il funzionamento **logico** del circuito.
 - Si basa sull'osservazione che in **logica CMOS l'assorbimento di corrente in condizioni stazionarie è nullo**. Quindi se un circuito CMOS assorbe corrente in condizioni stazionarie si può dedurre che è guasto.
+
+> 🧩 Perché uno stuck-at fa passare corrente. Fisicamente uno stuck-at è un nodo collegato a massa (S-0) o a $V_{dd}$ (S-1) da un cammino a bassa resistenza, ma il nodo ha ancora il suo driver. Se il driver vuole lo stesso livello del guasto non c'è contrasto e la corrente è nulla: **con quel vettore il guasto è invisibile**. Se il driver vuole il livello opposto si forma un cammino $V_{dd}\to$ pull-up acceso $\to$ nodo $\to$ guasto $\to$ massa (o il simmetrico) e scorre corrente anche a regime. Esempio di p.59: invertitore con uscita bloccata a 0; con $a=0$ il PMOS è acceso e il guasto lo contrasta, con $a=1$ no. Per questo i vettori IDDQ devono imporre al nodo il valore **opposto** a quello del guasto, cioè la manifestazione; come a p.62, non serve altro.
 
 #### Vantaggi (p.58, slide 58)
 
@@ -557,11 +518,9 @@ Per semplificare il testing può servire **hardware ad hoc** che migliori contro
 - La corrente di guasto deve essere **molto maggiore** del leakage per essere facilmente individuata.
 - Il circuito **non deve includere blocchi con dissipazione di potenza statica** (pseudo-NMOS, blocchi analogici), perché il loro assorbimento potrebbe «nascondere» la corrente di guasto.
 
-![[lez014-testing-p61-iddq-svantaggi-attesa.png]]
+> 🧩 Perché proprio questi blocchi. Nel **pseudo-NMOS** il pull-up è un solo PMOS con il gate a massa, sempre acceso: quando l'uscita è bassa conduce anche la rete di NMOS e si forma un cammino $V_{dd}\to$ PMOS $\to$ NMOS $\to$ massa, cioè corrente statica non nulla. I **blocchi analogici** (amplificatori, circuiti di polarizzazione, anche a BJT) assorbono correnti di polarizzazione. In entrambi i casi la corrente a riposo «normale» è alta e può coprire quella del guasto.
 
 #### Esempio: il guasto $f$ S-1 del circuito ridondante (p.62, slide 62)
-
-![[lez014-testing-p62-iddq-esempio-ridondante.png]]
 
 È il guasto non testabile con la tecnica vista prima (circuito ridondante di pp.50–51).
 
@@ -632,22 +591,33 @@ Si usa un registro di scan per memorizzare **lo stato** del sistema. Per $modo=0
 
 **Configurazione in test-mode, test del registro (p.71).** Con $modo=1$ si pone $S=1$ per $N$ colpi di clock ($N$ è il numero di elementi del registro) e successivamente $S=0$ per altri $N$ colpi. All'uscita **scan-out**, se nessun nodo è bloccato a 0 o a 1, si osserva una sequenza di $N$ zeri seguita da una sequenza di $N$ uni.
 
+> 🧩 Perché prima gli zeri. Gli $N$ uni immessi con $S=1$ escono per primi **fra i bit immessi**, seguiti dagli zeri immessi con $S=0$. Gli $N$ zeri della slide sono invece i bit che il registro conteneva già e che vengono spinti fuori mentre entrano gli uni: valgono $0$ se il registro parte da $000\ldots0$ (per esempio dopo un reset), ipotesi che la slide non esplicita. Esempio con $N=3$, stato iniziale $000$, $Q$ dell'ultimo elemento letto prima di ogni fronte di clock:
+>
+> | clock | $S$ | stato dopo il clock | scan-out letto prima del clock |
+> |---|---|---|---|
+> | 1 | 1 | 100 | 0 (contenuto iniziale) |
+> | 2 | 1 | 110 | 0 (contenuto iniziale) |
+> | 3 | 1 | 111 | 0 (contenuto iniziale) |
+> | 4 | 0 | 011 | 1 (primo uno immesso) |
+> | 5 | 0 | 001 | 1 |
+> | 6 | 0 | 000 | 1 |
+>
+> Gli zeri immessi con $S=0$ escono nei $N$ colpi **successivi** (fuori dalla finestra di $2N$ colpi della slide). Un nodo bloccato a 0 fa sparire gli uni, uno bloccato a 1 fa sparire gli zeri.
+
 ![[lez014-testing-p71-test-del-registro.png]]
 
 **Test del sistema combinatorio (pp.72–74).** Si calcolano preventivamente i vettori di test per la parte combinatoria, **ipotizzando di avere accesso** anche agli ingressi di stato corrente e alle uscite di stato futuro. Poi per ogni vettore:
 
 1. **Prima fase** ($N$ cicli di clock, test-mode): si introducono **serialmente** nel registro di scan, attraverso l'ingresso $S$ di scan-in, i bit del vettore relativi allo stato corrente; gli altri bit del vettore si applicano direttamente agli ingressi primari (che si ipotizzano accessibili).
 
-   ![[lez014-testing-p72-scan-fase-1.png]]
-
+   
 2. **Seconda fase** (1 ciclo di clock, normal-mode): si pone il registro in modalità normale per **un solo ciclo**; le uscite di stato futuro sono memorizzate nel registro (le altre uscite del sistema combinatorio si ipotizzano direttamente osservabili).
 
    ![[lez014-testing-p73-scan-fase-2.png]]
 
 3. **Terza fase** ($N$ cicli di clock, test-mode): lo stato del registro viene letto **serialmente** dall'uscita scan-out, in $N$ cicli di clock consecutivi.
 
-   ![[lez014-testing-p74-scan-fase-3.png]]
-
+   
 ✍️ Appunti a mano di p.74: «per realizzare una scan chain servono principalmente 3 pin in più».
 
 **Conclusione (p.75).** La tecnica di scan **riduce il problema del test di un sistema sequenziale a quello del test di un sistema combinatorio**: si può usare la tecnica di calcolo dei vettori vista prima. Con il test IDDQ non è necessario salvare lo stato futuro e leggerlo serialmente da scan-out.
@@ -668,11 +638,7 @@ Complessivamente servono **solo tre pin aggiuntivi** (modo, scan-in, scan-out), 
 - **seconda fase (normal-mode):** con un ciclo di clock in modalità normale catturo l'uscita del blocco $B$;
 - **terza fase (test-mode):** leggo serialmente i bit corrispondenti alle uscite di $B$ dall'uscita scan-out; anche qui la latenza può essere notevole.
 
-![[lez014-testing-p78-pipeline-fasi-di-test.png]]
-
 **Scan parziale (p.79).** In test-mode **tutti i registri** si riconfigurano come un **lunghissimo registro a scorrimento**: i tempi di test si allungano per la latenza necessaria a introdurre gli ingressi e leggere le uscite. Nello **scan parziale** si raggruppano i registri in **due sottoinsiemi** con una **catena di scan differente** per ciascuno. Si dimezza il tempo di testing ma aumentano i pin aggiuntivi: due scan-in e due scan-out, mentre il pin di modo può restare unico.
-
-![[lez014-testing-p79-scan-parziale.png]]
 
 ---
 
@@ -721,8 +687,6 @@ Un **linear feedback shift register (LFSR)** è un registro a scorrimento con un
 
 La lunghezza della sequenza è $7=2^3-1$.
 
-![[lez014-testing-p84-lfsr-sequenza.png]]
-
 > 🧩 Come si ricavano le righe: $D_0=Q_1\oplus Q_2$ (le due XOR della figura), poi ogni elemento prende il valore del precedente: $Q_1\leftarrow Q_0$, $Q_2\leftarrow Q_1$. Da $111$: $D_0=1\oplus1=0\Rightarrow$ nuovo stato $(0,\ 1,\ 1)$ ✔ (riga 2). Da $011$: $D_0=1\oplus1=0\Rightarrow(0,0,1)$ ✔. Da $001$: $D_0=0\oplus1=1\Rightarrow(1,0,0)$ ✔. Da $100$: $D_0=0\oplus0=0\Rightarrow(0,1,0)$ ✔. Da $010$: $D_0=1\oplus0=1\Rightarrow(1,0,1)$ ✔. Da $101$: $D_0=0\oplus1=1\Rightarrow(1,1,0)$ ✔. Da $110$: $D_0=1\oplus0=1\Rightarrow(1,1,1)$ ✔, e il ciclo si chiude. Gli stati toccati sono tutti i $2^3-1=7$ stati non nulli. Lo stato $000$ dà $D_0=0\oplus0=0$ e resta fermo: per questo va evitato.
 
 **Polinomio caratteristico (p.85).** La configurazione di XOR si rappresenta con un **polinomio caratteristico**. Per l'LFSR a 3 bit visto sopra è
@@ -732,8 +696,6 @@ $$
 $$
 
 e indica che gli ingressi delle XOR sono presi **dopo il secondo e il terzo registro** (cioè $Q_1$ e $Q_2$).
-
-![[lez014-testing-p85-lfsr-polinomio.png]]
 
 **Polinomi a lunghezza massima (p.86).** La tabella indica, per ciascun numero $N$ di registri, i polinomi che danno sequenze a lunghezza massima $2^N-1$:
 
@@ -755,8 +717,8 @@ e indica che gli ingressi delle XOR sono presi **dopo il secondo e il terzo regi
 
 Esempio della slide: LFSR a 8 bit a lunghezza massima, polinomio $1+x^1+x^6+x^7+x^8$ (le XOR prendono le uscite dei registri 1, 6, 7 e 8).
 
-![[lez014-testing-p86-lfsr-polinomi-massimi.png]]
-*p.86: tabella dei polinomi caratteristici (Table 11.8 del testo da cui è tratta) e l'LFSR a 8 bit.*
+![[lez014-testing-p86-lfsr-8-bit.png]]
+*p.86: l'LFSR a 8 bit a lunghezza massima, polinomio $1+x^1+x^6+x^7+x^8$; la tabella dei polinomi (Table 11.8 del testo da cui è tratta) è riportata sopra.*
 
 ### Il signature analyzer (pp.87–88, slide 87–88)
 
@@ -799,8 +761,6 @@ Al termine della sequenza di ingresso il contenuto del registro $Q_0Q_1Q_2$ è l
 
 **Firma corretta: $011$.**
 
-![[lez014-testing-p90-bist-firma-corretta.png]]
-
 ✍️ Appunti a mano di p.90: «la firma attesa posso calcolarla già in fase di test» (lettura approssimata; accanto alla tabella).
 
 **Sistema con guasto (p.91).** Il nodo $F1$ è bloccato a 1 (**stuck-at-1**).
@@ -817,8 +777,6 @@ Al termine della sequenza di ingresso il contenuto del registro $Q_0Q_1Q_2$ è l
 | 8 | 1 0 0 | 0 | **0 0 0** |
 
 **Firma del sistema guasto: $000$**, diversa da $011$: il guasto viene scoperto.
-
-![[lez014-testing-p91-bist-firma-guasto.png]]
 
 > 🧩 Verifica passaggio per passaggio. **Uscite $Z$:** con $Z=B(C+\overline A)$ sugli stati di LFSR1 nell'ordine $100,010,101,110,111,011,001$ si ottiene
 > $$Z=0,\ 1,\ 0,\ 0,\ 1,\ 1,\ 0$$
@@ -859,9 +817,6 @@ Esiste una **piccola probabilità** che un circuito guasto produca la **stessa f
 - Esistono $2^7=128$ possibili sequenze di 7 bit; si ipotizza che $1$ sia prodotta dal circuito funzionante e $127$ dal circuito guasto.
 - Le possibili firme sono $2^3=8$.
 - In media ci saranno $128/8=16$ sequenze di ingresso che producono la **stessa firma**; in particolare 16 sequenze producono la firma corretta: **1** prodotta dal circuito funzionante e **15** da circuiti guasti (aliasing).
-
-![[lez014-testing-p94-aliasing-formula.png]]
-*p.94 (slide 93): definizione e formula della probabilità di aliasing.*
 
 **Formula (p.94, slide 93).** 
 
@@ -904,7 +859,7 @@ Il signature analyzer precedente ha **un solo ingresso** e va bene per circuiti 
 
 ## Domande aperte
 
-- ❓ **p.71, scan-out del test del registro:** la slide dice che con nessun nodo bloccato si osservano «$N$ zeri seguiti da $N$ uni». Gli $N$ uni sono quelli appena immessi con $S=1$; gli $N$ zeri precedenti dovrebbero essere il contenuto di partenza del registro (che si suppone a $0$, per esempio dopo un reset), ma la slide non lo dice.
+- ❓ **p.71, scan-out del test del registro:** la slide dice che con nessun nodo bloccato si osservano «$N$ zeri seguiti da $N$ uni». Gli $N$ uni sono quelli appena immessi con $S=1$; gli $N$ zeri precedenti sono il contenuto di partenza del registro, che si suppone a $0$ (per esempio dopo un reset): la slide non lo dice, e senza questa ipotesi i primi $N$ bit osservati sarebbero arbitrari (v. 🧩 nel testo).
 - ❓ **pp.47–49, $Y$ SA0:** l'elenco della slide ha $\{0010\}\{0110\}\{1010\}$ al posto di $\{0000\}\{0100\}\{1000\}$ (v. ⚠️ nel testo); non altera la selezione finale dei 5 vettori.
 - ❓ **p.93:** nelle note a mano non è chiaro cosa indichi $m_i$ ($L=2^{m_i}-1$ e $R=m_i$ sono ricavati dai numeri dell'esempio, $L=7$ e $R=3$).
 - ❓ **p.56:** la slide «Test IDDQ» contiene solo il titolo (la spiegazione è nelle slide successive).
